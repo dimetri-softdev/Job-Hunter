@@ -32,6 +32,12 @@ export function PublicSiteFooter() {
             Free job search planner
           </Link>
           <Link
+            href="/resources/compare-job-offers"
+            className="text-slate-400 transition-colors hover:text-white"
+          >
+            Compare job offers
+          </Link>
+          <Link
             href="/about"
             className="text-slate-400 transition-colors hover:text-white"
           >

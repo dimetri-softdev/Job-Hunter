@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { PublicSiteFooter } from "@/components/public-site-footer";
 import { PublicSiteHeader } from "@/components/public-site-header";
+import { RoleEvidenceWorksheet } from "@/components/role-evidence-worksheet";
 
 export const metadata = {
   title: "Free Job Search Planner and Tracker",
@@ -189,6 +190,8 @@ export default function JobSearchPlannerPage() {
               </div>
             </div>
           </section>
+
+          <RoleEvidenceWorksheet />
 
           <section aria-labelledby="tailor-heading">
             <div className="flex items-start gap-3">
@@ -392,6 +395,16 @@ export default function JobSearchPlannerPage() {
               Explore the JobHunter guide
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
+            <p className="mt-4 text-sm leading-6 text-slate-400">
+              Comparing written offers? Try the free{" "}
+              <Link
+                href="/resources/compare-job-offers"
+                className="font-medium text-blue-300 underline decoration-blue-300/40 underline-offset-4 hover:text-blue-200"
+              >
+                job-offer comparison tool
+              </Link>
+              .
+            </p>
           </section>
         </div>
       </main>

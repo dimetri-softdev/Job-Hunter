@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/guide",
     "/resources/job-search-planner",
+    "/resources/compare-job-offers",
     "/privacy",
     "/terms",
     "/refunds",
