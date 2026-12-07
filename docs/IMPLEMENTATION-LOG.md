@@ -100,3 +100,10 @@ Additional commits:
 - `2932357`: migrate OAuth buttons to semantic theme tokens.
 
 The authentication flows retain their existing Supabase behavior and validation logic; this pass changes presentation classes only. Authentication pages still require visual testing in both themes, especially input contrast and OAuth button states.
+
+
+## Admin interface theme pass
+
+- `fb55743`: migrate admin user-management panel surfaces, borders and muted text to semantic theme tokens.
+
+Admin action semantics, API requests, permission handling and confirmation flows were not intentionally changed. Destructive-action and status colours remain purpose-specific. The admin panel still needs visual QA for dialogs, tables, status chips and contrast in both themes.
