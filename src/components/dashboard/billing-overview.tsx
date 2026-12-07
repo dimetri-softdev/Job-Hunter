@@ -286,7 +286,7 @@ export function BillingOverview() {
   }
   if (!status) {
     return (
-      <p className="flex items-center gap-2 py-8 text-sm text-slate-400">
+      <p className="flex items-center gap-2 py-8 text-sm text-[var(--app-muted)]">
         <Loader2 className="size-4 animate-spin" aria-hidden="true" />
         Loading plan and usage…
       </p>
@@ -312,20 +312,20 @@ export function BillingOverview() {
 
   return (
     <div className="space-y-5">
-      <section className="rounded-xl border border-[#1f212d] bg-[#12131a] p-5">
+      <section className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-violet-300">
               Current access
             </p>
-            <h2 className="mt-2 text-xl font-semibold text-white">
+            <h2 className="mt-2 text-xl font-semibold text-[var(--app-text)]">
               {status.isAdmin
                 ? "Administrator access"
                 : status.plan
                   ? `${titleCase(status.plan)} plan`
                   : "No plan assigned"}
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--app-muted)]">
               {status.isAdmin
                 ? "Administrator accounts have full product access and bypass paid-plan and usage limits."
                 : !status.billingEnabled
@@ -378,8 +378,8 @@ export function BillingOverview() {
           </p>
         )}
         {status.provider === "payfast" && !environmentMismatch && (
-          <div className="mt-4 rounded-lg border border-[#252735] bg-[#0d0e14] p-3">
-            <p className="text-xs leading-5 text-slate-300">
+          <div className="mt-4 rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] p-3">
+            <p className="text-xs leading-5 text-[var(--app-text)]">
               {status.cancellationRequestSentAt
                 ? status.scheduledPlan
                   ? `Your ${titleCase(status.plan ?? "current")} plan remains active through ${periodEnd ?? "the end of your paid period"}. It is scheduled to end then; return at renewal to complete checkout for ${titleCase(status.scheduledPlan)}.`
@@ -453,12 +453,12 @@ export function BillingOverview() {
         Object.values(status.features).some(
           (feature) => feature.temporaryAccessEndsAt,
         )) && (
-        <section className="rounded-xl border border-[#1f212d] bg-[#12131a] p-5">
+        <section className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5">
           <div className="flex items-center gap-2">
             <Clock3 className="size-4 text-violet-300" aria-hidden="true" />
-            <h2 className="text-sm font-semibold text-white">This month’s usage</h2>
+            <h2 className="text-sm font-semibold text-[var(--app-text)]">This month’s usage</h2>
           </div>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[var(--app-muted)]">
             {status.isAdmin
               ? "Administrator accounts have unlimited feature usage."
               : "Usage resets on the first day of each month. Job-fit allowance also covers job-post analysis and Proof Sprints. The AI assistant normally has a separate daily cap, which a temporary assistant grant also bypasses."}
@@ -470,12 +470,12 @@ export function BillingOverview() {
               return (
                 <li
                   key={key}
-                  className="rounded-lg border border-[#252735] bg-[#0d0e14] p-3"
+                  className="rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] p-3"
                 >
                   <p className="text-sm font-medium text-slate-200">
                     {titleCase(feature.label)}
                   </p>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-[var(--app-muted)]">
                     {feature.limit === null
                       ? feature.included
                         ? feature.available
@@ -506,8 +506,8 @@ export function BillingOverview() {
 
       <section>
         <div className="mb-3">
-          <h2 className="text-sm font-semibold text-white">Plan allowances</h2>
-          <p className="mt-1 text-xs text-slate-500">
+          <h2 className="text-sm font-semibold text-[var(--app-text)]">Plan allowances</h2>
+          <p className="mt-1 text-xs text-[var(--app-muted)]">
             Monthly AI allowances. Premium includes unlimited monthly usage for
             the listed features. Upgrades start after the new payment succeeds;
             downgrades keep your current plan through renewal and require checkout
@@ -515,7 +515,7 @@ export function BillingOverview() {
           </p>
         </div>
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-xs text-slate-400">Billing period</span>
+          <span className="mr-1 text-xs text-[var(--app-muted)]">Billing period</span>
           {(["monthly", "annual"] as const).map((interval) => (
             <button
               key={interval}
@@ -525,7 +525,7 @@ export function BillingOverview() {
               className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
                 checkoutInterval === interval
                   ? "border-violet-400/50 bg-violet-400/10 text-violet-100"
-                  : "border-[#252735] text-slate-400 hover:text-white"
+                  : "border-[var(--app-border)] text-[var(--app-muted)] hover:text-[var(--app-text)]"
               }`}
             >
               {interval === "monthly"
@@ -590,14 +590,14 @@ export function BillingOverview() {
             return (
               <article
                 key={plan}
-                className={`rounded-xl border bg-[#12131a] p-4 ${
+                className={`rounded-xl border bg-[var(--app-surface-raised)] p-4 ${
                   status.plan === plan
                     ? "border-violet-400/50"
-                    : "border-[#1f212d]"
+                    : "border-[var(--app-border)]"
                 }`}
               >
               <div className="flex items-center justify-between gap-3">
-                <h3 className="text-base font-semibold text-white">
+                <h3 className="text-base font-semibold text-[var(--app-text)]">
                   {titleCase(plan)}
                 </h3>
                 {status.plan === plan && (
@@ -606,7 +606,7 @@ export function BillingOverview() {
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-[var(--app-muted)]">
                 {plan === "basic"
                   ? "Free"
                   : status.prices[plan]
@@ -631,11 +631,11 @@ export function BillingOverview() {
                         />
                       ) : (
                         <LockKeyhole
-                          className="mt-0.5 size-3.5 shrink-0 text-slate-600"
+                          className="mt-0.5 size-3.5 shrink-0 text-[var(--app-muted)]"
                           aria-hidden="true"
                         />
                       )}
-                      <span className={included ? "text-slate-300" : "text-slate-500"}>
+                      <span className={included ? "text-[var(--app-text)]" : "text-[var(--app-muted)]"}>
                         {feature?.label ?? titleCase(key)}
                         {included
                           ? ` · ${limit === null ? "Unlimited" : `${limit} / month`}`
@@ -645,7 +645,7 @@ export function BillingOverview() {
                   );
                 })}
               </ul>
-              <p className="mt-4 border-t border-[#252735] pt-3 text-[11px] text-slate-500">
+              <p className="mt-4 border-t border-[var(--app-border)] pt-3 text-[11px] text-[var(--app-muted)]">
                 {plan === "basic"
                   ? "Free access to core job-fit checks, roadmaps, and the AI assistant"
                   : plan === "starter"
@@ -682,7 +682,7 @@ export function BillingOverview() {
             );
           })}
         </div>
-        <p className="mt-3 text-xs text-slate-500">
+        <p className="mt-3 text-xs text-[var(--app-muted)]">
           Annual billing is {status.annualDiscountPercent}% off.{" "}
           {status.checkoutMode === "live"
             ? "Live checkout will collect real payments and create a recurring subscription."
