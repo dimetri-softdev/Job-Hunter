@@ -1,0 +1,50 @@
+# Modernization Implementation Log
+
+Branch: `audit-and-modernization`
+Date: 2026-12-07
+
+## Completed commits
+
+| Commit | Change |
+|---|---|
+| `e078117` | Add initial product modernization audit |
+| `0de09f3` | Ignore local SQLite databases, Python caches and JVM crash logs |
+| `0c208e8` | Add three-tier pricing and entitlement migration proposal |
+| `08d6245` | Add persisted, system-aware theme context |
+| `07f8135` | Add accessible light/dark theme toggle |
+| `72b8182` | Add global theme design tokens and base theme styles |
+| `4e91ee6` | Wrap application in ThemeProvider |
+| `6641d78` | Apply theme-aware shell styling to dashboard layout |
+| `83f254d` | Add theme toggle to dashboard header |
+| `45e1adca` | Add theme toggle to public site header |
+| `b9b82ef` | Apply theme-aware shell styling to homepage |
+| `3ad38f0` | Apply theme tokens to sidebar surfaces |
+| `0462ec4` | Apply theme-aware surface styling to public footer |
+
+## Current implementation state
+
+### Pricing and entitlements
+- Audited the current five internal plan IDs and seven metered AI feature categories.
+- Documented current feature gates and quota values.
+- Identified the separate 10-request daily assistant cap.
+- Documented the files that depend on plan IDs and the PayFast notification/amount validation compatibility requirements.
+- Added a proposed Free / Paid / Premium packaging model and price hypotheses.
+- No plan IDs, prices, subscription rows, checkout validators or live payment settings have been changed.
+
+### Theme foundation
+- Added a theme preference context supporting Light, Dark and System.
+- Persists the preference in local storage.
+- Responds to operating-system theme changes when System is selected.
+- Added a theme toggle to public and dashboard headers.
+- Added global CSS tokens and applied them to the application shell, dashboard header, sidebar shell, homepage outer shell and public footer.
+
+### Remaining theme work
+- Convert the homepage preview cards and other public pages to semantic surface/text tokens.
+- Convert dashboard pages and shared feature components from hard-coded dark colours.
+- Convert billing cards and account settings.
+- Check all dialogs, forms, tables, empty states and status messages in both themes.
+- Verify contrast, focus states, responsive behavior and theme persistence in a real browser.
+
+## Verification status
+
+No production deployment was made. The repository API allowed source inspection and commits, but a local dependency install, TypeScript check, ESLint run, Next.js production build, Python test run and browser regression pass have not yet been executed. Do not treat this branch as release-ready until those checks are run.
