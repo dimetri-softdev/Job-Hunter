@@ -186,7 +186,7 @@ export function JobPostingModal({
         </DialogTrigger>
       </ActionHint>
       <DialogContent className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden rounded-2xl border-[#242736] bg-[#0d0e14] p-0 text-slate-100 shadow-2xl sm:max-w-xl">
-        <DialogHeader className="shrink-0 border-b border-[#1f212d] px-6 py-5 pr-12">
+        <DialogHeader className="shrink-0 border-b border-[var(--app-border)] px-6 py-5 pr-12">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-300">
               <Sparkles className="size-5" />
@@ -195,7 +195,7 @@ export function JobPostingModal({
               <DialogTitle className="text-base font-semibold text-white">
                 Analyze a job posting
               </DialogTitle>
-              <DialogDescription className="text-xs leading-5 text-slate-400">
+              <DialogDescription className="text-xs leading-5 text-[var(--app-muted)]">
                 Create a draft to review and edit. Nothing is submitted on your
                 behalf.
               </DialogDescription>
@@ -214,9 +214,9 @@ export function JobPostingModal({
               </h3>
             </div>
             <div className="space-y-2">
-              <label htmlFor="job-source" className="text-xs text-slate-300">
+              <label htmlFor="job-source" className="text-xs text-[var(--app-text)]">
                 Where did you find this role?{" "}
-                <span className="text-slate-500">(optional)</span>
+                <span className="text-[var(--app-muted)]">(optional)</span>
               </label>
               <select
                 id="job-source"
@@ -224,7 +224,7 @@ export function JobPostingModal({
                 onChange={(event) =>
                   setSource(event.target.value as ApplicationSource | "")
                 }
-                className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
+                className="h-10 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
               >
                 <option value="">Not recorded</option>
                 {APPLICATION_SOURCES.map((item) => (
@@ -235,8 +235,8 @@ export function JobPostingModal({
               </select>
             </div>
             <div className="space-y-2">
-              <label htmlFor="job-url" className="text-xs text-slate-300">
-              Job link <span className="text-slate-500">(optional)</span>
+              <label htmlFor="job-url" className="text-xs text-[var(--app-text)]">
+              Job link <span className="text-[var(--app-muted)]">(optional)</span>
             </label>
             <Input
               id="job-url"
@@ -244,15 +244,15 @@ export function JobPostingModal({
               value={jobUrl}
               onChange={(event) => setJobUrl(event.target.value)}
               placeholder="https://company.com/careers/job"
-              className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+              className="h-10 border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
             />
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[var(--app-muted)]">
               The link is saved with your application. Paste or upload the job
               details below; this version does not scrape sites automatically.
             </p>
           </div>
           <div className="space-y-2">
-            <label htmlFor="job-description" className="text-xs text-slate-300">
+            <label htmlFor="job-description" className="text-xs text-[var(--app-text)]">
               Job posting text
             </label>
             <Textarea
@@ -267,9 +267,9 @@ export function JobPostingModal({
               maxLength={20000}
               rows={8}
               placeholder="Paste the job description and requirements here..."
-              className="min-h-36 resize-y border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+              className="min-h-36 resize-y border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
             />
-            <p className="flex justify-between text-[11px] text-slate-500">
+            <p className="flex justify-between text-[11px] text-[var(--app-muted)]">
               <span>
                 {jobDocument
                   ? "You can combine pasted text with your document."
@@ -281,9 +281,9 @@ export function JobPostingModal({
             </p>
           </div>
           <div className="space-y-2">
-            <label htmlFor="job-posting-document" className="text-xs text-slate-300">
+            <label htmlFor="job-posting-document" className="text-xs text-[var(--app-text)]">
               Job posting document{" "}
-              <span className="text-slate-500">(optional · PDF, DOCX, or TXT · up to 5 MB)</span>
+              <span className="text-[var(--app-muted)]">(optional · PDF, DOCX, or TXT · up to 5 MB)</span>
             </label>
             <div className="flex items-center gap-2">
               <input
@@ -296,7 +296,7 @@ export function JobPostingModal({
                   setAnalysis(null);
                   setError(null);
                 }}
-                className="block min-w-0 flex-1 text-xs text-slate-300 file:mr-3 file:rounded-md file:border-0 file:bg-blue-600 file:px-3 file:py-2 file:text-xs file:font-medium file:text-white hover:file:bg-blue-500"
+                className="block min-w-0 flex-1 text-xs text-[var(--app-text)] file:mr-3 file:rounded-md file:border-0 file:bg-blue-600 file:px-3 file:py-2 file:text-xs file:font-medium file:text-white hover:file:bg-blue-500"
               />
               {jobDocument && (
                 <Button
@@ -309,20 +309,20 @@ export function JobPostingModal({
                     setAnalysis(null);
                     setJobDocumentInputKey((key) => key + 1);
                   }}
-                  className="shrink-0 text-slate-400 hover:bg-rose-500/10 hover:text-rose-300"
+                  className="shrink-0 text-[var(--app-muted)] hover:bg-rose-500/10 hover:text-rose-300"
                 >
                   <X className="size-4" />
                 </Button>
               )}
             </div>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[var(--app-muted)]">
               Text-based PDFs, Word documents, and UTF-8 text files are supported.
             </p>
           </div>
           </section>
 
           {analysis && (
-            <section className="space-y-4 rounded-xl border border-[#252836] bg-[#101119] p-4">
+            <section className="space-y-4 rounded-xl border border-[#252836] bg-[var(--app-surface)] p-4">
               <div className="flex items-start gap-3">
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-300">
                   <ClipboardList className="size-4" />
@@ -331,7 +331,7 @@ export function JobPostingModal({
                   <h3 className="text-sm font-semibold text-slate-100">
                     Review extracted details
                   </h3>
-                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                  <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
                   Confirm the AI draft before saving it to your tracker.
                   </p>
                 </div>
@@ -340,7 +340,7 @@ export function JobPostingModal({
                 <div className="space-y-2">
                   <label
                     htmlFor="analysis-company"
-                    className="text-xs text-slate-300"
+                    className="text-xs text-[var(--app-text)]"
                   >
                     Company
                   </label>
@@ -350,13 +350,13 @@ export function JobPostingModal({
                     onChange={(event) => setCompany(event.target.value)}
                     required
                     maxLength={120}
-                    className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                    className="h-10 border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white"
                   />
                 </div>
                 <div className="space-y-2">
                   <label
                     htmlFor="analysis-position"
-                    className="text-xs text-slate-300"
+                    className="text-xs text-[var(--app-text)]"
                   >
                     Job title
                   </label>
@@ -366,22 +366,22 @@ export function JobPostingModal({
                     onChange={(event) => setPosition(event.target.value)}
                     required
                     maxLength={120}
-                    className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                    className="h-10 border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white"
                   />
                 </div>
               </div>
-              <div className="space-y-2 rounded-lg border border-[#252836] bg-[#0b0c12] p-3">
-                <h4 className="flex items-center gap-2 text-xs font-semibold text-slate-200">
+              <div className="space-y-2 rounded-lg border border-[#252836] bg-[var(--app-surface-raised)] p-3">
+                <h4 className="flex items-center gap-2 text-xs font-semibold text-[var(--app-text)]">
                   <BriefcaseBusiness className="size-4 text-blue-300" />
                   Role overview
                 </h4>
-                <p className="text-xs leading-5 text-slate-300">
+                <p className="text-xs leading-5 text-[var(--app-text)]">
                   {analysis.summary || "No summary was extracted."}
                 </p>
                 {(analysis.location ||
                   analysis.workArrangement ||
                   analysis.employmentType) && (
-                  <p className="flex items-center gap-1.5 border-t border-[#252836] pt-2 text-[11px] text-slate-500">
+                  <p className="flex items-center gap-1.5 border-t border-[#252836] pt-2 text-[11px] text-[var(--app-muted)]">
                     {analysis.location && <MapPin className="size-3.5 shrink-0" />}
                     {[
                       analysis.location,
@@ -394,12 +394,12 @@ export function JobPostingModal({
                 )}
               </div>
               {analysis.keyRequirements.length > 0 && (
-                <div className="space-y-2 rounded-lg border border-[#252836] bg-[#0b0c12] p-3">
-                  <h4 className="flex items-center gap-2 text-xs font-semibold text-slate-200">
+                <div className="space-y-2 rounded-lg border border-[#252836] bg-[var(--app-surface-raised)] p-3">
+                  <h4 className="flex items-center gap-2 text-xs font-semibold text-[var(--app-text)]">
                     <CheckCircle2 className="size-4 text-emerald-300" />
                     Key requirements
                   </h4>
-                  <ul className="space-y-2 text-xs leading-5 text-slate-400">
+                  <ul className="space-y-2 text-xs leading-5 text-[var(--app-muted)]">
                     {analysis.keyRequirements
                       .slice(0, 8)
                       .map((requirement, index) => (
@@ -417,8 +417,8 @@ export function JobPostingModal({
                 </h4>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <label htmlFor="job-next-action" className="text-xs text-slate-300">
-                    Next action <span className="text-slate-500">(optional)</span>
+                  <label htmlFor="job-next-action" className="text-xs text-[var(--app-text)]">
+                    Next action <span className="text-[var(--app-muted)]">(optional)</span>
                   </label>
                   <Input
                     id="job-next-action"
@@ -426,19 +426,19 @@ export function JobPostingModal({
                     onChange={(event) => setNextAction(event.target.value)}
                     maxLength={280}
                     placeholder="e.g. Tailor resume and apply"
-                    className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                    className="h-10 border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="job-follow-up" className="text-xs text-slate-300">
-                    Reminder date <span className="text-slate-500">(optional)</span>
+                  <label htmlFor="job-follow-up" className="text-xs text-[var(--app-text)]">
+                    Reminder date <span className="text-[var(--app-muted)]">(optional)</span>
                   </label>
                   <Input
                     id="job-follow-up"
                     type="date"
                     value={followUpAt}
                     onChange={(event) => setFollowUpAt(event.target.value)}
-                    className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                    className="h-10 border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white"
                   />
                 </div>
               </div>
@@ -452,11 +452,11 @@ export function JobPostingModal({
             </p>
           )}
           </div>
-          <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-[#1f212d] bg-[#0d0e14] px-6 py-4">
+          <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-[var(--app-border)] bg-[#0d0e14] px-6 py-4">
             <Button
               type="button"
               variant="ghost"
-              className="text-slate-300 hover:bg-[#1f212d] hover:text-white"
+              className="text-[var(--app-text)] hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-text)]"
               onClick={() => setOpen(false)}
               disabled={analyzing || saving}
             >
@@ -468,7 +468,7 @@ export function JobPostingModal({
                 variant="outline"
                 onClick={() => void analyzePosting()}
                 disabled={analyzing || saving}
-                className="border-[#2b2e3b] text-slate-200 hover:bg-[#1f212d]"
+                className="border-[var(--app-border)] text-[var(--app-text)] hover:bg-[var(--app-surface-raised)]"
               >
                 Re-analyze
               </Button>
