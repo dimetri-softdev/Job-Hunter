@@ -370,17 +370,17 @@ export default function AnalyticsPage() {
         description="Spot patterns in your application pipeline, follow-ups, and roadmap progress."
       />
 
-      <section className="space-y-5 rounded-xl border border-[#1f212d] bg-[#12131a] p-6">
-        <div className="border-b border-[#1f212d] pb-3">
+      <section className="space-y-5 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-6">
+        <div className="border-b border-[var(--app-border)] pb-3">
           <h2 className="text-sm font-semibold text-white">
             Job-search pulse
           </h2>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[var(--app-muted)]">
             A snapshot of your current tracker stages and upcoming follow-ups.
           </p>
         </div>
         {applicationsLoading ? (
-          <div className="flex items-center gap-2 py-3 text-xs text-slate-400">
+          <div className="flex items-center gap-2 py-3 text-xs text-[var(--app-muted)]">
             <Loader2 className="h-4 w-4 animate-spin" />
             Loading your job-search pulse...
           </div>
@@ -390,8 +390,8 @@ export default function AnalyticsPage() {
           </p>
         ) : applications.length === 0 ? (
           <div className="rounded-lg border border-dashed border-[#2b2e3b] px-4 py-6 text-center">
-            <BriefcaseBusiness className="mx-auto h-5 w-5 text-slate-500" />
-            <p className="mt-2 text-xs text-slate-300">
+            <BriefcaseBusiness className="mx-auto h-5 w-5 text-[var(--app-muted)]" />
+            <p className="mt-2 text-xs text-[var(--app-text)]">
               Add or import applications to see your pipeline and follow-up
               insights here.
             </p>
@@ -435,10 +435,10 @@ export default function AnalyticsPage() {
                 return (
                   <div
                     key={metric.label}
-                    className="rounded-lg border border-[#1f212d] bg-[#0d0e14] p-4"
+                    className="rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] p-4"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--app-muted)]">
                         {metric.label}
                       </span>
                       <Icon className="h-4 w-4 text-blue-300" />
@@ -446,7 +446,7 @@ export default function AnalyticsPage() {
                     <p className="mt-2 text-2xl font-semibold text-white">
                       {metric.value}
                     </p>
-                    <p className="mt-1 text-[10px] text-slate-500">
+                    <p className="mt-1 text-[10px] text-[var(--app-muted)]">
                       {metric.detail}
                     </p>
                   </div>
@@ -460,7 +460,7 @@ export default function AnalyticsPage() {
                   <h3 className="text-xs font-semibold text-slate-200">
                     Current pipeline
                   </h3>
-                  <p className="mt-1 text-[10px] leading-4 text-slate-500">
+                  <p className="mt-1 text-[10px] leading-4 text-[var(--app-muted)]">
                     Each application is counted once at its current tracker
                     stage; these are not historical conversion rates.
                   </p>
@@ -472,8 +472,8 @@ export default function AnalyticsPage() {
                       .map((stage) => (
                         <div key={stage.value} className="space-y-1.5">
                           <div className="flex items-center justify-between text-[11px]">
-                            <span className="text-slate-300">{stage.label}</span>
-                            <span className="font-mono text-slate-400">
+                            <span className="text-[var(--app-text)]">{stage.label}</span>
+                            <span className="font-mono text-[var(--app-muted)]">
                               {stage.count}
                             </span>
                           </div>
@@ -493,7 +493,7 @@ export default function AnalyticsPage() {
                       ))}
                   </div>
                 ) : (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[var(--app-muted)]">
                     No applications have a recognized tracker status yet.
                   </p>
                 )}
@@ -504,12 +504,12 @@ export default function AnalyticsPage() {
                   <h3 className="text-xs font-semibold text-slate-200">
                     Follow-ups to review
                   </h3>
-                  <p className="mt-1 text-[10px] leading-4 text-slate-500">
+                  <p className="mt-1 text-[10px] leading-4 text-[var(--app-muted)]">
                     Overdue reminders and follow-ups due in the next 7 days.
                   </p>
                 </div>
                 {followUpsNeedingAttention.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-[#2b2e3b] px-3 py-4 text-xs text-slate-500">
+                  <p className="rounded-lg border border-dashed border-[#2b2e3b] px-3 py-4 text-xs text-[var(--app-muted)]">
                     No overdue or upcoming follow-ups. Add a follow-up date to
                     an application to see it here.
                   </p>
@@ -519,13 +519,13 @@ export default function AnalyticsPage() {
                       <li key={application.id}>
                         <Link
                           href={`/applications#${encodeURIComponent(application.id)}`}
-                          className="flex items-center justify-between gap-3 rounded-lg border border-[#1f212d] bg-[#0d0e14] px-3 py-2.5 transition hover:border-blue-500/30"
+                          className="flex items-center justify-between gap-3 rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2.5 transition hover:border-blue-500/30"
                         >
                           <span className="min-w-0">
                             <span className="block truncate text-xs font-medium text-slate-200">
                               {application.position} · {application.company}
                             </span>
-                            <span className="mt-1 block text-[10px] text-slate-500">
+                            <span className="mt-1 block text-[10px] text-[var(--app-muted)]">
                               {application.followUpDate.toLocaleDateString()}
                             </span>
                           </span>
@@ -535,7 +535,7 @@ export default function AnalyticsPage() {
                                 ? "text-rose-300"
                                 : application.daysUntil === 0
                                   ? "text-amber-300"
-                                  : "text-slate-400"
+                                  : "text-[var(--app-muted)]"
                             }`}
                           >
                             {application.daysUntil < 0
@@ -561,18 +561,18 @@ export default function AnalyticsPage() {
               </div>
             </div>
 
-            <div className="border-t border-[#1f212d] pt-5">
+            <div className="border-t border-[var(--app-border)] pt-5">
               <div className="mb-4">
                 <h3 className="text-xs font-semibold text-slate-200">
                   Where roles came from
                 </h3>
-                <p className="mt-1 text-[10px] leading-4 text-slate-500">
+                <p className="mt-1 text-[10px] leading-4 text-[var(--app-muted)]">
                   A count of the sources you chose to record, not a measure of
                   hiring success.
                 </p>
               </div>
               {sourceCounts.length === 0 ? (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[var(--app-muted)]">
                   Record a source on an application to start seeing your search
                   mix here.
                 </p>
@@ -581,8 +581,8 @@ export default function AnalyticsPage() {
                   {sourceCounts.map((item) => (
                     <div key={item.source} className="space-y-1.5">
                       <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-slate-300">{item.source}</span>
-                        <span className="font-mono text-slate-400">
+                        <span className="text-[var(--app-text)]">{item.source}</span>
+                        <span className="font-mono text-[var(--app-muted)]">
                           {item.count}
                         </span>
                       </div>
@@ -603,24 +603,24 @@ export default function AnalyticsPage() {
                 </div>
               )}
               {applicationsWithoutSource > 0 && (
-                <p className="mt-3 text-[10px] text-slate-500">
+                <p className="mt-3 text-[10px] text-[var(--app-muted)]">
                   {applicationsWithoutSource}{" "}
                   {applicationsWithoutSource === 1 ? "role has" : "roles have"}{" "}
                   no source recorded.
                 </p>
               )}
-              <div className="mt-6 border-t border-[#1f212d] pt-5">
+              <div className="mt-6 border-t border-[var(--app-border)] pt-5">
                 <h3 className="text-xs font-semibold text-slate-200">
                   Source progression signals
                 </h3>
-                <p className="mt-1 text-[10px] leading-4 text-slate-500">
+                <p className="mt-1 text-[10px] leading-4 text-[var(--app-muted)]">
                   Of applications with an observed Applied stage, how many
                   later made a recorded move to a later stage. This is a
                   small-sample pattern, not proof that a source caused an
                   outcome.
                 </p>
                 {sourceProgressRows.length === 0 ? (
-                  <p className="mt-3 text-xs text-slate-500">
+                  <p className="mt-3 text-xs text-[var(--app-muted)]">
                     Add a source to submitted applications to compare these
                     early signals.
                   </p>
@@ -629,8 +629,8 @@ export default function AnalyticsPage() {
                     {sourceProgressRows.map((row) => (
                       <div key={row.source} className="space-y-1.5">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                          <span className="text-slate-300">{row.source}</span>
-                          <span className="font-mono text-slate-400">
+                          <span className="text-[var(--app-text)]">{row.source}</span>
+                          <span className="font-mono text-[var(--app-muted)]">
                             {row.progressed}/{row.submitted} progressed ·{" "}
                             {row.rate}%
                             {row.submitted < 3 ? " · early signal" : ""}
@@ -656,12 +656,12 @@ export default function AnalyticsPage() {
         )}
       </section>
 
-      <section className="space-y-5 rounded-xl border border-[#1f212d] bg-[#12131a] p-6">
-        <div className="border-b border-[#1f212d] pb-3">
+      <section className="space-y-5 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-6">
+        <div className="border-b border-[var(--app-border)] pb-3">
           <h2 className="text-sm font-semibold text-white">
             Observed stage transitions
           </h2>
-          <p className="mt-1 text-xs leading-5 text-slate-500">
+          <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
             These counts use recorded status changes, not today&apos;s pipeline
             to guess past movement. Each percentage is the share of tracked
             applications that entered a stage and later made the specific next
@@ -669,7 +669,7 @@ export default function AnalyticsPage() {
           </p>
         </div>
         {applicationsLoading ? (
-          <div className="flex items-center gap-2 py-2 text-xs text-slate-400">
+          <div className="flex items-center gap-2 py-2 text-xs text-[var(--app-muted)]">
             <Loader2 className="size-4 animate-spin" aria-hidden="true" />
             Loading recorded stage changes...
           </div>
@@ -683,25 +683,25 @@ export default function AnalyticsPage() {
               {conversionRows.map((row) => (
                 <article
                   key={row.value}
-                  className="rounded-lg border border-[#1f212d] bg-[#0d0e14] p-4"
+                  className="rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] p-4"
                 >
                   <h3 className="text-xs font-semibold text-slate-200">
                     {row.label}
                   </h3>
                   <p className="mt-3 text-2xl font-semibold text-white">
                     {row.progressed}
-                    <span className="text-sm font-normal text-slate-500">
+                    <span className="text-sm font-normal text-[var(--app-muted)]">
                       {" "}
                       / {row.entered}
                     </span>
                   </p>
-                  <p className="mt-1 text-[10px] text-slate-500">
+                  <p className="mt-1 text-[10px] text-[var(--app-muted)]">
                     {row.rate}% made this recorded transition
                   </p>
                 </article>
               ))}
             </div>
-            <p className="text-[10px] leading-4 text-slate-500">
+            <p className="text-[10px] leading-4 text-[var(--app-muted)]">
               Tracking starts when this feature is deployed. Existing
               applications are recorded as a starting snapshot; their earlier
               transitions are not reconstructed. Newly recorded transitions
@@ -712,7 +712,7 @@ export default function AnalyticsPage() {
       </section>
 
       {loading ? (
-        <div className="flex h-48 items-center justify-center gap-2 text-slate-400">
+        <div className="flex h-48 items-center justify-center gap-2 text-[var(--app-muted)]">
           <Loader2 className="h-4 w-4 animate-spin" />
           <span className="text-xs">Loading your analytics...</span>
         </div>
@@ -728,10 +728,10 @@ export default function AnalyticsPage() {
               return (
                 <div
                   key={item.label}
-                  className="rounded-xl border border-[#1f212d] bg-[#12131a] p-5"
+                  className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 font-mono">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--app-muted)] font-mono">
                       {item.label}
                     </span>
                     <Icon className={`h-4 w-4 ${item.color}`} />
@@ -744,13 +744,13 @@ export default function AnalyticsPage() {
             })}
           </div>
 
-          <section className="space-y-5 rounded-xl border border-[#1f212d] bg-[#12131a] p-6">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#1f212d] pb-3">
+          <section className="space-y-5 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-6">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--app-border)] pb-3">
               <div>
                 <h2 className="text-sm font-semibold text-white">
                   Your job-search playbook
                 </h2>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-[var(--app-muted)]">
                   How saved fit assessments relate to later status changes
                   recorded in your application history.
                 </p>
@@ -764,7 +764,7 @@ export default function AnalyticsPage() {
             </div>
 
             {applicationsLoading ? (
-              <div className="flex items-center gap-2 py-3 text-xs text-slate-400">
+              <div className="flex items-center gap-2 py-3 text-xs text-[var(--app-muted)]">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 Loading your application history...
               </div>
@@ -773,14 +773,14 @@ export default function AnalyticsPage() {
                 {applicationsError}
               </p>
             ) : fitOutcomeRows.length === 0 ? (
-              <p className="py-3 text-xs leading-5 text-slate-400">
+              <p className="py-3 text-xs leading-5 text-[var(--app-muted)]">
                 As applications with saved fit assessments move from Applied to
                 later stages, this will summarize the transitions recorded
                 after status tracking begins.
               </p>
             ) : (
               <>
-                <p className="text-[11px] leading-5 text-slate-500">
+                <p className="text-[11px] leading-5 text-[var(--app-muted)]">
                   Progress means a recorded transition out of Applied to a
                   later stage. These are personal patterns, not proof that a
                   fit score caused an outcome. Status history begins with this
@@ -803,7 +803,7 @@ export default function AnalyticsPage() {
                         <span className="font-medium text-slate-200">
                           {row.label}
                         </span>
-                        <span className="shrink-0 font-mono text-slate-400">
+                        <span className="shrink-0 font-mono text-[var(--app-muted)]">
                           {row.progressed}/{row.submitted} progressed ·{" "}
                           {row.rate}%
                           {row.submitted < 3 && " · early signal"}
@@ -841,14 +841,14 @@ export default function AnalyticsPage() {
             }}
           />
 
-          <section className="rounded-xl border border-[#1f212d] bg-[#12131a] p-6">
-            <div className="mb-5 border-b border-[#1f212d] pb-3">
+          <section className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-6">
+            <div className="mb-5 border-b border-[var(--app-border)] pb-3">
               <h2 className="text-sm font-semibold text-white">
                 Project Progress
               </h2>
             </div>
             {projects.length === 0 ? (
-              <p className="py-8 text-center text-xs text-slate-500">
+              <p className="py-8 text-center text-xs text-[var(--app-muted)]">
                 Your project progress will appear here when you have a roadmap.
               </p>
             ) : (
@@ -871,11 +871,11 @@ export default function AnalyticsPage() {
                           <h3 className="truncate text-xs font-medium text-slate-200">
                             {project.title}
                           </h3>
-                          <p className="mt-1 truncate text-[10px] text-slate-500">
+                          <p className="mt-1 truncate text-[10px] text-[var(--app-muted)]">
                             {project.roadmapTitle}
                           </p>
                         </div>
-                        <span className="shrink-0 text-xs font-mono text-slate-400">
+                        <span className="shrink-0 text-xs font-mono text-[var(--app-muted)]">
                           {completed}/{project.tasks.length} · {progress}%
                         </span>
                       </div>
