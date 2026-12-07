@@ -130,3 +130,11 @@ No production AI provider usage export, provider invoice, payment-fee breakdown 
 - A GitHub Actions workflow has been added. Its run result must be checked after GitHub starts the workflow; no successful run is claimed here.
 - Light/dark visual QA, keyboard/accessibility checks, narrow-screen checks, and live/sandbox PayFast regression tests remain release gates.
 - No deployment or merge into `master` was performed.
+
+
+### Pull request and CI handoff
+- Opened draft PR #2 targeting `master`: https://github.com/dimetri-softdev/Job-Hunter/pull/2
+- The PR is intentionally draft and has not been merged.
+- The PR reports the branch as not mergeable at creation time; it is one commit behind `master`. Resolve/review that divergence before considering merge.
+- The configured GitHub Actions workflow has not returned any run records for the current head at the time of this log update. Do not treat CI as passed.
+- Pricing proposal now explicitly links its final decision to the AI cost measurement plan and preserves all current customer billing terms until evidence is available.
