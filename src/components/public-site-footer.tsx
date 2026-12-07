@@ -13,7 +13,7 @@ export function PublicSiteFooter() {
           >
             <BrandLogo className="h-14 w-[252px]" alt="" />
           </Link>
-          <p className="mt-2 max-w-sm text-xs leading-5 text-slate-500">
+          <p className="mt-2 max-w-sm text-xs leading-5 text-[var(--app-muted)]">
             A focused workspace for making your next career move with more
             clarity. Your application decisions stay yours.
           </p>
@@ -21,55 +21,55 @@ export function PublicSiteFooter() {
         <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
           <Link
             href="/guide"
-            className="text-slate-400 transition-colors hover:text-white"
+            className="text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
           >
             How it works
           </Link>
           <Link
             href="/resources/job-search-planner"
-            className="text-slate-400 transition-colors hover:text-white"
+            className="text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
           >
             Free job search planner
           </Link>
           <Link
             href="/resources/compare-job-offers"
-            className="text-slate-400 transition-colors hover:text-white"
+            className="text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
           >
             Compare job offers
           </Link>
           <Link
             href="/about"
-            className="text-slate-400 transition-colors hover:text-white"
+            className="text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
           >
             About
           </Link>
           <Link
             href="/contact"
-            className="text-slate-400 transition-colors hover:text-white"
+            className="text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
           >
             Contact us
           </Link>
           <Link
             href="/terms"
-            className="text-slate-400 transition-colors hover:text-white"
+            className="text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
           >
             Terms
           </Link>
           <Link
             href="/privacy"
-            className="text-slate-400 transition-colors hover:text-white"
+            className="text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
           >
             Privacy
           </Link>
           <Link
             href="/refunds"
-            className="text-slate-400 transition-colors hover:text-white"
+            className="text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
           >
             Refunds & cancellation
           </Link>
           <Link
             href="/login"
-            className="text-slate-400 transition-colors hover:text-white"
+            className="text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
           >
             Sign in
           </Link>
