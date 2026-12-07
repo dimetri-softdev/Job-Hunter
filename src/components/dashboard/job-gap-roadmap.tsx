@@ -72,7 +72,7 @@ export function JobGapRoadmap({
         <Sparkles className="h-3.5 w-3.5" />
         Build roadmap from gaps
       </DialogTrigger>
-      <DialogContent className="border-[#1f212d] bg-[#0d0e14] text-slate-100 sm:max-w-lg">
+      <DialogContent className="border-[var(--app-border)] bg-[#0d0e14] text-slate-100 sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-white">Build a focused roadmap</DialogTitle>
           <DialogDescription>
@@ -82,21 +82,21 @@ export function JobGapRoadmap({
         </DialogHeader>
         <div className="space-y-4">
           <div className="space-y-2">
-            <label htmlFor={`roadmap-level-${applicationId}`} className="text-xs text-slate-300">
+            <label htmlFor={`roadmap-level-${applicationId}`} className="text-xs text-[var(--app-text)]">
               Target level
             </label>
             <select
               id={`roadmap-level-${applicationId}`}
               value={targetLevel}
               onChange={(event) => setTargetLevel(event.target.value)}
-              className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
+              className="h-10 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
             >
               <option value="Junior">Junior</option>
               <option value="Intermediate">Intermediate</option>
               <option value="Senior">Senior</option>
             </select>
           </div>
-          <label className="flex items-start gap-2.5 rounded-lg border border-[#252836] bg-[#101119] p-3 text-xs leading-5 text-slate-400">
+          <label className="flex items-start gap-2.5 rounded-lg border border-[#252836] bg-[var(--app-surface)] p-3 text-xs leading-5 text-[var(--app-muted)]">
             <input
               type="checkbox"
               checked={consent}
