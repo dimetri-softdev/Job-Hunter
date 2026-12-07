@@ -96,7 +96,7 @@ export function Sidebar() {
   return (
     <>
       <aside
-        className={`relative z-30 hidden h-full shrink-0 overflow-hidden border-r border-[#1f212d] bg-[#0d0e14] transition-[width,border-color] duration-300 ease-in-out md:block ${
+        className={`relative z-30 hidden h-full shrink-0 overflow-hidden border-r border-[var(--app-border)] bg-[var(--app-surface)] transition-[width,border-color] duration-300 ease-in-out md:block ${
           collapsed ? "w-0 border-transparent" : "w-[4.75rem] md:w-64"
         }`}
       >
@@ -109,7 +109,7 @@ export function Sidebar() {
           aria-hidden={collapsed}
           inert={collapsed}
         >
-          <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#1f212d] px-1 md:px-4">
+          <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--app-border)] px-1 md:px-4">
             <div className="flex min-w-0 items-center gap-2 overflow-hidden">
               <BrandLogo compact className="size-9 md:hidden" />
               <BrandLogo className="hidden h-11 w-[198px] md:block" />
@@ -154,7 +154,7 @@ export function Sidebar() {
                     className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-2 text-center text-[9px] font-medium leading-tight transition-[color,background-color,border-color] duration-200 md:min-h-0 md:flex-row md:gap-3 md:px-3 md:py-2.5 md:text-left md:text-sm ${
                       isActive
                         ? "border-blue-500/20 bg-blue-600/10 text-blue-400"
-                        : "border-transparent text-slate-400 hover:bg-[#141620] hover:text-slate-200"
+                        : "border-transparent text-slate-400 hover:bg-[var(--app-surface-raised)] hover:text-slate-200"
                     }`}
                   >
                     <Icon className="h-5 w-5 shrink-0" />
@@ -181,7 +181,7 @@ export function Sidebar() {
           <button
             type="button"
             onClick={() => setCollapsed(false)}
-            className="rounded-r-lg border border-l-0 border-[#2b2e3b] bg-[#141620] p-2 text-slate-300 shadow-lg transition-colors hover:bg-blue-600 hover:text-white"
+            className="rounded-r-lg border border-l-0 border-[#2b2e3b] bg-[var(--app-surface-raised)] p-2 text-slate-300 shadow-lg transition-colors hover:bg-blue-600 hover:text-white"
             aria-label="Show dashboard navigation"
           >
             <ChevronRight className="h-4 w-4" />
@@ -197,7 +197,7 @@ export function MobileNavigation() {
 
   return (
     <nav
-      className="flex w-full shrink-0 items-center gap-2 overflow-x-auto border-b border-[#1f212d] bg-[#0d0e14] px-3 py-2 md:hidden"
+      className="flex w-full shrink-0 items-center gap-2 overflow-x-auto border-b border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2 md:hidden"
       aria-label="Dashboard navigation"
     >
       {navItems.map((item) => {
@@ -214,7 +214,7 @@ export function MobileNavigation() {
             className={`flex min-h-10 shrink-0 items-center gap-2 rounded-lg border px-3 text-xs font-medium transition-colors ${
               isActive
                 ? "border-blue-500/20 bg-blue-600/10 text-blue-400"
-                : "border-transparent text-slate-400 hover:bg-[#141620] hover:text-slate-200"
+                : "border-transparent text-slate-400 hover:bg-[var(--app-surface-raised)] hover:text-slate-200"
             }`}
           >
             <Icon className="size-4 shrink-0" aria-hidden="true" />

@@ -1,47 +1,36 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
 import { ActionHint } from "@/components/action-hint";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function PublicSiteHeader() {
   return (
-    <header className="border-b border-[#1f212d] bg-[#0d0e14]">
-      <nav
-        aria-label="Main navigation"
-        className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-10 lg:px-16"
-      >
-        <Link
-          href="/"
-          aria-label="JobHunter home"
-          className="inline-flex items-center gap-3 text-white"
-        >
-          {/* show full wordmark on small+ screens, compact mark on very small screens */}
+    <header className="app-header border-b">
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-10 lg:px-16">
+        <Link href="/" className="inline-flex items-center gap-3">
           <BrandLogo className="hidden sm:block" alt="JobHunter" />
           <BrandLogo compact className="sm:hidden" alt="JobHunter" />
           <span className="text-base font-bold sm:text-lg">JobHunter</span>
         </Link>
-
         <div className="flex items-center gap-2 text-xs sm:gap-4 sm:text-sm">
           <ActionHint label="See key features" className="hidden md:inline">
-            <Link href="/#features" className="text-slate-300 transition-colors hover:text-blue-300">Features</Link>
+            <Link href="/#features" className="transition-colors hover:text-blue-500">Features</Link>
           </ActionHint>
-
           <ActionHint label="Read the guide" className="inline-flex">
-            <Link href="/guide" className="text-slate-300 transition-colors hover:text-blue-300">Guide</Link>
+            <Link href="/guide" className="transition-colors hover:text-blue-500">Guide</Link>
           </ActionHint>
-
           <ActionHint label="Learn more about JobHunter" className="hidden md:inline">
-            <Link href="/about" className="text-slate-300 transition-colors hover:text-blue-300">About</Link>
+            <Link href="/about" className="transition-colors hover:text-blue-500">About</Link>
           </ActionHint>
-
+          <ThemeToggle />
           <ActionHint label="Sign in to your account" className="inline-flex">
             <Link
               href="/login"
-              className="rounded-lg border border-[#2b2e3b] px-2.5 py-2 font-medium text-white transition-colors hover:border-blue-500/40 hover:bg-blue-600/10 sm:px-3"
+              className="rounded-lg border border-[var(--app-border)] px-2.5 py-2 font-medium transition-colors hover:border-blue-500/40 hover:bg-blue-600/10 sm:px-3"
             >
               Sign in
             </Link>
           </ActionHint>
-
           <ActionHint label="Create a new account — get started" className="inline-flex">
             <Link
               href="/signup"
@@ -51,7 +40,7 @@ export function PublicSiteHeader() {
             </Link>
           </ActionHint>
         </div>
-      </nav>
+      </div>
     </header>
   );
 }

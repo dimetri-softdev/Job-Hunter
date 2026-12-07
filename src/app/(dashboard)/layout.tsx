@@ -16,7 +16,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-[#090a0f] text-slate-100 md:flex-row">
+    <div className="app-shell flex h-dvh flex-col overflow-hidden md:flex-row">
       <ApplicationReminderWatcher />
       <Sidebar />
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto">

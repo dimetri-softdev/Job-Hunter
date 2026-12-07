@@ -1,16 +1,84 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: dark;
+  --app-bg: #090a0f;
+  --app-surface: #0d0e14;
+  --app-surface-raised: #12131a;
+  --app-border: #1f212d;
+  --app-text: #e2e8f0;
+  --app-muted: #94a3b8;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --app-bg: #f5f7fb;
+  --app-surface: #ffffff;
+  --app-surface-raised: #eef2f8;
+  --app-border: #dce3ee;
+  --app-text: #172033;
+  --app-muted: #596579;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --app-bg: #f5f7fb;
+    --app-surface: #ffffff;
+    --app-surface-raised: #eef2f8;
+    --app-border: #dce3ee;
+    --app-text: #172033;
+    --app-muted: #596579;
+  }
+}
+
 @layer base {
   html {
     min-height: 100%;
-    background-color: #090a0f;
+    background-color: var(--app-bg);
   }
 
   body {
     min-height: 100vh;
-    background-color: #090a0f;
-    color: #e2e8f0;
+    background-color: var(--app-bg);
+    color: var(--app-text);
   }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.app-shell {
+  min-height: 100vh;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+.app-header {
+  border-color: var(--app-border);
+  background-color: var(--app-surface);
+  color: var(--app-text);
+}
+
+.theme-toggle {
+  border-color: var(--app-border);
+  background-color: var(--app-surface-raised);
+  color: var(--app-muted);
+}
+
+.theme-toggle:hover {
+  color: var(--app-text);
+  border-color: #3b82f6;
+}
+
+.route-transition {
+  min-height: 100%;
+  animation: route-enter 180ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @keyframes route-enter {
@@ -22,11 +90,6 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.route-transition {
-  min-height: 100%;
-  animation: route-enter 180ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
