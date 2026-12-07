@@ -107,3 +107,26 @@ The authentication flows retain their existing Supabase behavior and validation 
 - `fb55743`: migrate admin user-management panel surfaces, borders and muted text to semantic theme tokens.
 
 Admin action semantics, API requests, permission handling and confirmation flows were not intentionally changed. Destructive-action and status colours remain purpose-specific. The admin panel still needs visual QA for dialogs, tables, status chips and contrast in both themes.
+
+
+## Final modernization pass — current status
+
+### Completed in this pass
+- Authentication pages and shared auth controls now use the semantic theme palette.
+- Dashboard sidebar, mobile navigation surfaces, assistant chat, interview practice, exercise studio, study guide and mock interview room received theme-token updates.
+- Admin overview, user, feedback, billing and ads panels received shared surface/border/text token updates.
+- Job-fit, job-posting and roadmap generator dialogs, application assistant, roadmap/proof components, saved roadmaps, application activity, offer simulator, role-evidence worksheet and job-offer comparison surfaces received theme-token updates.
+- Shared Tailwind v4 semantic colour tokens now map the UI primitives (background, card, popover, primary, secondary, muted, accent, border, input, ring and destructive) to the light/dark theme palette. The Tailwind dark variant follows the resolved `data-theme="dark"` preference.
+- Assistant dialog uses shared theme surfaces.
+- Official lynx mark is configured as the browser/site icon.
+- Added `docs/BRAND-IDENTITY.md` and `docs/AI-COST-MEASUREMENT.md`.
+- Added `.github/workflows/quality.yml` for frontend lint, TypeScript, Prisma generation, production build and backend unit tests.
+
+### Important pricing decision
+No production AI provider usage export, provider invoice, payment-fee breakdown or infrastructure cost report was available during this repository-only pass. Existing `BillingUsageEvent` counts are feature quota counts, not token/cost telemetry. Therefore new prices, renamed plan IDs, quota changes and PayFast recurring-price migrations remain deliberately unchanged. The cost measurement document defines the telemetry and reconciliation needed before a pricing decision.
+
+### Verification status — not yet passed
+- GitHub source updates were committed, but no local checkout/build/test environment was available in this workflow.
+- A GitHub Actions workflow has been added. Its run result must be checked after GitHub starts the workflow; no successful run is claimed here.
+- Light/dark visual QA, keyboard/accessibility checks, narrow-screen checks, and live/sandbox PayFast regression tests remain release gates.
+- No deployment or merge into `master` was performed.
