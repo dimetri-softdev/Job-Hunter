@@ -20,10 +20,10 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-[#090a0f] text-slate-100">
+    <div className="min-h-screen bg-[var(--app-bg)] text-slate-100">
       <PublicSiteHeader />
       <main>
-        <section className="border-b border-white/10 bg-[#12131a]">
+        <section className="border-b border-[var(--app-border)] bg-[var(--app-surface-raised)]">
           <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16">
             <p className="text-xs font-semibold uppercase text-blue-300">
               About JobHunter · Created by Dimetri SoftDev
@@ -31,7 +31,7 @@ export default function AboutPage() {
             <h1 className="mt-4 max-w-4xl font-serif text-4xl leading-tight text-white sm:text-5xl">
               A more considered way to search for work.
             </h1>
-            <p className="mt-6 max-w-3xl text-base leading-7 text-slate-300">
+            <p className="mt-6 max-w-3xl text-base leading-7 text-[var(--app-text)]">
               Looking for work asks you to research roles, explain your
               experience, learn new skills, and follow up across many
               opportunities. JobHunter brings those pieces into one workspace,
@@ -48,7 +48,7 @@ export default function AboutPage() {
               <h2 className="mt-4 text-base font-semibold text-white">
                 Make fit easier to judge
               </h2>
-              <p className="mt-2 text-sm leading-6 text-slate-400">
+              <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
                 Compare your resume with a role and review the evidence, unknowns,
                 and gaps before deciding whether to apply.
               </p>
@@ -58,7 +58,7 @@ export default function AboutPage() {
               <h2 className="mt-4 text-base font-semibold text-white">
                 Keep a direction
               </h2>
-              <p className="mt-2 text-sm leading-6 text-slate-400">
+              <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
                 A self-reported career profile can help surface job titles to
                 explore and skills to strengthen.
               </p>
@@ -68,7 +68,7 @@ export default function AboutPage() {
               <h2 className="mt-4 text-base font-semibold text-white">
                 Keep the decision yours
               </h2>
-              <p className="mt-2 text-sm leading-6 text-slate-400">
+              <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
                 AI output is a starting point, not a promise of employment or a
                 substitute for reviewing a job posting yourself.
               </p>
@@ -78,7 +78,7 @@ export default function AboutPage() {
               <h2 className="mt-4 text-base font-semibold text-white">
                 Notice progress that counts
               </h2>
-              <p className="mt-2 text-sm leading-6 text-slate-400">
+              <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
                 A first-steps checklist and Career Momentum milestones recognize
                 profile setup, planning, and learning without streaks or
                 application-volume targets.
@@ -89,7 +89,7 @@ export default function AboutPage() {
               <h2 className="mt-4 text-base font-semibold text-white">
                 Shape your workspace
               </h2>
-              <p className="mt-2 text-sm leading-6 text-slate-400">
+              <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
                 Hide or show dashboard sections individually or all together.
                 Your layout preference is saved in your browser on this device.
               </p>
@@ -116,7 +116,7 @@ export default function AboutPage() {
                 >
                   Built by Dimetri SoftDev
                 </h2>
-                <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300">
+                <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--app-text)]">
                   Job hunting can be discouraging: you find a role that feels
                   right, then notice a few skills in the posting that you have
                   not built yet. That experience inspired JobHunter. I wanted to
@@ -129,14 +129,14 @@ export default function AboutPage() {
               </div>
             </div>
           </section>
-          <div className="mt-14 rounded-2xl border border-white/[0.08] bg-[#101119] p-6 sm:p-8">
+          <div className="mt-14 rounded-2xl border border-[var(--app-border)] bg-[#101119] p-6 sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">
               A tool for your process, not a decision-maker
             </p>
             <h2 className="mt-3 text-xl font-semibold text-white">
               Keep the human judgment where it belongs—with you.
             </h2>
-            <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-400">
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-[var(--app-muted)]">
               JobHunter can organize opportunities, review a pasted or pictured
               posting against your resume, suggest roles from your saved profile,
               draft application materials for you to review, and help you plan
