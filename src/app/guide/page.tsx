@@ -217,7 +217,7 @@ function MockWindow({
         <span className="size-2 rounded-full bg-rose-400/70" />
         <span className="size-2 rounded-full bg-amber-300/70" />
         <span className="size-2 rounded-full bg-emerald-300/70" />
-        <span className="ml-2 truncate text-[10px] text-slate-500">{title}</span>
+        <span className="ml-2 truncate text-[10px] text-[var(--app-muted)]">{title}</span>
       </div>
       <div className="p-4 sm:p-5">{children}</div>
     </div>
@@ -227,8 +227,8 @@ function MockWindow({
 function MockField({ label, value }: { label: string; value: string }) {
   return (
     <div className="space-y-1.5">
-      <p className="text-[10px] font-medium text-slate-400">{label}</p>
-      <div className="truncate rounded-md border border-[#292c39] bg-[#101119] px-2.5 py-2 text-[10px] text-slate-300">
+      <p className="text-[10px] font-medium text-[var(--app-muted)]">{label}</p>
+      <div className="truncate rounded-md border border-[#292c39] bg-[#101119] px-2.5 py-2 text-[10px] text-[var(--app-text)]">
         {value}
       </div>
     </div>
@@ -242,7 +242,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold text-white">Career profile</p>
-            <p className="mt-1 text-[10px] text-slate-500">
+            <p className="mt-1 text-[10px] text-[var(--app-muted)]">
               Your experience, in your words
             </p>
           </div>
@@ -272,7 +272,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold text-white">Your job list</p>
-            <p className="mt-1 text-[10px] text-slate-500">
+            <p className="mt-1 text-[10px] text-[var(--app-muted)]">
               Keep every next step in one place
             </p>
           </div>
@@ -291,12 +291,12 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
               className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 rounded-lg border border-[#252836] bg-[#101119] p-3 sm:grid-cols-[1fr_auto_auto]"
             >
               <p className="text-[10px] font-medium text-slate-200">
-                {company} <span className="text-slate-500">· {role}</span>
+                {company} <span className="text-[var(--app-muted)]">· {role}</span>
               </p>
               <span className="row-span-2 self-center rounded-full border border-blue-400/20 bg-blue-500/10 px-2 py-1 text-[9px] text-blue-200">
                 {status}
               </span>
-              <p className="text-[9px] text-slate-500 sm:col-auto">{next}</p>
+              <p className="text-[9px] text-[var(--app-muted)] sm:col-auto">{next}</p>
             </div>
           ))}
         </div>
@@ -312,7 +312,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
             <p className="text-xs font-semibold text-white">
               Product Support Specialist
             </p>
-            <p className="mt-1 text-[10px] text-slate-500">
+            <p className="mt-1 text-[10px] text-[var(--app-muted)]">
               Resume + job posting reviewed
             </p>
           </div>
@@ -325,7 +325,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
             <p className="text-[10px] font-semibold text-emerald-200">
               Your strengths
             </p>
-            <p className="mt-2 text-[9px] leading-4 text-slate-400">
+            <p className="mt-2 text-[9px] leading-4 text-[var(--app-muted)]">
               Customer communication · Troubleshooting
             </p>
           </div>
@@ -333,12 +333,12 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
             <p className="text-[10px] font-semibold text-amber-100">
               Things to check
             </p>
-            <p className="mt-2 text-[9px] leading-4 text-slate-400">
+            <p className="mt-2 text-[9px] leading-4 text-[var(--app-muted)]">
               Mention of ticketing tools · On-call expectations
             </p>
           </div>
         </div>
-        <p className="mt-3 flex items-center gap-1.5 text-[9px] text-slate-500">
+        <p className="mt-3 flex items-center gap-1.5 text-[9px] text-[var(--app-muted)]">
           <Check className="size-3 text-blue-300" />
           A guide for your review—not a hiring prediction
         </p>
@@ -354,7 +354,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
             <p className="text-xs font-semibold text-white">
               Product Support Specialist
             </p>
-            <p className="mt-1 text-[10px] text-slate-500">
+            <p className="mt-1 text-[10px] text-[var(--app-muted)]">
               Your next steps, one at a time
             </p>
           </div>
@@ -364,7 +364,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
           <div className="h-full w-1/2 rounded-full bg-blue-500" />
         </div>
         <div className="mt-4 space-y-2">
-          <p className="flex items-center gap-2 rounded-lg border border-emerald-400/15 bg-emerald-500/[0.05] p-2.5 text-[10px] text-slate-300">
+          <p className="flex items-center gap-2 rounded-lg border border-emerald-400/15 bg-emerald-500/[0.05] p-2.5 text-[10px] text-[var(--app-text)]">
             <CheckCircle2 className="size-3.5 text-emerald-300" />
             Practice writing a clear support reply
           </p>
@@ -372,7 +372,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
             <span className="size-3.5 rounded-full border border-blue-300" />
             Build a small troubleshooting guide
           </p>
-          <p className="flex items-center gap-2 rounded-lg border border-[#252836] p-2.5 text-[10px] text-slate-500">
+          <p className="flex items-center gap-2 rounded-lg border border-[#252836] p-2.5 text-[10px] text-[var(--app-muted)]">
             <span className="size-3.5 rounded-full border border-slate-600" />
             Add your project link or notes as proof
           </p>
@@ -394,7 +394,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
                 <CheckCircle2 className="size-3 text-blue-300" />
                 Troubleshooting guide
               </p>
-              <p className="mt-1 pl-[18px] text-[9px] text-slate-500">
+              <p className="mt-1 pl-[18px] text-[9px] text-[var(--app-muted)]">
                 3 tasks completed
               </p>
             </div>
@@ -404,13 +404,13 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
             </span>
           </div>
           <div className="rounded-lg border border-[#252836] bg-[#101119] p-3">
-            <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-500">
+            <p className="text-[9px] font-semibold uppercase tracking-wide text-[var(--app-muted)]">
               Editable draft
             </p>
             <p className="mt-3 text-[10px] font-semibold text-white">
               Project experience
             </p>
-            <p className="mt-1 text-[9px] leading-4 text-slate-400">
+            <p className="mt-1 text-[9px] leading-4 text-[var(--app-muted)]">
               Created a troubleshooting guide to help users resolve common
               issues with clear, step-by-step instructions.
             </p>
@@ -431,7 +431,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
             <p className="text-xs font-semibold text-white">
               Practice customer support troubleshooting
             </p>
-            <p className="mt-1 text-[10px] text-slate-500">
+            <p className="mt-1 text-[10px] text-[var(--app-muted)]">
               A small plan for one skill gap
             </p>
           </div>
@@ -454,7 +454,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
               ) : (
                 <span className="size-3.5 shrink-0 rounded-full border border-slate-600" />
               )}
-              <span className="text-[10px] text-slate-300">{task}</span>
+              <span className="text-[10px] text-[var(--app-text)]">{task}</span>
             </div>
           ))}
         </div>
@@ -462,7 +462,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
           <p className="text-[9px] font-semibold text-blue-200">
             Your proof
           </p>
-          <p className="mt-1 text-[9px] text-slate-400">
+          <p className="mt-1 text-[9px] text-[var(--app-muted)]">
             Add a project link or a few notes about what you completed.
           </p>
         </div>
@@ -483,7 +483,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
               key={label}
               className="rounded-lg border border-[#252836] bg-[#101119] p-2.5"
             >
-              <p className="text-[9px] text-slate-500">{label}</p>
+              <p className="text-[9px] text-[var(--app-muted)]">{label}</p>
               <p className="mt-1 text-sm font-semibold text-white">{value}</p>
             </div>
           ))}
@@ -493,7 +493,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
             <p className="text-[10px] font-semibold text-white">
               What matters to you?
             </p>
-            <span className="text-[9px] text-slate-500">Offer comparison</span>
+            <span className="text-[9px] text-[var(--app-muted)]">Offer comparison</span>
           </div>
           {[
             ["Work-life balance", "w-4/5"],
@@ -501,7 +501,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
             ["Commute", "w-2/5"],
           ].map(([label, width]) => (
             <div key={label} className="mt-2 flex items-center gap-2">
-              <span className="w-24 text-[9px] text-slate-400">{label}</span>
+              <span className="w-24 text-[9px] text-[var(--app-muted)]">{label}</span>
               <div className="h-1.5 flex-1 rounded-full bg-[#252836]">
                 <div className={`h-full ${width} rounded-full bg-blue-400`} />
               </div>
@@ -520,17 +520,17 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
             <p className="text-xs font-semibold text-white">
               Product Support Specialist
             </p>
-            <p className="mt-1 text-[10px] text-slate-500">
+            <p className="mt-1 text-[10px] text-[var(--app-muted)]">
               Practice at your own pace
             </p>
           </div>
           <Video className="size-5 text-cyan-300" />
         </div>
         <div className="mt-4 rounded-lg border border-[#252836] bg-[#101119] p-3">
-          <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-[9px] font-semibold uppercase tracking-wide text-[var(--app-muted)]">
             Practice question
           </p>
-          <p className="mt-2 text-[10px] leading-4 text-slate-300">
+          <p className="mt-2 text-[10px] leading-4 text-[var(--app-text)]">
             Tell me about a time you helped someone solve a difficult problem.
           </p>
         </div>
@@ -548,7 +548,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
           <CreditCard className="size-5 text-violet-300" />
           <div>
             <p className="text-xs font-semibold text-white">Your plan</p>
-            <p className="mt-1 text-[10px] text-slate-500">
+            <p className="mt-1 text-[10px] text-[var(--app-muted)]">
               Check access and usage before checkout
             </p>
           </div>
@@ -557,7 +557,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
           <p className="text-[10px] font-medium text-slate-200">
             Current access
           </p>
-          <p className="mt-1 text-[9px] leading-4 text-slate-400">
+          <p className="mt-1 text-[9px] leading-4 text-[var(--app-muted)]">
             Plan status · monthly AI allowances · renewal details
           </p>
         </div>
@@ -582,7 +582,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
             How do I add a job and set a follow-up?
           </p>
         </div>
-        <p className="mt-3 text-[9px] leading-4 text-slate-400">
+        <p className="mt-3 text-[9px] leading-4 text-[var(--app-muted)]">
           The assistant can explain features, but cannot access or change your
           account.
         </p>
@@ -595,14 +595,14 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold text-white">Your experience</p>
-          <p className="mt-1 text-[10px] text-slate-500">
+          <p className="mt-1 text-[10px] text-[var(--app-muted)]">
             Tell us what helped and what did not
           </p>
         </div>
         <MessageSquareText className="size-5 text-blue-300" />
       </div>
       <div className="mt-4 rounded-lg border border-[#252836] bg-[#101119] p-3">
-        <p className="text-[10px] text-slate-300">
+        <p className="text-[10px] text-[var(--app-text)]">
           How useful was JobHunter?
         </p>
         <div className="mt-2 flex gap-1.5 text-sm text-amber-300">
@@ -612,7 +612,7 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
         </div>
       </div>
       <div className="mt-2 rounded-lg border border-[#252836] bg-[#101119] p-3">
-        <p className="text-[10px] text-slate-500">
+        <p className="text-[10px] text-[var(--app-muted)]">
           What would you improve?
         </p>
         <div className="mt-2 h-8 rounded border border-[#252836] bg-[#0b0c12]" />
@@ -623,10 +623,10 @@ function GuideVisual({ kind }: { kind: VisualKind }) {
 
 export default function GuidePage() {
   return (
-    <div className="min-h-screen bg-[#090a0f] text-slate-100">
+    <div className="min-h-screen bg-[var(--app-bg)] text-slate-100">
       <PublicSiteHeader />
       <main>
-        <section className="relative overflow-hidden border-b border-white/10 bg-[#101119]">
+        <section className="relative overflow-hidden border-b border-[var(--app-border)] bg-[#101119]">
           <div
             aria-hidden="true"
             className="absolute -right-20 -top-28 size-96 rounded-full bg-blue-500/[0.08] blur-3xl"
@@ -638,7 +638,7 @@ export default function GuidePage() {
             <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight text-white sm:text-6xl">
               Your job search, one clear step at a time.
             </h1>
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[var(--app-muted)] sm:text-base">
               New here? Start with your profile, save a job you like, and use the
               pictures below to see what you can do next. You do not have to use
               every tool—pick what helps you.
@@ -671,7 +671,7 @@ export default function GuidePage() {
             >
               Your first steps
             </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-400">
+            <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
               Start with one or two of these. Skip anything that is not useful
               right now and come back whenever you like.
             </p>
@@ -702,7 +702,7 @@ export default function GuidePage() {
               <li key={step.title}>
                 <Link
                   href={step.href}
-                  className="block h-full rounded-xl border border-white/[0.08] bg-[#101119] p-4 transition hover:border-blue-400/30 hover:bg-[#141620] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
+                  className="block h-full rounded-xl border border-[var(--app-border)] bg-[#101119] p-4 transition hover:border-blue-400/30 hover:bg-[#141620] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
                 >
                   <span className="text-[10px] font-semibold uppercase tracking-wide text-blue-300">
                     Step {index + 1}
@@ -710,7 +710,7 @@ export default function GuidePage() {
                   <h3 className="mt-2 text-sm font-semibold text-white">
                     {step.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-5 text-slate-400">
+                  <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
                     {step.description}
                   </p>
                 </Link>
@@ -723,7 +723,7 @@ export default function GuidePage() {
           id="walkthrough"
           className="mx-auto max-w-7xl scroll-mt-8 px-6 py-8 sm:px-10 sm:py-12 lg:px-16"
         >
-          <div className="mb-5 flex items-center gap-3 text-xs text-slate-500">
+          <div className="mb-5 flex items-center gap-3 text-xs text-[var(--app-muted)]">
             <Sparkles className="size-4 text-blue-300" aria-hidden="true" />
             <p>Example screens are illustrations to help you find your way.</p>
           </div>
@@ -735,7 +735,7 @@ export default function GuidePage() {
                 <li
                   key={guide.number}
                   id={`guide-step-${guide.number}`}
-                  className="grid items-center gap-6 rounded-2xl border border-white/[0.08] bg-[#101119] p-5 sm:gap-8 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10"
+                  className="grid items-center gap-6 rounded-2xl border border-[var(--app-border)] bg-[#101119] p-5 sm:gap-8 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10"
                 >
                   <div className={visualOnLeft ? "lg:order-2" : ""}>
                     <div className="mb-4 flex items-center gap-2">
@@ -752,14 +752,14 @@ export default function GuidePage() {
                     <h2 className="max-w-lg text-xl font-semibold leading-snug text-white sm:text-2xl">
                       {guide.title}
                     </h2>
-                    <p className="mt-3 max-w-xl text-sm leading-6 text-slate-400">
+                    <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--app-muted)]">
                       {guide.body}
                     </p>
                     <ol className="mt-5 space-y-3">
                       {guide.steps.map((step, stepIndex) => (
                         <li
                           key={step}
-                          className="flex items-start gap-3 text-sm leading-6 text-slate-300"
+                          className="flex items-start gap-3 text-sm leading-6 text-[var(--app-text)]"
                         >
                           <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-blue-400/20 bg-blue-500/10 text-[10px] font-semibold text-blue-200">
                             {stepIndex + 1}
@@ -777,7 +777,7 @@ export default function GuidePage() {
                   </div>
                   <div className={visualOnLeft ? "lg:order-1" : ""}>
                     <GuideVisual kind={guide.visual} />
-                    <p className="mt-2 text-center text-[10px] text-slate-600">
+                    <p className="mt-2 text-center text-[10px] text-[var(--app-muted)]">
                       A sample view—not real account information
                     </p>
                   </div>
@@ -787,7 +787,7 @@ export default function GuidePage() {
           </ol>
         </section>
 
-        <section className="border-y border-white/[0.08] bg-[#101119]">
+        <section className="border-y border-[var(--app-border)] bg-[#101119]">
           <div className="mx-auto flex max-w-7xl flex-col gap-5 px-6 py-10 sm:px-10 sm:py-12 md:flex-row md:items-center md:justify-between lg:px-16">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">
@@ -796,7 +796,7 @@ export default function GuidePage() {
               <h2 className="mt-3 text-xl font-semibold text-white">
                 Use the suggestions as a starting point—not the final word.
               </h2>
-              <p className="mt-2 text-sm leading-6 text-slate-400">
+              <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
                 Review AI-generated content carefully, only share information
                 when you are comfortable, and make every career decision for
                 yourself.
