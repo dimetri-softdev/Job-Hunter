@@ -129,7 +129,7 @@ export default function HomePage() {
     <div className="app-shell min-h-screen">
       <PublicSiteHeader />
       <main className="overflow-hidden">
-        <section className="relative isolate border-b border-white/10">
+        <section className="relative isolate border-b border-[var(--app-border)]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[34rem] rounded-full bg-blue-600/10 blur-3xl"
@@ -140,11 +140,11 @@ export default function HomePage() {
                 <Sparkles className="size-3.5" aria-hidden="true" />
                 A clearer job search starts here
               </p>
-              <h1 className="mt-6 max-w-2xl text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-2xl text-4xl font-semibold leading-[1.12] tracking-tight text-[var(--app-text)] sm:text-5xl lg:text-6xl">
                 Find your fit. Build proof.{" "}
                 <span className="text-blue-300">Move forward.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+              <p className="mt-6 max-w-xl text-base leading-7 text-[var(--app-text)] sm:text-lg sm:leading-8">
                 Review how your experience fits a role, turn skill gaps into
                 practical projects, and prepare applications and interviews—all
                 while you stay in control.
@@ -169,7 +169,7 @@ export default function HomePage() {
                   className="h-12"
                 />
               </div>
-              <p className="mt-5 flex items-center gap-2 text-xs text-slate-500">
+              <p className="mt-5 flex items-center gap-2 text-xs text-[var(--app-muted)]">
                 <ShieldCheck className="size-4 shrink-0 text-emerald-300" aria-hidden="true" />
                 Some AI features ask before using saved information. You choose
                 what to share and stay in control of every decision.
@@ -181,13 +181,13 @@ export default function HomePage() {
               className="relative mx-auto w-full max-w-xl"
             >
               <div className="absolute -inset-4 rounded-[2rem] bg-blue-500/[0.06] blur-2xl" />
-              <div className="relative rounded-2xl border border-white/10 bg-[#11131b] p-4 shadow-2xl shadow-black/40 sm:p-6">
-                <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+              <div className="relative rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-4 shadow-2xl shadow-black/40 sm:p-6">
+                <div className="flex items-center justify-between border-b border-[var(--app-border)] pb-4">
                   <div>
-                    <p className="text-xs font-medium text-slate-400">
+                    <p className="text-xs font-medium text-[var(--app-muted)]">
                       YOUR SEARCH WORKSPACE
                     </p>
-                    <p className="mt-1 text-sm font-semibold text-white">
+                    <p className="mt-1 text-sm font-semibold text-[var(--app-text)]">
                       One thoughtful step at a time
                     </p>
                   </div>
@@ -199,14 +199,14 @@ export default function HomePage() {
                 <div className="mt-4 rounded-xl border border-blue-400/15 bg-blue-500/[0.05] p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3">
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#202538] text-blue-200">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-200">
                         <FileSearch className="size-4" aria-hidden="true" />
                       </span>
                       <div>
-                        <p className="text-sm font-semibold text-white">
+                        <p className="text-sm font-semibold text-[var(--app-text)]">
                           Job-fit review
                         </p>
-                        <p className="mt-1 text-xs text-slate-400">
+                        <p className="mt-1 text-xs text-[var(--app-muted)]">
                           Product Designer · Example role
                         </p>
                       </div>
@@ -216,19 +216,19 @@ export default function HomePage() {
                     </span>
                   </div>
                   <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                    <div className="rounded-lg border border-white/[0.07] bg-[#0b0d13] p-3">
+                    <div className="rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] p-3">
                       <p className="text-[10px] font-semibold uppercase tracking-wide text-emerald-300">
                         Relevant evidence
                       </p>
-                      <p className="mt-1.5 text-xs leading-5 text-slate-300">
+                      <p className="mt-1.5 text-xs leading-5 text-[var(--app-text)]">
                         Skills and experience to highlight
                       </p>
                     </div>
-                    <div className="rounded-lg border border-white/[0.07] bg-[#0b0d13] p-3">
+                    <div className="rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] p-3">
                       <p className="text-[10px] font-semibold uppercase tracking-wide text-amber-200">
                         Questions to check
                       </p>
-                      <p className="mt-1.5 text-xs leading-5 text-slate-300">
+                      <p className="mt-1.5 text-xs leading-5 text-[var(--app-text)]">
                         Gaps and details to confirm
                       </p>
                     </div>
@@ -236,35 +236,35 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border border-white/[0.08] bg-[#0d0f16] p-4">
-                    <div className="flex items-center gap-2 text-slate-300">
+                  <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] p-4">
+                    <div className="flex items-center gap-2 text-[var(--app-text)]">
                       <ListChecks className="size-4 text-sky-300" aria-hidden="true" />
                       <span className="text-xs font-medium">Next step</span>
                     </div>
-                    <p className="mt-3 text-sm font-semibold text-white">
+                    <p className="mt-3 text-sm font-semibold text-[var(--app-text)]">
                       Build evidence
                     </p>
-                    <div className="mt-3 flex items-center gap-2 text-[11px] text-slate-500">
+                    <div className="mt-3 flex items-center gap-2 text-[11px] text-[var(--app-muted)]">
                       <span className="flex size-4 items-center justify-center rounded-full bg-emerald-400/10 text-emerald-300">
                         <Check className="size-2.5" aria-hidden="true" />
                       </span>
                       A project linked to a skill gap
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/[0.08] bg-[#0d0f16] p-4">
-                    <div className="flex items-center gap-2 text-slate-300">
+                  <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] p-4">
+                    <div className="flex items-center gap-2 text-[var(--app-text)]">
                       <BriefcaseBusiness className="size-4 text-amber-200" aria-hidden="true" />
                       <span className="text-xs font-medium">Application tracker</span>
                     </div>
-                    <p className="mt-3 text-sm font-semibold text-white">
+                    <p className="mt-3 text-sm font-semibold text-[var(--app-text)]">
                       Keep follow-ups visible
                     </p>
-                    <p className="mt-2 text-[11px] leading-5 text-slate-500">
+                    <p className="mt-2 text-[11px] leading-5 text-[var(--app-muted)]">
                       Roles, stages, and next actions together
                     </p>
                   </div>
                 </div>
-                <p className="mt-4 text-center text-[10px] text-slate-600">
+                <p className="mt-4 text-center text-[10px] text-[var(--app-muted)]">
                   Illustrative preview · example content
                 </p>
               </div>
@@ -280,10 +280,10 @@ export default function HomePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">
               Your search, in one place
             </p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--app-text)] sm:text-3xl">
               From first look to next step.
             </h2>
-            <p className="mt-3 text-sm leading-6 text-slate-400 sm:text-base">
+            <p className="mt-3 text-sm leading-6 text-[var(--app-muted)] sm:text-base">
               Practical tools to help you evaluate opportunities, stay organized,
               and make progress at your own pace.
             </p>
@@ -294,13 +294,13 @@ export default function HomePage() {
               return (
                 <article
                   key={feature.title}
-                  className={`rounded-xl border border-white/[0.08] border-t-2 ${feature.border} bg-[#101119] p-5 transition-colors hover:bg-[#131520]`}
+                  className={`rounded-xl border border-[var(--app-border)] border-t-2 ${feature.border} bg-[var(--app-surface)] p-5 transition-colors hover:bg-[var(--app-surface-raised)]`}
                 >
                   <Icon className={`size-5 ${feature.tone}`} aria-hidden="true" />
-                  <h3 className="mt-5 text-sm font-semibold text-white">
+                  <h3 className="mt-5 text-sm font-semibold text-[var(--app-text)]">
                     {feature.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-5 text-slate-400">
+                  <p className="mt-2 text-xs leading-5 text-[var(--app-muted)]">
                     {feature.description}
                   </p>
                 </article>
@@ -309,14 +309,14 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="border-y border-white/[0.08] bg-[#101119]">
+        <section className="border-y border-[var(--app-border)] bg-[var(--app-surface)]">
           <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">
                   A simple rhythm
                 </p>
-                <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--app-text)] sm:text-3xl">
                   Make progress you can see.
                 </h2>
               </div>
@@ -327,7 +327,7 @@ export default function HomePage() {
                 Read the guide <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-slate-400">
+            <p className="mt-4 max-w-2xl text-sm leading-6 text-[var(--app-muted)]">
               Looking for a practical starting point? Use our free{" "}
               <Link
                 href="/resources/job-search-planner"
@@ -341,15 +341,15 @@ export default function HomePage() {
               {steps.map((step) => (
                 <li
                   key={step.number}
-                  className="border-t border-white/10 pt-4"
+                  className="border-t border-[var(--app-border)] pt-4"
                 >
                   <span className="font-mono text-xs text-blue-300">
                     {step.number}
                   </span>
-                  <h3 className="mt-4 text-sm font-semibold text-white">
+                  <h3 className="mt-4 text-sm font-semibold text-[var(--app-text)]">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-5 text-slate-400">
+                  <p className="mt-2 text-xs leading-5 text-[var(--app-muted)]">
                     {step.body}
                   </p>
                 </li>
@@ -363,15 +363,15 @@ export default function HomePage() {
             <div className="flex items-start gap-3">
               <ShieldCheck className="mt-0.5 size-5 shrink-0 text-blue-300" aria-hidden="true" />
               <div>
-                <h2 className="text-sm font-semibold text-white">
+                <h2 className="text-sm font-semibold text-[var(--app-text)]">
                   You stay in control
                 </h2>
-                <p className="mt-2 max-w-2xl text-xs leading-5 text-slate-400">
+                <p className="mt-2 max-w-2xl text-xs leading-5 text-[var(--app-muted)]">
                   Some AI features ask for consent before processing saved
                   information. Review every suggestion; JobHunter does not
                   apply to jobs on your behalf.
                 </p>
-                <p className="mt-3 text-[11px] font-medium text-slate-500">
+                <p className="mt-3 text-[11px] font-medium text-[var(--app-muted)]">
                   Created by Dimetri SoftDev
                 </p>
               </div>
