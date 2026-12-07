@@ -110,7 +110,7 @@ export function ApplicationActivity({
             <select
               name="kind"
               aria-label="Update type"
-              className="h-9 rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-2 text-xs text-white outline-none focus-visible:border-blue-400"
+              className="h-9 rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-2 text-xs text-white outline-none focus-visible:border-blue-400"
             >
               <option value="NOTE">Note</option>
               <option value="FOLLOW_UP">Follow-up</option>
@@ -126,7 +126,7 @@ export function ApplicationActivity({
               required
               aria-label="Write an application update"
               placeholder="What happened? Add useful details for your future self."
-              className="min-h-9 resize-y border-[#2b2e3b] bg-[#090a0f] text-xs text-white placeholder:text-slate-500"
+              className="min-h-9 resize-y border-[var(--app-border)] bg-[var(--app-bg)] text-xs text-white placeholder:text-[var(--app-muted)]"
             />
           </div>
           <div className="flex justify-end">
@@ -165,32 +165,32 @@ export function ApplicationActivity({
           </div>
         )}
         {loading ? (
-          <p className="inline-flex items-center gap-2 text-xs text-slate-400">
+          <p className="inline-flex items-center gap-2 text-xs text-[var(--app-muted)]">
             <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
             Loading history...
           </p>
         ) : loaded && activities.length === 0 ? (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--app-muted)]">
             No updates yet. Add an interview, follow-up, or note to build this
             application&apos;s history.
           </p>
         ) : (
-          <ol className="space-y-3 border-l border-[#2b2e3b] pl-3">
+          <ol className="space-y-3 border-l border-[var(--app-border)] pl-3">
             {activities.map((activity) => (
               <li key={activity.id} className="relative space-y-1">
                 <span className="absolute -left-[1.05rem] top-1 size-2 rounded-full border border-violet-300 bg-[#0d0e14]" />
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                  <span className="text-[11px] font-medium text-slate-200">
+                  <span className="text-[11px] font-medium text-[var(--app-text)]">
                     {activityLabels[activity.kind] ?? "Update"}
                   </span>
                   <time
                     dateTime={activity.createdAt}
-                    className="text-[10px] text-slate-500"
+                    className="text-[10px] text-[var(--app-muted)]"
                   >
                     {new Date(activity.createdAt).toLocaleString()}
                   </time>
                 </div>
-                <p className="whitespace-pre-wrap break-words text-[11px] leading-4 text-slate-400">
+                <p className="whitespace-pre-wrap break-words text-[11px] leading-4 text-[var(--app-muted)]">
                   {activity.detail}
                 </p>
               </li>
