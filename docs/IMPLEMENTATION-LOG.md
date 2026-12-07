@@ -74,3 +74,16 @@ Additional commits:
 - `0f857ef`: migrate Dashboard page surfaces and text.
 
 This is a targeted semantic-token pass, not a guarantee that every nested component, status badge, form control or embedded widget is fully theme-aware. A visual QA pass remains required.
+
+
+## Continued dashboard workflow theme pass
+
+Additional commits:
+- `844144b`: migrate Applications page surfaces and muted text.
+- `8c9e6fb`: migrate Analytics page surfaces and muted text.
+- `095abc9`: migrate Roadmaps page surfaces and muted text.
+- `78fbb52`: migrate Cover Letter page surfaces and muted text.
+- `50cf35b`: migrate Resume Update page surfaces and muted text.
+- `a165e0b`: migrate Feedback page surfaces and muted text.
+
+The main dashboard workflows now have an initial semantic-token pass. Nested modals, forms, charts, feature-specific components, admin views, authentication screens and resource pages remain to be checked. No browser or automated build/test verification has been run.
