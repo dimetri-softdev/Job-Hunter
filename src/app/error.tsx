@@ -6,7 +6,7 @@ export default function ErrorPage({
   unstable_retry: () => void;
 }) {
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-[#090a0f] px-6 py-16 text-slate-100">
+    <main className="flex min-h-dvh items-center justify-center bg-[var(--app-bg)] px-6 py-16 text-slate-100">
       <div
         aria-labelledby="error-title"
         className="w-full max-w-lg space-y-5 text-center"
@@ -20,7 +20,7 @@ export default function ErrorPage({
         >
           Let’s try that again
         </h1>
-        <p className="text-sm leading-6 text-slate-400">
+        <p className="text-sm leading-6 text-[var(--app-muted)]">
           We couldn’t load this page just now. Please try again or come back in
           a moment.
         </p>
