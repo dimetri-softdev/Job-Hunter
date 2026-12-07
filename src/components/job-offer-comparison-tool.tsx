@@ -79,7 +79,7 @@ function RatingSelect({
         onChange={(event) =>
           onChange(event.target.value ? Number(event.target.value) : null)
         }
-        className="min-h-10 w-full rounded-lg border border-[#303342] bg-[#0b0c12] px-3 text-sm text-slate-200 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
+        className="min-h-10 w-full rounded-lg border border-[#303342] bg-[var(--app-surface-raised)] px-3 text-sm text-[var(--app-text)] outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
       >
         <option value="">Not rated</option>
         {[1, 2, 3, 4, 5].map((rating) => (
@@ -124,7 +124,7 @@ export function JobOfferComparisonTool() {
   return (
     <section
       aria-labelledby="comparison-tool-heading"
-      className="rounded-2xl border border-blue-400/20 bg-[#101119] p-5 sm:p-7"
+      className="rounded-2xl border border-blue-400/20 bg-[var(--app-surface)] p-5 sm:p-7"
     >
       <div className="flex items-start gap-3">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/10 text-blue-200">
@@ -137,7 +137,7 @@ export function JobOfferComparisonTool() {
           >
             Compare two job offers against your priorities
           </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-400">
+          <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
             Rate each offer from 1 to 5, then choose which factors matter most.
             Your entries stay in this browser session and are not saved or sent
             to JobHunter.
@@ -147,32 +147,32 @@ export function JobOfferComparisonTool() {
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-xs font-medium text-slate-300">
+          <span className="mb-1.5 block text-xs font-medium text-[var(--app-text)]">
             First offer label
           </span>
           <input
             value={firstName}
             maxLength={60}
             onChange={(event) => setFirstName(event.target.value)}
-            className="min-h-10 w-full rounded-lg border border-[#303342] bg-[#0b0c12] px-3 text-sm text-white outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
+            className="min-h-10 w-full rounded-lg border border-[#303342] bg-[var(--app-surface-raised)] px-3 text-sm text-white outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
           />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-xs font-medium text-slate-300">
+          <span className="mb-1.5 block text-xs font-medium text-[var(--app-text)]">
             Second offer label
           </span>
           <input
             value={secondName}
             maxLength={60}
             onChange={(event) => setSecondName(event.target.value)}
-            className="min-h-10 w-full rounded-lg border border-[#303342] bg-[#0b0c12] px-3 text-sm text-white outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
+            className="min-h-10 w-full rounded-lg border border-[#303342] bg-[var(--app-surface-raised)] px-3 text-sm text-white outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
           />
         </label>
       </div>
 
       <div className="mt-6 overflow-x-auto rounded-xl border border-white/10">
         <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-          <thead className="bg-[#151722] text-xs uppercase tracking-wide text-slate-400">
+          <thead className="bg-[#151722] text-xs uppercase tracking-wide text-[var(--app-muted)]">
             <tr>
               <th scope="col" className="p-3 font-medium">
                 Factor
@@ -191,11 +191,11 @@ export function JobOfferComparisonTool() {
           <tbody className="divide-y divide-white/[0.08] bg-[#0d0f16]">
             {CRITERIA.map(({ key, label }) => (
               <tr key={key}>
-                <th scope="row" className="p-3 font-medium text-slate-200">
+                <th scope="row" className="p-3 font-medium text-[var(--app-text)]">
                   {label}
                 </th>
                 <td className="p-3">
-                  <label className="flex items-center gap-2 text-xs text-slate-400">
+                  <label className="flex items-center gap-2 text-xs text-[var(--app-muted)]">
                     <span className="sr-only">{label} importance</span>
                     <select
                       value={weights[key] ?? 1}
@@ -205,7 +205,7 @@ export function JobOfferComparisonTool() {
                           [key]: Number(event.target.value),
                         }))
                       }
-                      className="min-h-10 rounded-lg border border-[#303342] bg-[#0b0c12] px-2 text-sm text-slate-200 outline-none focus:border-blue-400"
+                      className="min-h-10 rounded-lg border border-[#303342] bg-[var(--app-surface-raised)] px-2 text-sm text-[var(--app-text)] outline-none focus:border-blue-400"
                     >
                       <option value={1}>1</option>
                       <option value={2}>2</option>
@@ -244,7 +244,7 @@ export function JobOfferComparisonTool() {
         </table>
       </div>
 
-      <p className="mt-3 text-xs leading-5 text-slate-500">
+      <p className="mt-3 text-xs leading-5 text-[var(--app-muted)]">
         Scores are a structured reflection aid, not a recommendation. Only
         factors rated for both offers are included, so each score uses the same
         criteria and importance weights. Verify compensation, benefits, and
@@ -253,10 +253,10 @@ export function JobOfferComparisonTool() {
 
       <div
         aria-live="polite"
-        className="mt-5 rounded-xl border border-white/10 bg-[#0b0c12] p-4 sm:p-5"
+        className="mt-5 rounded-xl border border-white/10 bg-[var(--app-surface-raised)] p-4 sm:p-5"
       >
         {!comparison ? (
-          <p className="text-sm leading-6 text-slate-400">
+          <p className="text-sm leading-6 text-[var(--app-muted)]">
             Rate at least one factor for both offers to see a like-for-like
             comparison.
           </p>
@@ -266,20 +266,20 @@ export function JobOfferComparisonTool() {
               Weighted reflection score
             </h3>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <p className="rounded-lg border border-white/[0.08] bg-[#101119] p-3 text-sm text-slate-300">
+              <p className="rounded-lg border border-white/[0.08] bg-[var(--app-surface)] p-3 text-sm text-[var(--app-text)]">
                 {firstName.trim() || "First offer"}:{" "}
                 <strong className="text-white">
                   {comparison.first.toFixed(2)} / 5
                 </strong>
               </p>
-              <p className="rounded-lg border border-white/[0.08] bg-[#101119] p-3 text-sm text-slate-300">
+              <p className="rounded-lg border border-white/[0.08] bg-[var(--app-surface)] p-3 text-sm text-[var(--app-text)]">
                 {secondName.trim() || "Second offer"}:{" "}
                 <strong className="text-white">
                   {comparison.second.toFixed(2)} / 5
                 </strong>
               </p>
             </div>
-            <p className="mt-3 text-xs text-slate-500">
+            <p className="mt-3 text-xs text-[var(--app-muted)]">
               Based on {comparison.comparedCriteria} factor
               {comparison.comparedCriteria === 1 ? "" : "s"} rated for both
               offers. A higher score does not automatically make an offer
@@ -290,7 +290,7 @@ export function JobOfferComparisonTool() {
                 {comparison.advantages.map((advantage) => (
                   <li
                     key={advantage.key}
-                    className="text-xs leading-5 text-slate-400"
+                    className="text-xs leading-5 text-[var(--app-muted)]"
                   >
                     {advantage.label}:{" "}
                     {advantage.difference > 0
