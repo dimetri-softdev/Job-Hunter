@@ -17,6 +17,8 @@ jobs:
   frontend:
     name: Frontend lint, typecheck and production build
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/jobhunter?schema=public
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,6 +26,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Generate Prisma client
+        run: npx prisma generate
       - name: Lint
         run: npm run lint
       - name: TypeScript
@@ -35,7 +39,6 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
           NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
           NEXT_PUBLIC_SITE_URL: http://localhost:3000
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/jobhunter?schema=public
 
   backend:
     name: Backend unit tests
