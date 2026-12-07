@@ -285,19 +285,19 @@ export function OfferTradeoffSimulator({
   }
 
   return (
-    <section className="space-y-5 rounded-xl border border-[#1f212d] bg-[#12131a] p-6">
-      <div className="border-b border-[#1f212d] pb-3">
+    <section className="space-y-5 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-6">
+      <div className="border-b border-[var(--app-border)] pb-3">
         <h2 className="text-sm font-semibold text-white">
           Offer trade-off simulator
         </h2>
-        <p className="mt-1 text-xs leading-5 text-slate-500">
+        <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
           Compare up to three offers using the factors that matter to you. Scores
           are relative to the offers selected, not a universal recommendation.
         </p>
       </div>
 
       {loading ? (
-        <div className="flex items-center gap-2 py-2 text-xs text-slate-400">
+        <div className="flex items-center gap-2 py-2 text-xs text-[var(--app-muted)]">
           <Loader2 className="h-4 w-4 animate-spin" />
           Loading offered roles...
         </div>
@@ -306,7 +306,7 @@ export function OfferTradeoffSimulator({
           {error}
         </p>
       ) : offers.length === 0 ? (
-        <p className="text-xs leading-5 text-slate-400">
+        <p className="text-xs leading-5 text-[var(--app-muted)]">
           Mark an application as Offered to add it here. Offer details stay
           private to your account.{" "}
           <Link
@@ -319,7 +319,7 @@ export function OfferTradeoffSimulator({
       ) : (
         <>
           <fieldset className="space-y-2">
-            <legend className="mb-2 text-xs font-medium text-slate-300">
+            <legend className="mb-2 text-xs font-medium text-[var(--app-text)]">
               Choose up to 3 offers
             </legend>
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -331,7 +331,7 @@ export function OfferTradeoffSimulator({
                     className={`flex cursor-pointer items-start gap-2 rounded-lg border p-3 text-xs ${
                       selected
                         ? "border-blue-500/40 bg-blue-500/[0.06] text-slate-100"
-                        : "border-[#252836] bg-[#101119] text-slate-400"
+                        : "border-[#252836] bg-[var(--app-surface)] text-[var(--app-muted)]"
                     } ${
                       !selected && selectedIds.length >= 3
                         ? "cursor-not-allowed opacity-50"
@@ -349,7 +349,7 @@ export function OfferTradeoffSimulator({
                       <span className="block truncate font-medium">
                         {offer.company}
                       </span>
-                      <span className="mt-1 block truncate text-[11px] text-slate-500">
+                      <span className="mt-1 block truncate text-[11px] text-[var(--app-muted)]">
                         {offer.position}
                       </span>
                     </span>
@@ -361,7 +361,7 @@ export function OfferTradeoffSimulator({
 
           {selectedOffers.length > 0 && (
             <div className="space-y-3">
-              <h3 className="text-xs font-semibold text-slate-200">
+              <h3 className="text-xs font-semibold text-[var(--app-text)]">
                 Offer details
               </h3>
               <div className="grid gap-3 lg:grid-cols-3">
@@ -372,13 +372,13 @@ export function OfferTradeoffSimulator({
                   return (
                     <div
                       key={offer.id}
-                      className="space-y-3 rounded-xl border border-[#252836] bg-[#101119] p-4"
+                      className="space-y-3 rounded-xl border border-[#252836] bg-[var(--app-surface)] p-4"
                     >
                       <div>
                         <h4 className="truncate text-xs font-semibold text-white">
                           {offer.company}
                         </h4>
-                        <p className="mt-1 truncate text-[11px] text-slate-500">
+                        <p className="mt-1 truncate text-[11px] text-[var(--app-muted)]">
                           {offer.position}
                         </p>
                       </div>
@@ -386,7 +386,7 @@ export function OfferTradeoffSimulator({
                         <div className="space-y-1">
                           <label
                             htmlFor={`compensation-${offer.id}`}
-                            className="text-[10px] text-slate-500"
+                            className="text-[10px] text-[var(--app-muted)]"
                           >
                             Annual compensation
                           </label>
@@ -405,13 +405,13 @@ export function OfferTradeoffSimulator({
                                   : Number(event.target.value),
                               )
                             }
-                            className="h-9 border-[#2b2e3b] bg-[#090a0f] text-xs text-white"
+                            className="h-9 border-[var(--app-border)] bg-[var(--app-bg)] text-xs text-white"
                           />
                         </div>
                         <div className="space-y-1">
                           <label
                             htmlFor={`currency-${offer.id}`}
-                            className="text-[10px] text-slate-500"
+                            className="text-[10px] text-[var(--app-muted)]"
                           >
                             Currency
                           </label>
@@ -427,14 +427,14 @@ export function OfferTradeoffSimulator({
                               )
                             }
                             placeholder="USD"
-                            className="h-9 border-[#2b2e3b] bg-[#090a0f] text-xs uppercase text-white"
+                            className="h-9 border-[var(--app-border)] bg-[var(--app-bg)] text-xs uppercase text-white"
                           />
                         </div>
                       </div>
                       <div className="space-y-1">
                         <label
                           htmlFor={`commute-${offer.id}`}
-                          className="text-[10px] text-slate-500"
+                          className="text-[10px] text-[var(--app-muted)]"
                         >
                           One-way commute (minutes)
                         </label>
@@ -453,7 +453,7 @@ export function OfferTradeoffSimulator({
                                 : Number(event.target.value),
                             )
                           }
-                          className="h-9 border-[#2b2e3b] bg-[#090a0f] text-xs text-white"
+                          className="h-9 border-[var(--app-border)] bg-[var(--app-bg)] text-xs text-white"
                         />
                       </div>
                       {(
@@ -466,7 +466,7 @@ export function OfferTradeoffSimulator({
                         <div key={key} className="space-y-1">
                           <label
                             htmlFor={`${key}-${offer.id}`}
-                            className="text-[10px] text-slate-500"
+                            className="text-[10px] text-[var(--app-muted)]"
                           >
                             {label} · 1 low, 5 high
                           </label>
@@ -482,7 +482,7 @@ export function OfferTradeoffSimulator({
                                   : Number(event.target.value),
                               )
                             }
-                            className="h-9 w-full rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-2 text-xs text-white"
+                            className="h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-2 text-xs text-white"
                           >
                             <option value="">Choose a rating</option>
                             {[1, 2, 3, 4, 5].map((rating) => (
@@ -508,7 +508,7 @@ export function OfferTradeoffSimulator({
                         variant="outline"
                         onClick={() => void saveOfferDetails(offer.id)}
                         disabled={savingId === offer.id}
-                        className="h-8 border-[#2b2e3b] text-[11px] text-slate-300 hover:bg-[#1f212d] hover:text-white"
+                        className="h-8 border-[var(--app-border)] text-[11px] text-[var(--app-text)] hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-text)]"
                       >
                         {savingId === offer.id ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -524,17 +524,17 @@ export function OfferTradeoffSimulator({
             </div>
           )}
 
-          <div className="space-y-3 border-t border-[#1f212d] pt-4">
+          <div className="space-y-3 border-t border-[var(--app-border)] pt-4">
             <div>
-              <h3 className="text-xs font-semibold text-slate-200">
+              <h3 className="text-xs font-semibold text-[var(--app-text)]">
                 Your priorities
               </h3>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-[var(--app-muted)]">
                 Set each weight from 0 (ignore) to 5 (most important).
               </p>
             </div>
             {prioritiesLoading ? (
-              <div className="flex items-center gap-2 text-xs text-slate-400">
+              <div className="flex items-center gap-2 text-xs text-[var(--app-muted)]">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 Loading saved priorities...
               </div>
@@ -545,9 +545,9 @@ export function OfferTradeoffSimulator({
                     <label
                       key={criterion.key}
                       htmlFor={`priority-${criterion.key}`}
-                      className="space-y-2 rounded-lg border border-[#252836] bg-[#101119] p-3"
+                      className="space-y-2 rounded-lg border border-[#252836] bg-[var(--app-surface)] p-3"
                     >
-                      <span className="flex items-center justify-between gap-2 text-[11px] text-slate-300">
+                      <span className="flex items-center justify-between gap-2 text-[11px] text-[var(--app-text)]">
                         {criterion.label}
                         <span className="font-mono text-blue-300">
                           {priorities[criterion.key]}
@@ -586,7 +586,7 @@ export function OfferTradeoffSimulator({
                   variant="outline"
                   onClick={() => void savePriorities()}
                   disabled={savingPriorities || !Object.values(priorities).some((weight) => weight > 0)}
-                  className="h-8 border-[#2b2e3b] text-[11px] text-slate-300 hover:bg-[#1f212d] hover:text-white"
+                  className="h-8 border-[var(--app-border)] text-[11px] text-[var(--app-text)] hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-text)]"
                 >
                   {savingPriorities && (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -605,21 +605,21 @@ export function OfferTradeoffSimulator({
           )}
 
           {selectedOffers.length < 2 ? (
-            <p className="border-t border-[#1f212d] pt-4 text-xs text-slate-500">
+            <p className="border-t border-[var(--app-border)] pt-4 text-xs text-[var(--app-muted)]">
               Select at least two offers to compare them.
             </p>
           ) : scores.length === 0 ? (
-            <p className="border-t border-[#1f212d] pt-4 text-xs leading-5 text-slate-400">
+            <p className="border-t border-[var(--app-border)] pt-4 text-xs leading-5 text-[var(--app-muted)]">
               Save comparable details for at least one prioritized factor across
               every selected offer to see a relative score.
             </p>
           ) : (
-            <div className="space-y-4 border-t border-[#1f212d] pt-4">
+            <div className="space-y-4 border-t border-[var(--app-border)] pt-4">
               <div>
-                <h3 className="text-xs font-semibold text-slate-200">
+                <h3 className="text-xs font-semibold text-[var(--app-text)]">
                   Relative comparison
                 </h3>
-                <p className="mt-1 text-[11px] text-slate-500">
+                <p className="mt-1 text-[11px] text-[var(--app-muted)]">
                   A score ranks only the offers selected, based on completed
                   details and your saved weights.
                 </p>
@@ -627,7 +627,7 @@ export function OfferTradeoffSimulator({
               {scores.map((offer, index) => (
                 <div key={offer.id} className="space-y-2">
                   <div className="flex items-center justify-between gap-3 text-xs">
-                    <span className="min-w-0 truncate font-medium text-slate-200">
+                    <span className="min-w-0 truncate font-medium text-[var(--app-text)]">
                       {index + 1}. {offer.company} · {offer.position}
                     </span>
                     <span className="shrink-0 font-mono text-blue-300">
@@ -646,7 +646,7 @@ export function OfferTradeoffSimulator({
                   </div>
                 </div>
               ))}
-              <p className="text-[10px] leading-4 text-slate-500">
+              <p className="text-[10px] leading-4 text-[var(--app-muted)]">
                 This comparison reflects your entered ratings and preferences;
                 it does not choose for you or judge what matters most.
               </p>
