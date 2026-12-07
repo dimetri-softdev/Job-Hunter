@@ -87,3 +87,16 @@ Additional commits:
 - `a165e0b`: migrate Feedback page surfaces and muted text.
 
 The main dashboard workflows now have an initial semantic-token pass. Nested modals, forms, charts, feature-specific components, admin views, authentication screens and resource pages remain to be checked. No browser or automated build/test verification has been run.
+
+
+## Authentication theme pass
+
+Additional commits:
+- `0e223e5`: migrate Login page to semantic theme tokens.
+- `3c2c8cf`: migrate Signup page to semantic theme tokens.
+- `9e51c2a`: migrate Forgot Password page to semantic theme tokens.
+- `e2e8ade`: migrate Reset Password page to semantic theme tokens.
+- `a048e9d`: migrate shared authentication sidebar to semantic theme tokens.
+- `2932357`: migrate OAuth buttons to semantic theme tokens.
+
+The authentication flows retain their existing Supabase behavior and validation logic; this pass changes presentation classes only. Authentication pages still require visual testing in both themes, especially input contrast and OAuth button states.
