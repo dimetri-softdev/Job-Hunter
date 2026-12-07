@@ -40,13 +40,13 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#090a0f] text-slate-200 md:flex-row">
+    <div className="flex min-h-dvh flex-col app-shell md:flex-row">
       <AuthSidebar mode="login" />
       <main className="flex flex-1 items-center justify-center px-6 py-9 sm:px-10 md:px-8 lg:px-12">
         <div className="w-full max-w-md space-y-6">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">Reset your password</h1>
-            <p className="mt-1 text-sm text-slate-400">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--app-text)]">Reset your password</h1>
+            <p className="mt-1 text-sm text-[var(--app-muted)]">
               Enter your account email and we’ll send you a reset link.
             </p>
           </div>
@@ -54,7 +54,7 @@ export default function ForgotPasswordPage() {
           {error && <p role="alert" className="rounded-xl border border-rose-500/20 bg-rose-500/10 p-3 text-xs text-rose-400">{error}</p>}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="reset-email" className="mb-1.5 block text-xs font-medium text-slate-400">
+              <label htmlFor="reset-email" className="mb-1.5 block text-xs font-medium text-[var(--app-muted)]">
                 Email address
               </label>
               <input
@@ -66,7 +66,7 @@ export default function ForgotPasswordPage() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-[#1f212d] bg-[#12131a] px-4 py-2.5 text-sm text-white placeholder-slate-600 transition focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] px-4 py-2.5 text-sm text-white placeholder:text-[var(--app-muted)] transition focus:border-blue-500 focus:outline-none"
               />
             </div>
             <button
@@ -77,7 +77,7 @@ export default function ForgotPasswordPage() {
               {loading ? "Sending reset link..." : "Send reset link"}
             </button>
           </form>
-          <p className="text-center text-xs text-slate-500">
+          <p className="text-center text-xs text-[var(--app-muted)]">
             <Link href="/login" className="font-medium text-blue-400 hover:underline">
               Back to sign in
             </Link>
