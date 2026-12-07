@@ -126,7 +126,7 @@ const steps = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#090a0f] text-slate-100">
+    <div className="app-shell min-h-screen">
       <PublicSiteHeader />
       <main className="overflow-hidden">
         <section className="relative isolate border-b border-white/10">
