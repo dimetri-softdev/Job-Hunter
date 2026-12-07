@@ -123,7 +123,7 @@ export function InterviewStudyGuide({
             <BookOpenCheck className="size-4 text-violet-200" aria-hidden="true" />
             Study before you practice
           </h2>
-          <p className="mt-1 max-w-2xl text-[11px] leading-5 text-slate-400">
+          <p className="mt-1 max-w-2xl text-[11px] leading-5 text-[var(--app-muted)]">
             Get a role- and interview-specific topic guide, worked examples,
             flashcards, and a short study plan. It adapts to different roles and
             interview outlines; you can skip it and practice at any time.
@@ -154,7 +154,7 @@ export function InterviewStudyGuide({
 
       {guide ? (
         <div className="space-y-5 border-t border-violet-300/10 pt-4">
-          <p className="rounded-lg border border-violet-300/10 bg-black/10 p-3 text-xs leading-5 text-slate-200">
+          <p className="rounded-lg border border-violet-300/10 bg-black/10 p-3 text-xs leading-5 text-[var(--app-text)]">
             {guide.overview}
           </p>
 
@@ -166,15 +166,15 @@ export function InterviewStudyGuide({
               {guide.topics.map((topic) => (
                 <article
                   key={topic.title}
-                  className="space-y-2 rounded-lg border border-white/[0.07] bg-[#0b0c12] p-3"
+                  className="space-y-2 rounded-lg border border-white/[0.07] bg-[var(--app-surface-raised)] p-3"
                 >
                   <h4 className="text-xs font-semibold text-violet-100">
                     {topic.title}
                   </h4>
-                  <p className="text-[11px] leading-5 text-slate-300">
+                  <p className="text-[11px] leading-5 text-[var(--app-text)]">
                     {topic.summary}
                   </p>
-                  <ul className="list-disc space-y-1 pl-4 text-[11px] leading-5 text-slate-400">
+                  <ul className="list-disc space-y-1 pl-4 text-[11px] leading-5 text-[var(--app-muted)]">
                     {topic.keyPoints.map((point) => <li key={point}>{point}</li>)}
                   </ul>
                   {topic.commonPitfalls.length ? (
@@ -195,16 +195,16 @@ export function InterviewStudyGuide({
               {guide.workedExamples.map((example) => (
                 <article
                   key={example.title}
-                  className="space-y-2 rounded-lg border border-white/[0.07] bg-[#0b0c12] p-3"
+                  className="space-y-2 rounded-lg border border-white/[0.07] bg-[var(--app-surface-raised)] p-3"
                 >
                   <h4 className="text-xs font-semibold text-cyan-100">
                     {example.title}
                   </h4>
-                  <p className="text-[11px] leading-5 text-slate-400">
-                    <span className="font-medium text-slate-300">Scenario: </span>
+                  <p className="text-[11px] leading-5 text-[var(--app-muted)]">
+                    <span className="font-medium text-[var(--app-text)]">Scenario: </span>
                     {example.scenario}
                   </p>
-                  <p className="whitespace-pre-wrap text-[11px] leading-5 text-slate-200">
+                  <p className="whitespace-pre-wrap text-[11px] leading-5 text-[var(--app-text)]">
                     {example.exampleResponse}
                   </p>
                   <p className="text-[10px] leading-4 text-amber-100/70">
@@ -213,7 +213,7 @@ export function InterviewStudyGuide({
                 </article>
               ))}
             </div>
-            <p className="text-[10px] leading-4 text-slate-500">
+            <p className="text-[10px] leading-4 text-[var(--app-muted)]">
               Examples are illustrative, not claims about your personal
               experience. Replace hypothetical details with truthful examples.
             </p>
@@ -232,9 +232,9 @@ export function InterviewStudyGuide({
                     type="button"
                     aria-expanded={revealed}
                     onClick={() => toggleCard(index)}
-                    className="rounded-lg border border-white/[0.07] bg-[#0b0c12] p-3 text-left"
+                    className="rounded-lg border border-white/[0.07] bg-[var(--app-surface-raised)] p-3 text-left"
                   >
-                    <span className="block text-[11px] font-medium leading-5 text-slate-200">
+                    <span className="block text-[11px] font-medium leading-5 text-[var(--app-text)]">
                       {card.question}
                     </span>
                     <span className="mt-2 block text-[10px] leading-4 text-violet-200">
@@ -249,14 +249,14 @@ export function InterviewStudyGuide({
           <section className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xs font-semibold text-white">Study plan</h3>
-              <span className="text-[10px] text-slate-500">
+              <span className="text-[10px] text-[var(--app-muted)]">
                 {completedSteps.size} of {guide.studyPlan.length} complete
               </span>
             </div>
             <ol className="space-y-2">
               {guide.studyPlan.map((step, index) => (
                 <li key={`${step.activity}-${index}`}>
-                  <label className="flex items-start gap-2 rounded-lg border border-white/[0.07] bg-[#0b0c12] p-3 text-[11px] leading-5 text-slate-300">
+                  <label className="flex items-start gap-2 rounded-lg border border-white/[0.07] bg-[var(--app-surface-raised)] p-3 text-[11px] leading-5 text-[var(--app-text)]">
                     <input
                       type="checkbox"
                       checked={completedSteps.has(index)}
@@ -264,7 +264,7 @@ export function InterviewStudyGuide({
                       className="mt-1 size-3.5 shrink-0 accent-violet-500"
                     />
                     <span className="flex-1">{step.activity}</span>
-                    <span className="shrink-0 text-[10px] text-slate-500">
+                    <span className="shrink-0 text-[10px] text-[var(--app-muted)]">
                       {step.minutes} min
                     </span>
                   </label>
