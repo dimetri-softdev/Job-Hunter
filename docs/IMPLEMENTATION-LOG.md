@@ -48,3 +48,12 @@ Date: 2026-12-07
 ## Verification status
 
 No production deployment was made. The repository API allowed source inspection and commits, but a local dependency install, TypeScript check, ESLint run, Next.js production build, Python test run and browser regression pass have not yet been executed. Do not treat this branch as release-ready until those checks are run.
+
+
+## Follow-up theme work
+
+Additional commits after the initial log:
+- `bd581c9`: apply theme tokens to the billing interface.
+- `da00eeb`: apply theme tokens to homepage surfaces.
+
+The theme foundation and the public homepage/billing surfaces have now been migrated to semantic tokens. Other public pages and many dashboard feature components still contain fixed dark-mode colours and must be migrated before claiming full light-theme coverage.
