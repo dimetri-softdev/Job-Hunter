@@ -550,7 +550,7 @@ export function MockInterviewRoom({
           <h3 className="text-sm font-semibold text-white">
             Video &amp; voice mock interview
           </h3>
-          <p className="mt-1 text-[11px] leading-5 text-slate-400">
+          <p className="mt-1 text-[11px] leading-5 text-[var(--app-muted)]">
             Practice aloud with questions for {position} at {company}. Your
             camera is an optional live preview; video is never recorded or
             uploaded. Speech recognition is provided by your browser.
@@ -567,7 +567,7 @@ export function MockInterviewRoom({
         <div className="min-w-52 flex-1 space-y-1.5">
           <label
             htmlFor="mock-interview-voice"
-            className="text-[11px] font-medium text-slate-300"
+            className="text-[11px] font-medium text-[var(--app-text)]"
           >
             Interviewer voice
           </label>
@@ -576,7 +576,7 @@ export function MockInterviewRoom({
             value={selectedVoiceURI}
             onChange={(event) => setSelectedVoiceURI(event.target.value)}
             disabled={!recommendedVoices.length}
-            className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-xs text-white outline-none focus-visible:border-cyan-400 disabled:opacity-60"
+            className="h-10 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-3 text-xs text-white outline-none focus-visible:border-cyan-400 disabled:opacity-60"
           >
             {recommendedVoices.length ? (
               recommendedVoices.map((voice, index) => (
@@ -607,7 +607,7 @@ export function MockInterviewRoom({
           <Volume2 className="size-4" aria-hidden="true" />
           Preview voice
         </Button>
-        <p className="basis-full text-[10px] leading-4 text-slate-500">
+        <p className="basis-full text-[10px] leading-4 text-[var(--app-muted)]">
           Showing up to three voices available in your browser, matched to your
           language when possible. Choose one and preview it before you begin.
           Clearer voices may be available in your device&apos;s speech settings.
@@ -629,7 +629,7 @@ export function MockInterviewRoom({
                   ? `${sessionSummary.points} practice points earned`
                   : "You showed up and practiced"}
               </p>
-              <p className="mt-1 text-[11px] leading-5 text-slate-400">
+              <p className="mt-1 text-[11px] leading-5 text-[var(--app-muted)]">
                 {sessionSummary.answered} answer
                 {sessionSummary.answered === 1 ? "" : "s"} ·{" "}
                 {sessionSummary.reviewed} coached ·{" "}
@@ -637,20 +637,20 @@ export function MockInterviewRoom({
               </p>
             </div>
             <div className="text-left sm:text-right">
-              <p className="text-[10px] font-medium uppercase tracking-wide text-slate-500">
+              <p className="text-[10px] font-medium uppercase tracking-wide text-[var(--app-muted)]">
                 Answer score
               </p>
               {sessionSummary.averageScore === null ? (
-                <p className="mt-1 text-sm font-semibold text-slate-300">
+                <p className="mt-1 text-sm font-semibold text-[var(--app-text)]">
                   Not scored yet
                 </p>
               ) : (
                 <>
                   <p className="mt-1 text-2xl font-bold text-white">
                     {Math.round(sessionSummary.averageScore * 20)}
-                    <span className="text-sm text-slate-400">/100</span>
+                    <span className="text-sm text-[var(--app-muted)]">/100</span>
                   </p>
-                  <p className="text-[10px] text-slate-500">
+                  <p className="text-[10px] text-[var(--app-muted)]">
                     {sessionSummary.averageScore.toFixed(1)}/5 across reviewed
                     answers
                   </p>
@@ -660,7 +660,7 @@ export function MockInterviewRoom({
           </div>
 
           {sessionSummary.averageScore === null ? (
-            <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3 text-xs leading-5 text-slate-300">
+            <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3 text-xs leading-5 text-[var(--app-text)]">
               Your answers are still here. Request AI coaching on an answer to
               receive a scorecard with specific strengths, weak points, and a
               next practice focus.
@@ -674,7 +674,7 @@ export function MockInterviewRoom({
                     Your answer scorecard
                   </h4>
                 </div>
-                <p className="mt-1 text-[10px] leading-4 text-slate-500">
+                <p className="mt-1 text-[10px] leading-4 text-[var(--app-muted)]">
                   Average of answers you reviewed with coaching. Scores reflect
                   answer content only—not video, voice, accent, or interview
                   readiness.
@@ -685,17 +685,17 @@ export function MockInterviewRoom({
                     return (
                       <div
                         key={key}
-                        className="rounded-lg border border-white/[0.08] bg-[#090a0f] p-3"
+                        className="rounded-lg border border-white/[0.08] bg-[var(--app-bg)] p-3"
                       >
                         <div className="flex items-center justify-between gap-3">
-                          <span className="text-xs font-medium text-slate-200">
+                          <span className="text-xs font-medium text-[var(--app-text)]">
                             {label}
                           </span>
                           <span className="text-xs font-semibold text-cyan-200">
                             {score === null ? "—" : `${score.toFixed(1)}/5`}
                           </span>
                         </div>
-                        <p className="mt-1 text-[10px] leading-4 text-slate-500">
+                        <p className="mt-1 text-[10px] leading-4 text-[var(--app-muted)]">
                           {description}
                         </p>
                       </div>
@@ -730,13 +730,13 @@ export function MockInterviewRoom({
                     Strengths to keep using
                   </h4>
                   {sessionSummary.strengths.length ? (
-                    <ul className="mt-2 list-disc space-y-1 pl-4 text-[11px] leading-5 text-slate-300">
+                    <ul className="mt-2 list-disc space-y-1 pl-4 text-[11px] leading-5 text-[var(--app-text)]">
                       {sessionSummary.strengths.map((strength) => (
                         <li key={strength}>{strength}</li>
                       ))}
                     </ul>
                   ) : (
-                    <p className="mt-2 text-[11px] leading-5 text-slate-400">
+                    <p className="mt-2 text-[11px] leading-5 text-[var(--app-muted)]">
                       Request coaching on an answer to see specific strengths.
                     </p>
                   )}
@@ -746,13 +746,13 @@ export function MockInterviewRoom({
                     Weak points to work on
                   </h4>
                   {sessionSummary.focusPoints.length ? (
-                    <ul className="mt-2 list-disc space-y-1 pl-4 text-[11px] leading-5 text-slate-300">
+                    <ul className="mt-2 list-disc space-y-1 pl-4 text-[11px] leading-5 text-[var(--app-text)]">
                       {sessionSummary.focusPoints.map((focusPoint) => (
                         <li key={focusPoint}>{focusPoint}</li>
                       ))}
                     </ul>
                   ) : (
-                    <p className="mt-2 text-[11px] leading-5 text-slate-400">
+                    <p className="mt-2 text-[11px] leading-5 text-[var(--app-muted)]">
                       Your coach will suggest a practice focus after reviewing
                       your answers.
                     </p>
@@ -780,7 +780,7 @@ export function MockInterviewRoom({
                         Your next practice focus: {nextFocus.label}
                       </h4>
                     </div>
-                    <p className="mt-1 text-[11px] leading-5 text-slate-300">
+                    <p className="mt-1 text-[11px] leading-5 text-[var(--app-text)]">
                       {nextFocus.description} Try another answer and focus on
                       one concrete detail that demonstrates this skill.
                     </p>
@@ -797,14 +797,14 @@ export function MockInterviewRoom({
                 How practice points work
               </h4>
             </div>
-            <p className="mt-1 text-[10px] leading-5 text-slate-400">
+            <p className="mt-1 text-[10px] leading-5 text-[var(--app-muted)]">
               +5 for answering a question, +5 for reviewing it with coaching,
               and +10 once per question when a retry improves your rubric
               average. Points reward practice and growth—not candidate worth.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="flex items-center gap-1.5 text-[10px] leading-4 text-slate-500">
+            <p className="flex items-center gap-1.5 text-[10px] leading-4 text-[var(--app-muted)]">
               <Sparkles className="size-3.5 shrink-0 text-cyan-300" aria-hidden="true" />
               Save interview prep below to keep these notes in this job&apos;s
               history.
@@ -823,7 +823,7 @@ export function MockInterviewRoom({
         </div>
       ) : !active ? (
         <div className="space-y-3">
-          <label className="flex items-start gap-2 text-[11px] leading-4 text-slate-300">
+          <label className="flex items-start gap-2 text-[11px] leading-4 text-[var(--app-text)]">
             <input
               type="checkbox"
               checked={cameraEnabled}
@@ -849,7 +849,7 @@ export function MockInterviewRoom({
                 ? "Start video + voice practice"
                 : "Start voice practice"}
           </Button>
-          <p className="text-[10px] leading-4 text-slate-500">
+          <p className="text-[10px] leading-4 text-[var(--app-muted)]">
             Voice transcription uses your browser&apos;s speech-recognition
             service, which may process audio according to that provider&apos;s
             settings. JobHunter does not record or upload audio or video.
@@ -860,7 +860,7 @@ export function MockInterviewRoom({
       ) : (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(16rem,0.9fr)]">
           <div className="space-y-3">
-            <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#090a0f]">
+            <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[var(--app-bg)]">
               {video ? (
                 <video
                   ref={videoRef}
@@ -871,7 +871,7 @@ export function MockInterviewRoom({
                   className="size-full object-cover"
                 />
               ) : (
-                <div className="flex flex-col items-center gap-2 text-slate-500">
+                <div className="flex flex-col items-center gap-2 text-[var(--app-muted)]">
                   <CameraOff className="size-8" aria-hidden="true" />
                   <span className="text-xs">Camera preview off</span>
                 </div>
@@ -903,7 +903,7 @@ export function MockInterviewRoom({
                 onClick={() =>
                   currentQuestion && speak(currentQuestion.question)
                 }
-                className="gap-2 border-white/10 text-slate-200 hover:bg-white/5"
+                className="gap-2 border-white/10 text-[var(--app-text)] hover:bg-white/5"
               >
                 <Volume2 className="size-4" aria-hidden="true" />
                 Repeat question
@@ -913,7 +913,7 @@ export function MockInterviewRoom({
                   type="button"
                   variant="outline"
                   onClick={stopCamera}
-                  className="gap-2 border-white/10 text-slate-300 hover:bg-white/5"
+                  className="gap-2 border-white/10 text-[var(--app-text)] hover:bg-white/5"
                 >
                   <CameraOff className="size-4" aria-hidden="true" />
                   Turn camera off
@@ -928,7 +928,7 @@ export function MockInterviewRoom({
                 Question {questionIndex + 1} of {questions.length}
               </span>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] text-slate-500">
+                <span className="text-[10px] text-[var(--app-muted)]">
                   {currentQuestion?.category.replace("-", " ")}
                 </span>
               </div>
@@ -936,7 +936,7 @@ export function MockInterviewRoom({
             <p className="text-sm font-medium leading-6 text-white">
               {currentQuestion?.question}
             </p>
-            <p className="text-[10px] leading-4 text-slate-500">
+            <p className="text-[10px] leading-4 text-[var(--app-muted)]">
               Focus: {currentQuestion?.focus}
             </p>
             <Textarea
@@ -949,7 +949,7 @@ export function MockInterviewRoom({
               rows={5}
               aria-label="Your interview answer"
               placeholder="Your spoken answer appears here. You can edit it or type instead."
-              className="resize-y border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+              className="resize-y border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
             />
             {interimTranscript ? (
               <p aria-live="polite" className="text-xs italic text-cyan-200">
@@ -977,7 +977,7 @@ export function MockInterviewRoom({
                   variant="outline"
                   disabled={questionIndex === 0}
                   onClick={() => moveToQuestion(questionIndex - 1)}
-                  className="border-white/10 text-slate-200"
+                  className="border-white/10 text-[var(--app-text)]"
                 >
                   Previous
                 </Button>
@@ -1013,13 +1013,13 @@ export function MockInterviewRoom({
                       <p className="font-medium text-cyan-100">
                         {label}: {currentFeedback.rubric[key].score}/5
                       </p>
-                      <p className="mt-0.5 text-slate-400">
+                      <p className="mt-0.5 text-[var(--app-muted)]">
                         {currentFeedback.rubric[key].evidence}
                       </p>
                     </div>
                   ))}
                 </div>
-                <ul className="list-disc space-y-1 pl-4 text-slate-300">
+                <ul className="list-disc space-y-1 pl-4 text-[var(--app-text)]">
                   {currentFeedback.strengths.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -1027,10 +1027,10 @@ export function MockInterviewRoom({
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <p className="text-slate-300">
+                <p className="text-[var(--app-text)]">
                   Suggested structure: {currentFeedback.answerStructure}
                 </p>
-                <p className="text-slate-400">
+                <p className="text-[var(--app-muted)]">
                   Follow-up: {currentFeedback.followUpQuestion}
                 </p>
               </div>
@@ -1044,7 +1044,7 @@ export function MockInterviewRoom({
           {error}
         </p>
       ) : null}
-      <p className="text-[10px] leading-4 text-slate-500">
+      <p className="text-[10px] leading-4 text-[var(--app-muted)]">
         Coaching is practice guidance, not a hiring prediction. You can use
         typed answers if voice recognition is unavailable.
       </p>
