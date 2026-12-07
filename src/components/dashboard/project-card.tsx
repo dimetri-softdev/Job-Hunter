@@ -94,7 +94,7 @@ function ProjectProofEditor({ projectId }: { projectId: string }) {
   }
 
   return (
-    <div className="border-t border-[#1f212d] pt-3">
+    <div className="border-t border-[var(--app-border)] pt-3">
       <Button
         type="button"
         variant="ghost"
@@ -106,7 +106,7 @@ function ProjectProofEditor({ projectId }: { projectId: string }) {
       {open && (
         <div className="mt-3 space-y-3">
           {loading ? (
-            <div className="flex items-center gap-2 text-xs text-slate-400">
+            <div className="flex items-center gap-2 text-xs text-[var(--app-muted)]">
               <Loader2 className="h-4 w-4 animate-spin" />
               Loading saved proof...
             </div>
@@ -126,7 +126,7 @@ function ProjectProofEditor({ projectId }: { projectId: string }) {
                 <div className="space-y-1.5">
                   <label
                     htmlFor={`proof-url-${projectId}`}
-                    className="text-[11px] text-slate-400"
+                    className="text-[11px] text-[var(--app-muted)]"
                   >
                     Portfolio or demo URL
                   </label>
@@ -137,13 +137,13 @@ function ProjectProofEditor({ projectId }: { projectId: string }) {
                     value={proofUrl}
                     onChange={(event) => setProofUrl(event.target.value)}
                     placeholder="https://..."
-                    className="h-9 border-[#2b2e3b] bg-[#090a0f] text-xs text-white placeholder:text-slate-500"
+                    className="h-9 border-[#2b2e3b] bg-[var(--app-bg)] text-xs text-white placeholder:text-[var(--app-muted)]"
                   />
                 </div>
                 <div className="space-y-1.5">
                   <label
                     htmlFor={`proof-notes-${projectId}`}
-                    className="text-[11px] text-slate-400"
+                    className="text-[11px] text-[var(--app-muted)]"
                   >
                     What this demonstrates
                   </label>
@@ -154,7 +154,7 @@ function ProjectProofEditor({ projectId }: { projectId: string }) {
                     value={proofNotes}
                     onChange={(event) => setProofNotes(event.target.value)}
                     placeholder="Add a short note about what you built or learned"
-                    className="resize-y border-[#2b2e3b] bg-[#090a0f] text-xs text-white placeholder:text-slate-500"
+                    className="resize-y border-[#2b2e3b] bg-[var(--app-bg)] text-xs text-white placeholder:text-[var(--app-muted)]"
                   />
                 </div>
                 {error && (
@@ -196,11 +196,11 @@ export function ProjectCard({
         : "bg-purple-500/10 text-purple-400 border-purple-500/20";
 
   return (
-    <div className="bg-[#12131a] border border-[#1f212d] rounded-2xl p-6 space-y-4">
+    <div className="bg-[var(--app-surface-raised)] border border-[var(--app-border)] rounded-2xl p-6 space-y-4">
       <div className="flex justify-between items-start">
         <div>
           <h3 className="text-base font-semibold text-white">{title}</h3>
-          <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+          <p className="text-xs text-[var(--app-muted)] mt-1 leading-relaxed">
             {description}
           </p>
         </div>
@@ -213,14 +213,14 @@ export function ProjectCard({
 
       <div className="space-y-2 pt-2">
         {tasks.length > 0 && (
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-[var(--app-muted)]">
             Select a task to mark it complete and update your progress.
           </p>
         )}
         {tasks.map((task) => (
           <div
             key={task.id}
-            className="flex items-center gap-3 rounded-xl border border-[#1f212d] bg-[#090a0f] p-2.5 transition hover:border-slate-700"
+            className="flex items-center gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-bg)] p-2.5 transition hover:border-slate-700"
           >
             <button
               type="button"
@@ -241,8 +241,8 @@ export function ProjectCard({
               <span
                 className={`text-xs ${
                   task.completed
-                    ? "line-through text-slate-500"
-                    : "text-slate-300"
+                    ? "line-through text-[var(--app-muted)]"
+                    : "text-[var(--app-text)]"
                 }`}
               >
                 {task.label}
