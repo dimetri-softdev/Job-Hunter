@@ -60,7 +60,7 @@ export default function RoadmapsPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-64 text-slate-400 gap-2">
+      <div className="flex items-center justify-center h-64 text-[var(--app-muted)] gap-2">
         <Loader2 className="h-5 w-5 animate-spin" />
         <span>Fetching career roadmaps...</span>
       </div>
@@ -147,7 +147,7 @@ export default function RoadmapsPage() {
             className={`px-3.5 py-1.5 rounded-lg text-xs font-medium capitalize transition-all ${
               filter === tab
                 ? "bg-blue-600/20 text-blue-400 border border-blue-500/30"
-                : "text-slate-400 hover:bg-[#12131a]"
+                : "text-[var(--app-muted)] hover:bg-[var(--app-surface-raised)]"
             }`}
           >
             {tab}
@@ -178,11 +178,11 @@ export default function RoadmapsPage() {
               <div
                 key={item.id}
                 id={`roadmap-${item.id}`}
-                className="scroll-mt-6 bg-[#12131a] border border-[#1f212d] rounded-2xl p-5 space-y-4 flex flex-col justify-between"
+                className="scroll-mt-6 bg-[var(--app-surface-raised)] border border-[var(--app-border)] rounded-2xl p-5 space-y-4 flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#1f212d] text-slate-400">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#1f212d] text-[var(--app-muted)]">
                       {item.title.startsWith("Proof Sprint:")
                         ? "Proof sprint · not scored"
                         : `Score ${item.readinessScore}`}
@@ -193,15 +193,15 @@ export default function RoadmapsPage() {
                     <h3 className="font-semibold text-white text-sm">
                       {item.title}
                     </h3>
-                    <p className="text-[11px] text-slate-500 font-mono mt-1">
+                    <p className="text-[11px] text-[var(--app-muted)] font-mono mt-1">
                       Created {new Date(item.createdAt).toLocaleDateString()}
                     </p>
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-3 border-t border-[#1f212d]">
+                <div className="space-y-3 pt-3 border-t border-[var(--app-border)]">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-400 text-[11px] font-mono">
+                    <span className="text-[var(--app-muted)] text-[11px] font-mono">
                       {completedTasks}/{tasks.length} tasks completed
                     </span>
                     <span className="text-blue-400 font-bold font-mono">
@@ -265,7 +265,7 @@ export default function RoadmapsPage() {
         </p>
       )}
       {roadmaps.length === 0 && (
-        <p className="py-12 text-center text-sm text-slate-500">
+        <p className="py-12 text-center text-sm text-[var(--app-muted)]">
           No roadmaps have been created for this account yet.
         </p>
       )}

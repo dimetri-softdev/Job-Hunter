@@ -74,7 +74,7 @@ export function JobProofSprint({
         <Sparkles className="h-3.5 w-3.5" />
         Build proof sprint
       </DialogTrigger>
-      <DialogContent className="border-[#1f212d] bg-[#0d0e14] text-slate-100 sm:max-w-lg">
+      <DialogContent className="border-[var(--app-border)] bg-[#0d0e14] text-slate-100 sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-white">Build a proof sprint</DialogTitle>
           <DialogDescription>
@@ -86,7 +86,7 @@ export function JobProofSprint({
           <div className="space-y-2">
             <label
               htmlFor={`proof-gap-${applicationId}`}
-              className="text-xs text-slate-300"
+              className="text-xs text-[var(--app-text)]"
             >
               Skill gap
             </label>
@@ -94,7 +94,7 @@ export function JobProofSprint({
               id={`proof-gap-${applicationId}`}
               value={selectedGap}
               onChange={(event) => setSelectedGap(event.target.value)}
-              className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
+              className="h-10 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
             >
               {gaps.map((gap) => (
                 <option key={gap} value={gap}>
@@ -103,7 +103,7 @@ export function JobProofSprint({
               ))}
             </select>
           </div>
-          <label className="flex items-start gap-2.5 rounded-lg border border-[#252836] bg-[#101119] p-3 text-xs leading-5 text-slate-400">
+          <label className="flex items-start gap-2.5 rounded-lg border border-[#252836] bg-[var(--app-surface)] p-3 text-xs leading-5 text-[var(--app-muted)]">
             <input
               type="checkbox"
               checked={consent}

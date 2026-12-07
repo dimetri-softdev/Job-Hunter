@@ -123,7 +123,7 @@ export function Sidebar() {
               <button
                 type="button"
                 onClick={() => setCollapsed(true)}
-                className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-[#1f212d] hover:text-white md:p-1.5"
+                className="rounded-lg p-1 text-[var(--app-muted)] transition-colors hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-text)] md:p-1.5"
                 aria-label="Hide dashboard navigation"
               >
                 <ChevronLeft className="h-3.5 w-3.5 md:h-4 md:w-4" />
@@ -154,13 +154,13 @@ export function Sidebar() {
                     className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-2 text-center text-[9px] font-medium leading-tight transition-[color,background-color,border-color] duration-200 md:min-h-0 md:flex-row md:gap-3 md:px-3 md:py-2.5 md:text-left md:text-sm ${
                       isActive
                         ? "border-blue-500/20 bg-blue-600/10 text-blue-400"
-                        : "border-transparent text-slate-400 hover:bg-[var(--app-surface-raised)] hover:text-slate-200"
+                        : "border-transparent text-[var(--app-muted)] hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-text)]"
                     }`}
                   >
                     <Icon className="h-5 w-5 shrink-0" />
                     <span className="min-w-0 md:block">
                       <span className="block truncate">{item.name}</span>
-                      <span className="hidden truncate text-[10px] font-normal text-slate-500 md:block">
+                      <span className="hidden truncate text-[10px] font-normal text-[var(--app-muted)] md:block">
                         {item.description}
                       </span>
                     </span>
@@ -181,7 +181,7 @@ export function Sidebar() {
           <button
             type="button"
             onClick={() => setCollapsed(false)}
-            className="rounded-r-lg border border-l-0 border-[#2b2e3b] bg-[var(--app-surface-raised)] p-2 text-slate-300 shadow-lg transition-colors hover:bg-blue-600 hover:text-white"
+            className="rounded-r-lg border border-l-0 border-[var(--app-border)] bg-[var(--app-surface-raised)] p-2 text-[var(--app-text)] shadow-lg transition-colors hover:bg-blue-600 hover:text-[var(--app-text)]"
             aria-label="Show dashboard navigation"
           >
             <ChevronRight className="h-4 w-4" />
@@ -214,7 +214,7 @@ export function MobileNavigation() {
             className={`flex min-h-10 shrink-0 items-center gap-2 rounded-lg border px-3 text-xs font-medium transition-colors ${
               isActive
                 ? "border-blue-500/20 bg-blue-600/10 text-blue-400"
-                : "border-transparent text-slate-400 hover:bg-[var(--app-surface-raised)] hover:text-slate-200"
+                : "border-transparent text-[var(--app-muted)] hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-text)]"
             }`}
           >
             <Icon className="size-4 shrink-0" aria-hidden="true" />

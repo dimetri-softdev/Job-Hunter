@@ -77,7 +77,7 @@ const STATUSES = [
 ];
 
 const fieldClass =
-  "h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500";
+  "h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]";
 
 function csvCell(value: string | number | null | undefined) {
   const text = value == null ? "" : String(value);
@@ -101,7 +101,7 @@ function getReminderStatus(followUpAt?: string | null) {
   if (daysUntil <= 7) {
     return { label: `Due in ${daysUntil} days`, className: "text-amber-300" };
   }
-  return { label: "Upcoming", className: "text-slate-500" };
+  return { label: "Upcoming", className: "text-[var(--app-muted)]" };
 }
 
 export default function ApplicationsPage() {
@@ -461,7 +461,7 @@ export default function ApplicationsPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-64 text-slate-400 gap-2">
+      <div className="flex items-center justify-center h-64 text-[var(--app-muted)] gap-2">
         <Loader2 className="h-5 w-5 animate-spin" />
         <span>Loading applications...</span>
       </div>
@@ -507,7 +507,7 @@ export default function ApplicationsPage() {
             variant="outline"
             disabled={applications.length === 0}
             onClick={handleExportCsv}
-            className="h-9 border-[#2b2e3b] text-xs text-slate-300 hover:bg-[#1f212d] hover:text-white"
+            className="h-9 border-[#2b2e3b] text-xs text-[var(--app-text)] hover:bg-[#1f212d] hover:text-white"
           >
             <Download className="h-4 w-4" />
             Export all CSV
@@ -535,8 +535,8 @@ export default function ApplicationsPage() {
               Add application
             </DialogTrigger>
           </ActionHint>
-          <DialogContent className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden rounded-2xl border-[#242736] bg-[#0d0e14] p-0 text-slate-100 shadow-2xl sm:max-w-lg">
-            <DialogHeader className="shrink-0 border-b border-[#1f212d] px-6 py-5 pr-12">
+          <DialogContent className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden rounded-2xl border-[#242736] bg-[var(--app-surface)] p-0 text-slate-100 shadow-2xl sm:max-w-lg">
+            <DialogHeader className="shrink-0 border-b border-[var(--app-border)] px-6 py-5 pr-12">
               <div className="flex items-start gap-3">
                 <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-300">
                   <Building2 className="size-5" />
@@ -545,7 +545,7 @@ export default function ApplicationsPage() {
                   <DialogTitle className="text-base font-semibold text-white">
                     Add application
                   </DialogTitle>
-                  <DialogDescription className="text-xs leading-5 text-slate-400">
+                  <DialogDescription className="text-xs leading-5 text-[var(--app-muted)]">
                     Keep the role and your next step in one place.
                   </DialogDescription>
                 </div>
@@ -568,7 +568,7 @@ export default function ApplicationsPage() {
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <label htmlFor="company" className="text-xs font-medium text-slate-300">
+                    <label htmlFor="company" className="text-xs font-medium text-[var(--app-text)]">
                       Company <span className="text-rose-300">*</span>
                     </label>
                     <Input
@@ -586,7 +586,7 @@ export default function ApplicationsPage() {
                           company: undefined,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                     />
                     {createFieldErrors.company && (
                       <p id="company-error" className="text-xs text-rose-300">
@@ -595,7 +595,7 @@ export default function ApplicationsPage() {
                     )}
                   </div>
                   <div className="space-y-2">
-                    <label htmlFor="position" className="text-xs font-medium text-slate-300">
+                    <label htmlFor="position" className="text-xs font-medium text-[var(--app-text)]">
                       Job title <span className="text-rose-300">*</span>
                     </label>
                     <Input
@@ -613,7 +613,7 @@ export default function ApplicationsPage() {
                           position: undefined,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                     />
                     {createFieldErrors.position && (
                       <p id="position-error" className="text-xs text-rose-300">
@@ -626,10 +626,10 @@ export default function ApplicationsPage() {
                   <div className="space-y-2">
                     <label
                       htmlFor="contactName"
-                      className="text-xs font-medium text-slate-300"
+                      className="text-xs font-medium text-[var(--app-text)]"
                     >
                       Recruiter or contact{" "}
-                      <span className="text-slate-500">(optional)</span>
+                      <span className="text-[var(--app-muted)]">(optional)</span>
                     </label>
                     <Input
                       id="contactName"
@@ -642,10 +642,10 @@ export default function ApplicationsPage() {
                   <div className="space-y-2">
                     <label
                       htmlFor="contactEmail"
-                      className="text-xs font-medium text-slate-300"
+                      className="text-xs font-medium text-[var(--app-text)]"
                     >
                       Contact email{" "}
-                      <span className="text-slate-500">(optional)</span>
+                      <span className="text-[var(--app-muted)]">(optional)</span>
                     </label>
                     <Input
                       id="contactEmail"
@@ -658,15 +658,15 @@ export default function ApplicationsPage() {
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="source" className="text-xs font-medium text-slate-300">
+                  <label htmlFor="source" className="text-xs font-medium text-[var(--app-text)]">
                     Where did you find this role?{" "}
-                    <span className="text-slate-500">(optional)</span>
+                    <span className="text-[var(--app-muted)]">(optional)</span>
                   </label>
                   <select
                     id="source"
                     name="source"
                     defaultValue=""
-                    className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-sm text-white outline-none focus-visible:border-blue-400 focus-visible:ring-2 focus-visible:ring-blue-400/30"
+                    className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[var(--app-bg)] px-3 text-sm text-white outline-none focus-visible:border-blue-400 focus-visible:ring-2 focus-visible:ring-blue-400/30"
                   >
                     <option value="">Not recorded</option>
                     {APPLICATION_SOURCES.map((source) => (
@@ -688,14 +688,14 @@ export default function ApplicationsPage() {
                   </h3>
                 </div>
               <div className="space-y-2">
-                <label htmlFor="status" className="text-xs font-medium text-slate-300">
+                <label htmlFor="status" className="text-xs font-medium text-[var(--app-text)]">
                   Status
                 </label>
                 <select
                   id="status"
                   name="status"
                   defaultValue="APPLIED"
-                  className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-sm text-white outline-none focus-visible:border-blue-400 focus-visible:ring-2 focus-visible:ring-blue-400/30"
+                  className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[var(--app-bg)] px-3 text-sm text-white outline-none focus-visible:border-blue-400 focus-visible:ring-2 focus-visible:ring-blue-400/30"
                 >
                   {STATUSES.map((status) => (
                     <option key={status.value} value={status.value}>
@@ -705,8 +705,8 @@ export default function ApplicationsPage() {
                 </select>
               </div>
               <div className="space-y-2">
-                <label htmlFor="notes" className="text-xs font-medium text-slate-300">
-                  Notes <span className="text-slate-500">(optional)</span>
+                <label htmlFor="notes" className="text-xs font-medium text-[var(--app-text)]">
+                  Notes <span className="text-[var(--app-muted)]">(optional)</span>
                 </label>
                 <Textarea
                   id="notes"
@@ -714,13 +714,13 @@ export default function ApplicationsPage() {
                   maxLength={2000}
                   rows={3}
                   placeholder="Add any details you want to remember"
-                  className="resize-y border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                  className="resize-y border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                 />
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <label htmlFor="nextAction" className="text-xs text-slate-300">
-                    Next action <span className="text-slate-500">(optional)</span>
+                  <label htmlFor="nextAction" className="text-xs text-[var(--app-text)]">
+                    Next action <span className="text-[var(--app-muted)]">(optional)</span>
                   </label>
                   <Input
                     id="nextAction"
@@ -731,8 +731,8 @@ export default function ApplicationsPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="followUpAt" className="text-xs text-slate-300">
-                    Reminder date <span className="text-slate-500">(optional)</span>
+                  <label htmlFor="followUpAt" className="text-xs text-[var(--app-text)]">
+                    Reminder date <span className="text-[var(--app-muted)]">(optional)</span>
                   </label>
                   <Input
                     id="followUpAt"
@@ -749,11 +749,11 @@ export default function ApplicationsPage() {
                 </p>
               )}
               </div>
-              <div className="flex shrink-0 justify-end gap-2 border-t border-[#1f212d] bg-[#0d0e14] px-6 py-4">
+              <div className="flex shrink-0 justify-end gap-2 border-t border-[var(--app-border)] bg-[var(--app-surface)] px-6 py-4">
                 <Button
                   type="button"
                   variant="ghost"
-                  className="text-slate-300 hover:bg-[#1f212d] hover:text-white"
+                  className="text-[var(--app-text)] hover:bg-[#1f212d] hover:text-white"
                   onClick={() => setDialogOpen(false)}
                   disabled={saving}
                 >
@@ -812,9 +812,9 @@ export default function ApplicationsPage() {
           ].map((metric) => (
             <div
               key={metric.label}
-              className="rounded-xl border border-[#1f212d] bg-[#12131a] p-4"
+              className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-4"
             >
-              <div className="flex items-center gap-2 text-slate-400">
+              <div className="flex items-center gap-2 text-[var(--app-muted)]">
                 <CalendarDays
                   className="size-4 text-blue-300"
                   aria-hidden="true"
@@ -824,7 +824,7 @@ export default function ApplicationsPage() {
               <p className="mt-3 text-2xl font-semibold text-white">
                 {metric.value}
               </p>
-              <p className="mt-1 text-[10px] text-slate-500">
+              <p className="mt-1 text-[10px] text-[var(--app-muted)]">
                 {metric.detail}
               </p>
             </div>
@@ -835,7 +835,7 @@ export default function ApplicationsPage() {
       {applications.length > 0 && (
         <section
           aria-label="Filter applications"
-          className="grid gap-3 rounded-xl border border-[#1f212d] bg-[#12131a] p-4 sm:grid-cols-3"
+          className="grid gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-4 sm:grid-cols-3"
         >
           <Input
             type="search"
@@ -849,7 +849,7 @@ export default function ApplicationsPage() {
             value={statusFilter}
             onChange={(event) => setStatusFilter(event.target.value)}
             aria-label="Filter by application status"
-            className="h-10 rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
+            className="h-10 rounded-lg border border-[#2b2e3b] bg-[var(--app-bg)] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
           >
             <option value="ALL">All statuses</option>
             {STATUSES.map((status) => (
@@ -862,7 +862,7 @@ export default function ApplicationsPage() {
             value={reminderFilter}
             onChange={(event) => setReminderFilter(event.target.value)}
             aria-label="Filter by reminder"
-            className="h-10 rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
+            className="h-10 rounded-lg border border-[#2b2e3b] bg-[var(--app-bg)] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
           >
             <option value="ALL">All reminders</option>
             <option value="SCHEDULED">Scheduled</option>
@@ -872,15 +872,15 @@ export default function ApplicationsPage() {
         </section>
       )}
 
-      <div className="bg-[#12131a] border border-[#1f212d] rounded-2xl overflow-hidden">
+      <div className="bg-[var(--app-surface-raised)] border border-[var(--app-border)] rounded-2xl overflow-hidden">
         {applications.length === 0 ? (
-          <div className="p-8 text-center text-slate-500 text-xs">
+          <div className="p-8 text-center text-[var(--app-muted)] text-xs">
             No applications recorded for this account.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#090a0f] border-b border-[#1f212d] text-slate-400 font-mono uppercase text-[10px]">
+              <thead className="bg-[var(--app-bg)] border-b border-[var(--app-border)] text-[var(--app-muted)] font-mono uppercase text-[10px]">
                 <tr>
                   <th className="p-4">Company & Position</th>
                   <th className="p-4">Created</th>
@@ -889,10 +889,10 @@ export default function ApplicationsPage() {
                   <th className="p-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1f212d] text-slate-300">
+              <tbody className="divide-y divide-[#1f212d] text-[var(--app-text)]">
                 {filteredApplications.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="p-8 text-center text-slate-500">
+                    <td colSpan={5} className="p-8 text-center text-[var(--app-muted)]">
                       No applications match these filters.
                       <button
                         type="button"
@@ -915,18 +915,18 @@ export default function ApplicationsPage() {
                   >
                     <td className="p-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 bg-[#1f212d] rounded-lg text-slate-400">
+                        <div className="p-2 bg-[#1f212d] rounded-lg text-[var(--app-muted)]">
                           <Building2 className="h-4 w-4" />
                         </div>
                         <div>
                           <div className="font-semibold text-white">
                             {app.position}
                           </div>
-                          <div className="text-slate-400 text-[11px]">
+                          <div className="text-[var(--app-muted)] text-[11px]">
                             {app.company}
                           </div>
                           {(app.contactName || app.contactEmail) && (
-                            <div className="mt-1 flex flex-wrap gap-x-2 text-[10px] text-slate-500">
+                            <div className="mt-1 flex flex-wrap gap-x-2 text-[10px] text-[var(--app-muted)]">
                               {app.contactName && <span>{app.contactName}</span>}
                               {app.contactEmail && (
                                 <a
@@ -937,14 +937,14 @@ export default function ApplicationsPage() {
                                 </a>
                               )}
                               {app.source && (
-                                <div className="mt-1 text-[10px] text-slate-500">
+                                <div className="mt-1 text-[10px] text-[var(--app-muted)]">
                                   Found via {app.source}
                                 </div>
                               )}
                             </div>
                           )}
                           {app.jobSummary && (
-                            <div className="mt-1 max-w-xl line-clamp-2 text-[11px] leading-4 text-slate-500">
+                            <div className="mt-1 max-w-xl line-clamp-2 text-[11px] leading-4 text-[var(--app-muted)]">
                               {app.jobSummary}
                             </div>
                           )}
@@ -953,16 +953,16 @@ export default function ApplicationsPage() {
                               <summary className="cursor-pointer text-[11px] font-medium text-emerald-300">
                                 Fit check · {app.fitAssessment.verdict.replaceAll("_", " ")}
                               </summary>
-                              <p className="mt-2 text-[11px] leading-4 text-slate-400">
+                              <p className="mt-2 text-[11px] leading-4 text-[var(--app-muted)]">
                                 {app.fitAssessment.assessment}
                               </p>
                               {app.fitAssessment.strengths.length > 0 && (
-                                <p className="mt-1 text-[11px] leading-4 text-slate-500">
+                                <p className="mt-1 text-[11px] leading-4 text-[var(--app-muted)]">
                                   Strengths: {app.fitAssessment.strengths.join(" · ")}
                                 </p>
                               )}
                               {app.fitAssessment.gaps.length > 0 && (
-                                <p className="mt-1 text-[11px] leading-4 text-slate-500">
+                                <p className="mt-1 text-[11px] leading-4 text-[var(--app-muted)]">
                                   Gaps: {app.fitAssessment.gaps.join(" · ")}
                                 </p>
                               )}
@@ -1023,7 +1023,7 @@ export default function ApplicationsPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="p-4 font-mono text-slate-400">
+                    <td className="p-4 font-mono text-[var(--app-muted)]">
                       {new Date(app.createdAt).toLocaleDateString()}
                     </td>
                     <td className="p-4">
@@ -1039,7 +1039,7 @@ export default function ApplicationsPage() {
                           <option
                             key={s.value}
                             value={s.value}
-                            className="bg-[#0d0e14]"
+                            className="bg-[var(--app-surface)]"
                           >
                             {s.label}
                           </option>
@@ -1053,7 +1053,7 @@ export default function ApplicationsPage() {
                         </p>
                       )}
                       {app.followUpAt && (
-                        <p className={`mt-1 text-[10px] ${getReminderStatus(app.followUpAt)?.className ?? "text-slate-500"}`}>
+                        <p className={`mt-1 text-[10px] ${getReminderStatus(app.followUpAt)?.className ?? "text-[var(--app-muted)]"}`}>
                           {new Date(`${app.followUpAt.slice(0, 10)}T00:00:00`).toLocaleDateString()} ·{" "}
                           {getReminderStatus(app.followUpAt)?.label}
                         </p>
@@ -1101,7 +1101,7 @@ export default function ApplicationsPage() {
                           variant="ghost"
                           size="sm"
                           aria-label={`Edit ${app.position} at ${app.company}`}
-                          className="text-slate-400 hover:bg-[#1f212d] hover:text-white"
+                          className="text-[var(--app-muted)] hover:bg-[#1f212d] hover:text-white"
                           onClick={() => {
                             setEditError(null);
                             setEditing(app);
@@ -1115,7 +1115,7 @@ export default function ApplicationsPage() {
                           variant="ghost"
                           size="sm"
                           aria-label={`Delete ${app.position} at ${app.company}`}
-                          className="text-slate-400 hover:bg-rose-500/10 hover:text-rose-400"
+                          className="text-[var(--app-muted)] hover:bg-rose-500/10 hover:text-rose-400"
                           onClick={() => {
                             setDeleteError(null);
                             setDeleting(app);
@@ -1144,7 +1144,7 @@ export default function ApplicationsPage() {
           if (!open) setEditing(null);
         }}
       >
-        <DialogContent className="border-[#1f212d] bg-[#0d0e14] text-slate-100 sm:max-w-lg">
+        <DialogContent className="border-[var(--app-border)] bg-[var(--app-surface)] text-slate-100 sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-white">Edit application</DialogTitle>
             <DialogDescription>
@@ -1160,7 +1160,7 @@ export default function ApplicationsPage() {
               <div className="space-y-2">
                 <label
                   htmlFor="edit-company"
-                  className="text-xs text-slate-300"
+                  className="text-xs text-[var(--app-text)]"
                 >
                   Company
                 </label>
@@ -1176,7 +1176,7 @@ export default function ApplicationsPage() {
               <div className="space-y-2">
                 <label
                   htmlFor="edit-position"
-                  className="text-xs text-slate-300"
+                  className="text-xs text-[var(--app-text)]"
                 >
                   Job title
                 </label>
@@ -1190,14 +1190,14 @@ export default function ApplicationsPage() {
                 />
               </div>
               <div className="space-y-2">
-                <label htmlFor="edit-status" className="text-xs text-slate-300">
+                <label htmlFor="edit-status" className="text-xs text-[var(--app-text)]">
                   Status
                 </label>
                 <select
                   id="edit-status"
                   name="status"
                   defaultValue={editing.status}
-                  className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-sm text-white outline-none focus-visible:border-blue-400 focus-visible:ring-2 focus-visible:ring-blue-400/30"
+                  className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[var(--app-bg)] px-3 text-sm text-white outline-none focus-visible:border-blue-400 focus-visible:ring-2 focus-visible:ring-blue-400/30"
                 >
                   {STATUSES.map((s) => (
                     <option key={s.value} value={s.value}>
@@ -1207,9 +1207,9 @@ export default function ApplicationsPage() {
                 </select>
               </div>
               <div className="space-y-2">
-                <label htmlFor="edit-jobUrl" className="text-xs text-slate-300">
+                <label htmlFor="edit-jobUrl" className="text-xs text-[var(--app-text)]">
                   Job posting link{" "}
-                  <span className="text-slate-500">(optional)</span>
+                  <span className="text-[var(--app-muted)]">(optional)</span>
                 </label>
                 <Input
                   id="edit-jobUrl"
@@ -1222,15 +1222,15 @@ export default function ApplicationsPage() {
                 />
               </div>
               <div className="space-y-2">
-                <label htmlFor="edit-source" className="text-xs text-slate-300">
+                <label htmlFor="edit-source" className="text-xs text-[var(--app-text)]">
                   Where did you find this role?{" "}
-                  <span className="text-slate-500">(optional)</span>
+                  <span className="text-[var(--app-muted)]">(optional)</span>
                 </label>
                 <select
                   id="edit-source"
                   name="source"
                   defaultValue={editing.source ?? ""}
-                  className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-sm text-white outline-none focus-visible:border-blue-400 focus-visible:ring-2 focus-visible:ring-blue-400/30"
+                  className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[var(--app-bg)] px-3 text-sm text-white outline-none focus-visible:border-blue-400 focus-visible:ring-2 focus-visible:ring-blue-400/30"
                 >
                   <option value="">Not recorded</option>
                   {APPLICATION_SOURCES.map((source) => (
@@ -1244,10 +1244,10 @@ export default function ApplicationsPage() {
                 <div className="space-y-2">
                   <label
                     htmlFor="edit-contactName"
-                    className="text-xs text-slate-300"
+                    className="text-xs text-[var(--app-text)]"
                   >
                     Recruiter or contact{" "}
-                    <span className="text-slate-500">(optional)</span>
+                    <span className="text-[var(--app-muted)]">(optional)</span>
                   </label>
                   <Input
                     id="edit-contactName"
@@ -1261,10 +1261,10 @@ export default function ApplicationsPage() {
                 <div className="space-y-2">
                   <label
                     htmlFor="edit-contactEmail"
-                    className="text-xs text-slate-300"
+                    className="text-xs text-[var(--app-text)]"
                   >
                     Contact email{" "}
-                    <span className="text-slate-500">(optional)</span>
+                    <span className="text-[var(--app-muted)]">(optional)</span>
                   </label>
                   <Input
                     id="edit-contactEmail"
@@ -1278,8 +1278,8 @@ export default function ApplicationsPage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <label htmlFor="edit-notes" className="text-xs text-slate-300">
-                  Notes <span className="text-slate-500">(optional)</span>
+                <label htmlFor="edit-notes" className="text-xs text-[var(--app-text)]">
+                  Notes <span className="text-[var(--app-muted)]">(optional)</span>
                 </label>
                 <Textarea
                   id="edit-notes"
@@ -1287,13 +1287,13 @@ export default function ApplicationsPage() {
                   maxLength={2000}
                   rows={4}
                   defaultValue={editing.notes ?? ""}
-                  className="resize-y border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                  className="resize-y border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                 />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <label htmlFor="edit-nextAction" className="text-xs text-slate-300">
-                    Next action <span className="text-slate-500">(optional)</span>
+                  <label htmlFor="edit-nextAction" className="text-xs text-[var(--app-text)]">
+                    Next action <span className="text-[var(--app-muted)]">(optional)</span>
                   </label>
                   <Input
                     id="edit-nextAction"
@@ -1305,8 +1305,8 @@ export default function ApplicationsPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="edit-followUpAt" className="text-xs text-slate-300">
-                    Reminder date <span className="text-slate-500">(optional)</span>
+                  <label htmlFor="edit-followUpAt" className="text-xs text-[var(--app-text)]">
+                    Reminder date <span className="text-[var(--app-muted)]">(optional)</span>
                   </label>
                   <Input
                     id="edit-followUpAt"
@@ -1322,11 +1322,11 @@ export default function ApplicationsPage() {
                   {editError}
                 </p>
               )}
-              <div className="flex justify-end gap-2 border-t border-[#1f212d] pt-4">
+              <div className="flex justify-end gap-2 border-t border-[var(--app-border)] pt-4">
                 <Button
                   type="button"
                   variant="ghost"
-                  className="text-slate-300 hover:bg-[#1f212d] hover:text-white"
+                  className="text-[var(--app-text)] hover:bg-[#1f212d] hover:text-white"
                   onClick={() => setEditing(null)}
                   disabled={editSaving}
                 >
@@ -1352,7 +1352,7 @@ export default function ApplicationsPage() {
           if (!open && !deleteBusy) setDeleting(null);
         }}
       >
-        <DialogContent className="border-[#1f212d] bg-[#0d0e14] text-slate-100 sm:max-w-md">
+        <DialogContent className="border-[var(--app-border)] bg-[var(--app-surface)] text-slate-100 sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-white">
               Delete application?
@@ -1368,11 +1368,11 @@ export default function ApplicationsPage() {
               {deleteError}
             </p>
           )}
-          <div className="flex justify-end gap-2 border-t border-[#1f212d] pt-4">
+          <div className="flex justify-end gap-2 border-t border-[var(--app-border)] pt-4">
             <Button
               type="button"
               variant="ghost"
-              className="text-slate-300 hover:bg-[#1f212d] hover:text-white"
+              className="text-[var(--app-text)] hover:bg-[#1f212d] hover:text-white"
               onClick={() => setDeleting(null)}
               disabled={deleteBusy}
             >

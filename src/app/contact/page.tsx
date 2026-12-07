@@ -14,10 +14,10 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-[#090a0f] text-slate-100">
+    <div className="min-h-screen bg-[var(--app-bg)] text-slate-100">
       <PublicSiteHeader />
       <main>
-        <section className="border-b border-white/10 bg-[#12131a]">
+        <section className="border-b border-[var(--app-border)] bg-[var(--app-surface-raised)]">
           <div className="mx-auto max-w-4xl px-6 py-14 sm:px-10 sm:py-16 lg:px-16">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">
               Contact JobHunter
@@ -25,7 +25,7 @@ export default function ContactPage() {
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
               How can we help?
             </h1>
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[var(--app-text)] sm:text-base">
               Contact us about using JobHunter, your account or subscription,
               feedback, or a privacy request. We will direct your message to
               the right place.
@@ -34,7 +34,7 @@ export default function ContactPage() {
         </section>
 
         <section className="mx-auto max-w-4xl px-6 py-10 sm:px-10 sm:py-14 lg:px-16">
-          <div className="rounded-2xl border border-white/10 bg-[#101119] p-6 sm:p-8">
+          <div className="rounded-2xl border border-[var(--app-border)] bg-[#101119] p-6 sm:p-8">
             <div className="flex items-start gap-4">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/10 text-blue-200">
                 <Mail className="size-5" aria-hidden="true" />
@@ -43,7 +43,7 @@ export default function ContactPage() {
                 <h2 className="text-lg font-semibold text-white">
                   Email support
                 </h2>
-                <p className="mt-2 text-sm leading-6 text-slate-400">
+                <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
                   Send us a message and include enough detail for us to
                   understand your question. Please do not include passwords or
                   other sensitive login information.

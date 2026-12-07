@@ -116,9 +116,9 @@ export function CareerMomentum({
   return (
     <section
       aria-labelledby="career-momentum-heading"
-      className="overflow-hidden rounded-2xl border border-[#252836] bg-[#12131a]"
+      className="overflow-hidden rounded-2xl border border-[#252836] bg-[var(--app-surface-raised)]"
     >
-      <div className="border-b border-[#1f212d] bg-gradient-to-r from-blue-500/[0.08] via-transparent to-violet-500/[0.06] px-5 py-5 sm:px-6">
+      <div className="border-b border-[var(--app-border)] bg-gradient-to-r from-blue-500/[0.08] via-transparent to-violet-500/[0.06] px-5 py-5 sm:px-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-300">
@@ -131,13 +131,13 @@ export function CareerMomentum({
               >
                 Career momentum
               </h2>
-              <p className="mt-1 max-w-xl text-xs leading-5 text-slate-400">
+              <p className="mt-1 max-w-xl text-xs leading-5 text-[var(--app-muted)]">
                 Celebrate the progress you control: learning, preparation, and
                 turning plans into proof. No streaks, no application quotas.
               </p>
             </div>
           </div>
-          <div className="flex shrink-0 items-center gap-2 rounded-full border border-[#303342] bg-[#0d0e14]/80 px-3 py-1.5">
+          <div className="flex shrink-0 items-center gap-2 rounded-full border border-[#303342] bg-[var(--app-surface)]/80 px-3 py-1.5">
             <Award className="size-4 text-amber-300" />
             <span className="text-xs font-semibold text-slate-200">
               {earnedCount} of {milestones.length} milestones
@@ -177,7 +177,7 @@ export function CareerMomentum({
               className={`flex min-h-32 flex-col rounded-xl border p-3.5 transition-colors ${
                 milestone.earned
                   ? milestone.style.unlocked
-                  : "border-[#252836] bg-[#0d0e14]"
+                  : "border-[#252836] bg-[var(--app-surface)]"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -192,7 +192,7 @@ export function CareerMomentum({
                     Earned
                   </span>
                 ) : (
-                  <span className="text-[10px] font-medium text-slate-500">
+                  <span className="text-[10px] font-medium text-[var(--app-muted)]">
                     Milestone
                   </span>
                 )}
@@ -200,7 +200,7 @@ export function CareerMomentum({
               <h3 className="mt-3 text-xs font-semibold text-slate-100">
                 {milestone.title}
               </h3>
-              <p className="mt-1 flex-1 text-[11px] leading-4 text-slate-500">
+              <p className="mt-1 flex-1 text-[11px] leading-4 text-[var(--app-muted)]">
                 {milestone.description}
               </p>
               {!milestone.earned && (
@@ -219,8 +219,8 @@ export function CareerMomentum({
       )}
 
       {!collapsed && nextMilestone ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1f212d] px-5 py-3.5 sm:px-6">
-          <p className="text-xs text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--app-border)] px-5 py-3.5 sm:px-6">
+          <p className="text-xs text-[var(--app-muted)]">
             <span className="font-medium text-slate-200">Up next:</span>{" "}
             {nextMilestone.title} — one step at a time.
           </p>
@@ -233,7 +233,7 @@ export function CareerMomentum({
           </Link>
         </div>
       ) : !collapsed ? (
-        <p className="border-t border-[#1f212d] px-5 py-3.5 text-xs text-slate-400 sm:px-6">
+        <p className="border-t border-[var(--app-border)] px-5 py-3.5 text-xs text-[var(--app-muted)] sm:px-6">
           You’ve reached every milestone. Keep building at your own pace.
         </p>
       ) : null}

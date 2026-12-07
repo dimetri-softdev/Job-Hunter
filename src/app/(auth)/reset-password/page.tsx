@@ -48,13 +48,13 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#090a0f] text-slate-200 md:flex-row">
+    <div className="flex min-h-dvh flex-col app-shell md:flex-row">
       <AuthSidebar mode="login" />
       <main className="flex flex-1 items-center justify-center px-6 py-9 sm:px-10 md:px-8 lg:px-12">
         <div className="w-full max-w-md space-y-6">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">Choose a new password</h1>
-            <p className="mt-1 text-sm text-slate-400">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--app-text)]">Choose a new password</h1>
+            <p className="mt-1 text-sm text-[var(--app-muted)]">
               Use 7–128 characters, including at least one number and one
               symbol.
             </p>
@@ -66,7 +66,7 @@ export default function ResetPasswordPage() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="new-password" className="mb-1.5 block text-xs font-medium text-slate-400">
+                <label htmlFor="new-password" className="mb-1.5 block text-xs font-medium text-[var(--app-muted)]">
                   New password
                 </label>
                 <input
@@ -79,14 +79,14 @@ export default function ResetPasswordPage() {
                   required
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  className="w-full rounded-xl border border-[#1f212d] bg-[#12131a] px-4 py-2.5 text-sm text-white transition focus:border-blue-500 focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] px-4 py-2.5 text-sm text-white transition focus:border-blue-500 focus:outline-none"
                 />
-                <p id="new-password-requirements" className="mt-1.5 text-[11px] leading-5 text-slate-500">
+                <p id="new-password-requirements" className="mt-1.5 text-[11px] leading-5 text-[var(--app-muted)]">
                   Include at least one number and a symbol, such as ! or #.
                 </p>
               </div>
               <div>
-                <label htmlFor="confirm-password" className="mb-1.5 block text-xs font-medium text-slate-400">
+                <label htmlFor="confirm-password" className="mb-1.5 block text-xs font-medium text-[var(--app-muted)]">
                   Confirm new password
                 </label>
                 <input
@@ -98,7 +98,7 @@ export default function ResetPasswordPage() {
                   required
                   value={confirmPassword}
                   onChange={(event) => setConfirmPassword(event.target.value)}
-                  className="w-full rounded-xl border border-[#1f212d] bg-[#12131a] px-4 py-2.5 text-sm text-white transition focus:border-blue-500 focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] px-4 py-2.5 text-sm text-white transition focus:border-blue-500 focus:outline-none"
                 />
               </div>
               {error && <p role="alert" className="rounded-xl border border-rose-500/20 bg-rose-500/10 p-3 text-xs text-rose-400">{error}</p>}
@@ -111,7 +111,7 @@ export default function ResetPasswordPage() {
               </button>
             </form>
           )}
-          <p className="text-center text-xs text-slate-500">
+          <p className="text-center text-xs text-[var(--app-muted)]">
             <Link href="/login" className="font-medium text-blue-400 hover:underline">
               Back to sign in
             </Link>

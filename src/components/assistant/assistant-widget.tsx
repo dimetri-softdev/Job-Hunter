@@ -52,7 +52,7 @@ export function AssistantWidget() {
       </DialogTrigger>
       <DialogContent
         keepMounted
-        className="flex h-[min(92dvh,50rem)] min-h-0 flex-col gap-0 overflow-hidden border border-white/20 bg-slate-950/75 p-2 text-slate-100 shadow-2xl shadow-blue-950/40 backdrop-blur-2xl sm:max-w-xl sm:p-3"
+        className="flex h-[min(92dvh,50rem)] min-h-0 flex-col gap-0 overflow-hidden border border-[var(--app-border)] bg-[var(--app-surface)] p-2 text-[var(--app-text)] shadow-2xl shadow-blue-950/40 backdrop-blur-2xl sm:max-w-xl sm:p-3"
       >
         <DialogHeader className="sr-only">
           <DialogTitle>JobHunter AI assistant</DialogTitle>

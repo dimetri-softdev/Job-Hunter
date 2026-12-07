@@ -47,15 +47,15 @@ const aiFeatures = [
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#090a0f] text-slate-100">
+    <div className="min-h-screen bg-[var(--app-bg)] text-slate-100">
       <PublicSiteHeader />
       <main>
-        <section className="border-b border-white/10 bg-[#12131a]">
+        <section className="border-b border-[var(--app-border)] bg-[var(--app-surface-raised)]">
           <div className="mx-auto max-w-4xl px-6 py-14 sm:px-10 sm:py-16 lg:px-16">
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
               Privacy at JobHunter
             </h1>
-            <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-300 sm:text-base">
+            <p className="mt-5 max-w-3xl text-sm leading-7 text-[var(--app-text)] sm:text-base">
               This notice explains what information JobHunter handles, how it
               is used to provide the service, and the choices available to you.
             </p>
@@ -70,7 +70,7 @@ export default function PrivacyPage() {
             >
               Information you choose to save
             </h2>
-            <p className="mt-3 text-sm leading-6 text-slate-400">
+            <p className="mt-3 text-sm leading-6 text-[var(--app-muted)]">
               JobHunter stores information in your account so it can show your
               profile, applications, and plans when you return.
             </p>
@@ -78,12 +78,12 @@ export default function PrivacyPage() {
               {dataWeStore.map((item) => (
                 <li
                   key={item.title}
-                  className="rounded-xl border border-white/10 bg-[#101119] p-4"
+                  className="rounded-xl border border-[var(--app-border)] bg-[#101119] p-4"
                 >
                   <h3 className="text-sm font-semibold text-slate-100">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
+                  <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
                     {item.description}
                   </p>
                 </li>
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
             >
               Resumes and files
             </h2>
-            <p className="mt-3 text-sm leading-6 text-slate-300">
+            <p className="mt-3 text-sm leading-6 text-[var(--app-text)]">
               The resume upload features process the file to produce the result
               you request; the app code does not save the uploaded resume file
               to your account. The resume content is sent to the relevant AI
@@ -120,7 +120,7 @@ export default function PrivacyPage() {
             <h2 id="ai-heading" className="text-xl font-semibold text-white">
               When you use AI features
             </h2>
-            <p className="mt-3 text-sm leading-6 text-slate-400">
+            <p className="mt-3 text-sm leading-6 text-[var(--app-muted)]">
               When you send an assistant message, the message, recent chat
               history, and the JobHunter page you are viewing are processed by
               Groq; there is no separate agreement checkbox. The chat displays
@@ -137,18 +137,18 @@ export default function PrivacyPage() {
               {aiFeatures.map((item) => (
                 <li
                   key={item.title}
-                  className="rounded-xl border border-white/10 bg-[#101119] p-4"
+                  className="rounded-xl border border-[var(--app-border)] bg-[#101119] p-4"
                 >
                   <h3 className="text-sm font-semibold text-slate-100">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
+                  <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
                     {item.description}
                   </p>
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-sm leading-6 text-slate-400">
+            <p className="mt-4 text-sm leading-6 text-[var(--app-muted)]">
               JobHunter does not save assistant conversations to your account.
               The conversation is kept in the open chat in your browser until
               you clear it or close the chat. AI providers process information
@@ -158,7 +158,7 @@ export default function PrivacyPage() {
               attachment sends its extracted text—not a stored copy of the
               uploaded file—to Groq with your message.
             </p>
-            <p className="mt-3 text-sm leading-6 text-slate-400">
+            <p className="mt-3 text-sm leading-6 text-[var(--app-muted)]">
               AI responses can be inaccurate. Review suggestions yourself;
               JobHunter does not make hiring decisions or submit job
               applications for you.
@@ -172,7 +172,7 @@ export default function PrivacyPage() {
             >
               Follow-up reminders
             </h2>
-            <p className="mt-3 text-sm leading-6 text-slate-400">
+            <p className="mt-3 text-sm leading-6 text-[var(--app-muted)]">
               Email reminder availability depends on whether an administrator
               has enabled delivery after setup is complete; users must then opt
               in from Settings. To deliver them, JobHunter sends your account
@@ -194,7 +194,7 @@ export default function PrivacyPage() {
             >
               Your choices and account data
             </h2>
-            <p className="mt-3 text-sm leading-6 text-slate-400">
+            <p className="mt-3 text-sm leading-6 text-[var(--app-muted)]">
               You can edit your career profile and delete saved applications,
               generated content, or roadmaps in the app. Account deletion
               currently requires administrator action; there is no self-service
@@ -209,7 +209,7 @@ export default function PrivacyPage() {
             >
               Website analytics
             </h2>
-            <p className="mt-3 text-sm leading-6 text-slate-400">
+            <p className="mt-3 text-sm leading-6 text-[var(--app-muted)]">
               When configured, JobHunter uses Cloudflare Web Analytics to
               understand aggregate visits and website performance. The
               analytics beacon may process pageviews, page paths, referral
@@ -234,7 +234,7 @@ export default function PrivacyPage() {
             >
               Advertising
             </h2>
-            <p className="mt-3 text-sm leading-6 text-slate-400">
+            <p className="mt-3 text-sm leading-6 text-[var(--app-muted)]">
               If an administrator enables advertising and configures Google
               AdSense, ad placements may appear on the public home page and in
               the signed-in workspace. Google may process browser, device, and
@@ -254,7 +254,7 @@ export default function PrivacyPage() {
             >
               Questions or privacy requests
             </h2>
-            <p className="mt-3 text-sm leading-6 text-slate-400">
+            <p className="mt-3 text-sm leading-6 text-[var(--app-muted)]">
               Contact JobHunter at{" "}
               <SupportContactLink
                 className="font-medium text-blue-300 underline decoration-blue-300/40 underline-offset-4 hover:text-blue-200"
@@ -264,7 +264,7 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-[var(--app-muted)]">
             For a tour of the product, see the{" "}
             <Link
               href="/guide"

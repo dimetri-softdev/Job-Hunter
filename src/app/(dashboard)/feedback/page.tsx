@@ -46,7 +46,7 @@ const RATING_LABELS: Record<SurveyRating, string> = {
 };
 
 const FIELD_CLASS =
-  "mt-2 min-h-11 w-full rounded-lg border border-[#2b2e3b] bg-[#0b0c12] px-3 py-2 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20";
+  "mt-2 min-h-11 w-full rounded-lg border border-[#2b2e3b] bg-[#0b0c12] px-3 py-2 text-sm text-white outline-none transition placeholder:text-[var(--app-muted)] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20";
 
 function ChoiceGroup({
   name,
@@ -71,7 +71,7 @@ function ChoiceGroup({
             className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border px-3 text-xs transition ${
               value === choice.value
                 ? "border-blue-400/40 bg-blue-500/10 text-blue-100"
-                : "border-[#2b2e3b] bg-[#0b0c12] text-slate-400 hover:border-slate-500"
+                : "border-[#2b2e3b] bg-[#0b0c12] text-[var(--app-muted)] hover:border-slate-500"
             }`}
           >
             <input
@@ -172,7 +172,7 @@ export default function FeedbackPage() {
           <h2 className="mt-4 text-lg font-semibold text-white">
             Thank you for helping shape JobHunter.
           </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-400">
+          <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
             Your answers were submitted without your account ID or email
             address. Your honest feedback is valuable, whether it is positive,
             critical, or somewhere in between.
@@ -180,12 +180,12 @@ export default function FeedbackPage() {
         </section>
       ) : (
         <form onSubmit={handleSubmit} className="mx-auto max-w-3xl space-y-5">
-          <section className="space-y-5 rounded-xl border border-[#1f212d] bg-[#12131a] p-5 sm:p-6">
+          <section className="space-y-5 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5 sm:p-6">
             <div>
               <h2 className="text-sm font-semibold text-white">
                 Your overall experience
               </h2>
-              <p className="mt-1 text-xs leading-5 text-slate-500">
+              <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
                 There are no right answers. Please rate the app you actually
                 tried, not the app you think we want to hear about.
               </p>
@@ -219,7 +219,7 @@ export default function FeedbackPage() {
                 Rate the features you tried{" "}
                 <span className="text-blue-300">*</span>
               </legend>
-              <p className="text-xs leading-5 text-slate-500">
+              <p className="text-xs leading-5 text-[var(--app-muted)]">
                 Recent additions include Career Momentum and the application
                 preparation assistant. Leave anything you did not try at “Not
                 tried”; rate at least one feature.
@@ -246,7 +246,7 @@ export default function FeedbackPage() {
                           return updated;
                         });
                       }}
-                      className="mt-2 min-h-10 w-full rounded-md border border-[#2b2e3b] bg-[#090a0f] px-2 text-xs text-slate-200 outline-none focus:border-blue-500"
+                      className="mt-2 min-h-10 w-full rounded-md border border-[#2b2e3b] bg-[var(--app-bg)] px-2 text-xs text-slate-200 outline-none focus:border-blue-500"
                     >
                       <option value="">Not tried</option>
                       {(["1", "2", "3", "4", "5"] as const).map((rating) => (
@@ -287,7 +287,7 @@ export default function FeedbackPage() {
                   value={improvementNotes}
                   onChange={(event) => setImprovementNotes(event.target.value)}
                   placeholder="Tell us what felt confusing, slow, missing, or less useful than expected."
-                  className="mt-2 min-h-24 border-[#2b2e3b] bg-[#0b0c12] text-sm text-white placeholder:text-slate-600 focus-visible:border-blue-500 focus-visible:ring-blue-500/20"
+                  className="mt-2 min-h-24 border-[#2b2e3b] bg-[#0b0c12] text-sm text-white placeholder:text-[var(--app-muted)] focus-visible:border-blue-500 focus-visible:ring-blue-500/20"
                 />
               </label>
             )}
@@ -303,7 +303,7 @@ export default function FeedbackPage() {
                 value={mostValuable}
                 onChange={(event) => setMostValuable(event.target.value)}
                 placeholder="A feature, task, or moment that genuinely helped."
-                className="mt-2 min-h-20 border-[#2b2e3b] bg-[#0b0c12] text-sm text-white placeholder:text-slate-600 focus-visible:border-blue-500 focus-visible:ring-blue-500/20"
+                className="mt-2 min-h-20 border-[#2b2e3b] bg-[#0b0c12] text-sm text-white placeholder:text-[var(--app-muted)] focus-visible:border-blue-500 focus-visible:ring-blue-500/20"
               />
             </label>
 
@@ -318,17 +318,17 @@ export default function FeedbackPage() {
                 value={mainFriction}
                 onChange={(event) => setMainFriction(event.target.value)}
                 placeholder="Mention any bugs, unclear wording, or steps that were hard to complete."
-                className="mt-2 min-h-20 border-[#2b2e3b] bg-[#0b0c12] text-sm text-white placeholder:text-slate-600 focus-visible:border-blue-500 focus-visible:ring-blue-500/20"
+                className="mt-2 min-h-20 border-[#2b2e3b] bg-[#0b0c12] text-sm text-white placeholder:text-[var(--app-muted)] focus-visible:border-blue-500 focus-visible:ring-blue-500/20"
               />
             </label>
           </section>
 
-          <section className="space-y-5 rounded-xl border border-[#1f212d] bg-[#12131a] p-5 sm:p-6">
+          <section className="space-y-5 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5 sm:p-6">
             <div>
               <h2 className="text-sm font-semibold text-white">
                 Would you pay for something like this?
               </h2>
-              <p className="mt-1 text-xs leading-5 text-slate-500">
+              <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
                 We are testing real interest, not looking for a polite yes.
               </p>
             </div>
@@ -366,7 +366,7 @@ export default function FeedbackPage() {
           </section>
 
           <div className="space-y-3">
-            <p className="text-xs leading-5 text-slate-500">
+            <p className="text-xs leading-5 text-[var(--app-muted)]">
               This feedback is stored without your account ID or email. Please
               do not include names, contact details, or sensitive personal
               information in your answers.

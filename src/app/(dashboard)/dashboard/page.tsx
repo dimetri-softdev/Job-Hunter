@@ -336,13 +336,13 @@ export default function DashboardPage() {
 
       <section
         aria-label="Dashboard visibility controls"
-        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1f212d] bg-[#12131a] px-4 py-3"
+        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] px-4 py-3"
       >
         <div>
           <h2 className="text-xs font-semibold text-slate-200">
             Dashboard sections
           </h2>
-          <p className="mt-1 text-[11px] text-slate-500">
+          <p className="mt-1 text-[11px] text-[var(--app-muted)]">
             Show or hide sections. Your choices are saved on this device.
           </p>
         </div>
@@ -356,7 +356,7 @@ export default function DashboardPage() {
                 (section) => dashboardVisibility[section],
               )
             }
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#303342] px-3 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#303342] px-3 text-xs font-medium text-[var(--app-text)] transition hover:border-slate-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Eye className="size-3.5" aria-hidden="true" />
             Show all
@@ -370,7 +370,7 @@ export default function DashboardPage() {
                 (section) => !dashboardVisibility[section],
               )
             }
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#303342] px-3 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#303342] px-3 text-xs font-medium text-[var(--app-text)] transition hover:border-slate-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             <EyeOff className="size-3.5" aria-hidden="true" />
             Hide all
@@ -430,7 +430,7 @@ export default function DashboardPage() {
 
       <section
         aria-labelledby="follow-ups-heading"
-        className="rounded-2xl border border-[#1f212d] bg-[#12131a] p-5"
+        className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -440,7 +440,7 @@ export default function DashboardPage() {
             >
               Application follow-ups
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[var(--app-muted)]">
               Overdue and due within the next 7 days
             </p>
           </div>
@@ -463,7 +463,7 @@ export default function DashboardPage() {
         {dashboardVisibility.followUps && (
           <div className="mt-4 space-y-4">
             {followUpsLoading ? (
-              <div className="flex items-center gap-2 py-3 text-xs text-slate-400">
+              <div className="flex items-center gap-2 py-3 text-xs text-[var(--app-muted)]">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 Loading follow-ups...
               </div>
@@ -472,7 +472,7 @@ export default function DashboardPage() {
                 {followUpsError}
               </p>
             ) : dueFollowUps.length === 0 ? (
-              <p className="py-3 text-xs text-slate-500">
+              <p className="py-3 text-xs text-[var(--app-muted)]">
                 Nothing is due this week. Your scheduled follow-ups remain
                 available in Applications.
               </p>
@@ -499,7 +499,7 @@ export default function DashboardPage() {
                         <p className="truncate text-xs font-medium text-slate-200">
                           {application.company} · {application.position}
                         </p>
-                        <p className="mt-1 truncate text-[11px] text-slate-500">
+                        <p className="mt-1 truncate text-[11px] text-[var(--app-muted)]">
                           {application.nextAction ||
                             "Follow up on this application"}
                         </p>
@@ -510,7 +510,7 @@ export default function DashboardPage() {
                             ? "text-rose-300"
                             : application.daysUntil === 0
                               ? "text-amber-200"
-                              : "text-slate-400"
+                              : "text-[var(--app-muted)]"
                         }`}
                       >
                         {getFollowUpLabel(application.daysUntil)}
@@ -526,9 +526,9 @@ export default function DashboardPage() {
 
       <section
         aria-labelledby="learning-workspace-heading"
-        className="overflow-hidden rounded-2xl border border-[#1f212d] bg-[#12131a]"
+        className="overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-raised)]"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1f212d] px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--app-border)] px-5 py-4">
           <div>
             <h2
               id="learning-workspace-heading"
@@ -536,7 +536,7 @@ export default function DashboardPage() {
             >
               Learning workspace
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[var(--app-muted)]">
               Roadmap progress, active projects, and saved learning plans
             </p>
           </div>
@@ -555,15 +555,15 @@ export default function DashboardPage() {
               className="col-span-12 space-y-6 xl:col-span-8"
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#1f212d] bg-[#12131a] p-5">
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--app-muted)]">
                     Overall Progress
                   </span>
                   <div className="mt-2 flex items-baseline gap-2">
                     <span className="text-3xl font-bold text-white">
                       {activeRoadmap ? `${progressPercentage}%` : "--"}
                     </span>
-                    <span className="font-mono text-xs text-slate-400">
+                    <span className="font-mono text-xs text-[var(--app-muted)]">
                       {activeRoadmap
                         ? `(${completedTasksCount}/${totalTasksCount} tasks completed)`
                         : "No roadmap selected"}
@@ -577,21 +577,21 @@ export default function DashboardPage() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#1f212d] bg-[#12131a] p-5">
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--app-muted)]">
                     Skill Readiness Score
                   </span>
                   <div className="mt-2 flex items-center gap-3">
                     <span className="text-3xl font-bold text-amber-400">
                       {activeRoadmap ? (
                         activeRoadmap.title.startsWith("Proof Sprint:") ? (
-                          <span className="text-sm font-normal text-slate-400">
+                          <span className="text-sm font-normal text-[var(--app-muted)]">
                             Not scored
                           </span>
                         ) : (
                           <>
                             {activeRoadmap.readinessScore}
-                            <span className="text-sm font-normal text-slate-500">
+                            <span className="text-sm font-normal text-[var(--app-muted)]">
                               /100
                             </span>
                           </>
@@ -600,7 +600,7 @@ export default function DashboardPage() {
                         "--"
                       )}
                     </span>
-                    <span className="text-[10px] text-slate-500">
+                    <span className="text-[10px] text-[var(--app-muted)]">
                       {activeRoadmap
                         ? activeRoadmap.title.startsWith("Proof Sprint:")
                           ? "Proof sprint"
@@ -624,11 +624,11 @@ export default function DashboardPage() {
                   />
                 ))
               ) : activeRoadmap ? (
-                <div className="rounded-2xl border border-[#1f212d] bg-[#12131a] p-12 text-center text-sm text-slate-500">
+                <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-12 text-center text-sm text-[var(--app-muted)]">
                   This roadmap has no project tasks yet.
                 </div>
               ) : (
-                <div className="rounded-2xl border border-[#1f212d] bg-[#12131a] p-12 text-center text-sm text-slate-500">
+                <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-12 text-center text-sm text-[var(--app-muted)]">
                   No active tasks found. Click{" "}
                   <strong>Create learning roadmap</strong> above to get
                   started.

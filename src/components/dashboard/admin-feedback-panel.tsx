@@ -270,14 +270,14 @@ export function AdminFeedbackPanel() {
         />
       </div>
 
-      <section className="rounded-xl border border-[#1f212d] bg-[#12131a] p-4">
+      <section className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-sm font-semibold text-white">Rating breakdown</h2>
           <button
             type="button"
             onClick={() => void exportCsv()}
             disabled={exporting || loading}
-            className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[#2b2e3b] px-3 text-sm text-slate-200 hover:bg-white/5 disabled:opacity-50"
+            className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[var(--app-border)] px-3 text-sm text-[var(--app-text)] hover:bg-white/5 disabled:opacity-50"
           >
             {exporting ? (
               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -294,7 +294,7 @@ export function AdminFeedbackPanel() {
                 ?.count ?? 0;
             return (
               <div key={rating} className="space-y-1">
-                <div className="flex justify-between text-xs text-slate-400">
+                <div className="flex justify-between text-xs text-[var(--app-muted)]">
                   <span>{rating} stars</span>
                   <span>{count}</span>
                 </div>
@@ -312,9 +312,9 @@ export function AdminFeedbackPanel() {
 
       <form
         onSubmit={applyFilters}
-        className="grid gap-3 rounded-xl border border-[#1f212d] bg-[#12131a] p-4 sm:grid-cols-2 lg:grid-cols-5"
+        className="grid gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-4 sm:grid-cols-2 lg:grid-cols-5"
       >
-        <label className="text-xs text-slate-400 lg:col-span-2">
+        <label className="text-xs text-[var(--app-muted)] lg:col-span-2">
           Search feedback
           <input
             value={draftFilters.q}
@@ -323,10 +323,10 @@ export function AdminFeedbackPanel() {
             }
             maxLength={200}
             placeholder="Search feedback text"
-            className="mt-1 block min-h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#0d0e14] px-3 text-sm text-white placeholder:text-slate-600"
+            className="mt-1 block min-h-10 w-full rounded-lg border border-[var(--app-border)] bg-[#0d0e14] px-3 text-sm text-white placeholder:text-slate-600"
           />
         </label>
-        <label className="text-xs text-slate-400">
+        <label className="text-xs text-[var(--app-muted)]">
           Rating
           <select
             value={draftFilters.rating}
@@ -336,7 +336,7 @@ export function AdminFeedbackPanel() {
                 rating: event.target.value,
               }))
             }
-            className="mt-1 block min-h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#0d0e14] px-3 text-sm text-white"
+            className="mt-1 block min-h-10 w-full rounded-lg border border-[var(--app-border)] bg-[#0d0e14] px-3 text-sm text-white"
           >
             <option value="">All ratings</option>
             {[5, 4, 3, 2, 1].map((rating) => (
@@ -346,7 +346,7 @@ export function AdminFeedbackPanel() {
             ))}
           </select>
         </label>
-        <label className="text-xs text-slate-400">
+        <label className="text-xs text-[var(--app-muted)]">
           From
           <input
             type="date"
@@ -354,10 +354,10 @@ export function AdminFeedbackPanel() {
             onChange={(event) =>
               setDraftFilters((current) => ({ ...current, from: event.target.value }))
             }
-            className="mt-1 block min-h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#0d0e14] px-3 text-sm text-white"
+            className="mt-1 block min-h-10 w-full rounded-lg border border-[var(--app-border)] bg-[#0d0e14] px-3 text-sm text-white"
           />
         </label>
-        <label className="text-xs text-slate-400">
+        <label className="text-xs text-[var(--app-muted)]">
           To
           <input
             type="date"
@@ -365,7 +365,7 @@ export function AdminFeedbackPanel() {
             onChange={(event) =>
               setDraftFilters((current) => ({ ...current, to: event.target.value }))
             }
-            className="mt-1 block min-h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#0d0e14] px-3 text-sm text-white"
+            className="mt-1 block min-h-10 w-full rounded-lg border border-[var(--app-border)] bg-[#0d0e14] px-3 text-sm text-white"
           />
         </label>
         <div className="flex items-end">
@@ -385,7 +385,7 @@ export function AdminFeedbackPanel() {
         </p>
       )}
 
-      <div className="flex items-center justify-between gap-3 text-sm text-slate-400">
+      <div className="flex items-center justify-between gap-3 text-sm text-[var(--app-muted)]">
         <span aria-live="polite">
           {loading && !result ? "Loading feedback…" : `${result?.total ?? 0} responses`}
           {result && result.total > 0 &&
@@ -400,9 +400,9 @@ export function AdminFeedbackPanel() {
       </div>
 
       {!loading && result?.items.length === 0 ? (
-        <div className="rounded-xl border border-[#1f212d] bg-[#12131a] p-8 text-center">
-          <MessageSquareText className="mx-auto size-8 text-slate-500" aria-hidden="true" />
-          <p className="mt-3 text-sm text-slate-300">No feedback matches these filters.</p>
+        <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-8 text-center">
+          <MessageSquareText className="mx-auto size-8 text-[var(--app-muted)]" aria-hidden="true" />
+          <p className="mt-3 text-sm text-[var(--app-text)]">No feedback matches these filters.</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -414,16 +414,16 @@ export function AdminFeedbackPanel() {
             return (
               <article
                 key={item.id}
-                className="rounded-xl border border-[#1f212d] bg-[#12131a] p-5"
+                className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="text-xs font-medium text-slate-400">
+                  <h3 className="text-xs font-medium text-[var(--app-muted)]">
                     Submitted{" "}
                     <time dateTime={item.createdAt}>
                       {new Date(item.createdAt).toLocaleString()}
                     </time>
                   </h3>
-                  <label className="flex items-center gap-2 text-sm text-slate-300">
+                  <label className="flex items-center gap-2 text-sm text-[var(--app-text)]">
                     <input
                       type="checkbox"
                       checked={draft.reviewed}
@@ -441,17 +441,17 @@ export function AdminFeedbackPanel() {
                 <dl className="mt-4 grid gap-4 sm:grid-cols-2">
                   {Object.entries(item.answers).map(([key, value]) => (
                     <div key={key} className="min-w-0">
-                      <dt className="text-xs font-semibold text-slate-300">
+                      <dt className="text-xs font-semibold text-[var(--app-text)]">
                         {ANSWER_LABELS[key] ?? key}
                       </dt>
-                      <dd className="mt-1 whitespace-pre-line break-words text-sm leading-6 text-slate-400">
+                      <dd className="mt-1 whitespace-pre-line break-words text-sm leading-6 text-[var(--app-muted)]">
                         {formatAnswer(key, value)}
                       </dd>
                     </div>
                   ))}
                 </dl>
-                <div className="mt-4 flex flex-col gap-3 border-t border-[#1f212d] pt-4 sm:flex-row sm:items-end">
-                  <label className="flex-1 text-xs text-slate-400">
+                <div className="mt-4 flex flex-col gap-3 border-t border-[var(--app-border)] pt-4 sm:flex-row sm:items-end">
+                  <label className="flex-1 text-xs text-[var(--app-muted)]">
                     Internal admin notes
                     <textarea
                       value={draft.adminNotes}
@@ -464,14 +464,14 @@ export function AdminFeedbackPanel() {
                       maxLength={2000}
                       rows={2}
                       placeholder="Notes are visible to admins only"
-                      className="mt-1 block w-full resize-y rounded-lg border border-[#2b2e3b] bg-[#0d0e14] px-3 py-2 text-sm text-white placeholder:text-slate-600"
+                      className="mt-1 block w-full resize-y rounded-lg border border-[var(--app-border)] bg-[#0d0e14] px-3 py-2 text-sm text-white placeholder:text-slate-600"
                     />
                   </label>
                   <button
                     type="button"
                     onClick={() => void saveFeedback(item.id)}
                     disabled={busyId === item.id}
-                    className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#2b2e3b] px-3 text-sm text-slate-200 hover:bg-white/5 disabled:opacity-50"
+                    className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[var(--app-border)] px-3 text-sm text-[var(--app-text)] hover:bg-white/5 disabled:opacity-50"
                   >
                     {busyId === item.id ? (
                       <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -490,25 +490,25 @@ export function AdminFeedbackPanel() {
       {pageCount > 1 && (
         <nav
           aria-label="Feedback pages"
-          className="flex items-center justify-between border-t border-[#1f212d] pt-4"
+          className="flex items-center justify-between border-t border-[var(--app-border)] pt-4"
         >
           <button
             type="button"
             onClick={() => setPage((current) => Math.max(0, current - 1))}
             disabled={page === 0 || loading}
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#2b2e3b] px-3 text-sm text-slate-300 transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--app-border)] px-3 text-sm text-[var(--app-text)] transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeft className="size-4" aria-hidden="true" />
             Previous
           </button>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-[var(--app-muted)]">
             Page {page + 1} of {pageCount}
           </span>
           <button
             type="button"
             onClick={() => setPage((current) => current + 1)}
             disabled={page + 1 >= pageCount || loading}
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#2b2e3b] px-3 text-sm text-slate-300 transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--app-border)] px-3 text-sm text-[var(--app-text)] transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Next
             <ChevronRight className="size-4" aria-hidden="true" />
@@ -529,10 +529,10 @@ function StatCard({
   detail: string;
 }) {
   return (
-    <article className="rounded-xl border border-[#1f212d] bg-[#12131a] p-4">
-      <p className="text-xs font-medium text-slate-400">{label}</p>
+    <article className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-4">
+      <p className="text-xs font-medium text-[var(--app-muted)]">{label}</p>
       <p className="mt-2 text-2xl font-semibold text-white">{value}</p>
-      <p className="mt-1 text-xs text-slate-500">{detail}</p>
+      <p className="mt-1 text-xs text-[var(--app-muted)]">{detail}</p>
     </article>
   );
 }

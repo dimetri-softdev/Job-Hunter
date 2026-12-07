@@ -163,7 +163,7 @@ export function InterviewExerciseStudio({
   }
 
   return (
-    <section className="space-y-4 rounded-2xl border border-cyan-400/15 bg-[#101119] p-5">
+    <section className="space-y-4 rounded-2xl border border-cyan-400/15 bg-[var(--app-surface)] p-5">
       <div>
         <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-300">
           Practical exercise
@@ -171,14 +171,14 @@ export function InterviewExerciseStudio({
         <h2 className="mt-1 text-sm font-semibold text-white">
           Practice the work, not just the questions
         </h2>
-        <p className="mt-1 text-[11px] leading-5 text-slate-400">
+        <p className="mt-1 text-[11px] leading-5 text-[var(--app-muted)]">
           Generate a timed exercise suited to this role and interview outline.
           Code review is one option; choose a different format for other careers.
         </p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_8rem]">
-        <label className="space-y-1.5 text-xs text-slate-300">
+        <label className="space-y-1.5 text-xs text-[var(--app-text)]">
           Exercise format
           <select
             value={exerciseType}
@@ -189,7 +189,7 @@ export function InterviewExerciseStudio({
               if (selected) setExerciseType(selected.value);
             }}
             disabled={generating}
-            className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-sm text-white outline-none focus-visible:border-cyan-400"
+            className="h-10 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-3 text-sm text-white outline-none focus-visible:border-cyan-400"
           >
             {exerciseOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -198,13 +198,13 @@ export function InterviewExerciseStudio({
             ))}
           </select>
         </label>
-        <label className="space-y-1.5 text-xs text-slate-300">
+        <label className="space-y-1.5 text-xs text-[var(--app-text)]">
           Time limit
           <select
             value={durationMinutes}
             onChange={(event) => setDurationMinutes(Number(event.target.value))}
             disabled={generating}
-            className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-sm text-white outline-none focus-visible:border-cyan-400"
+            className="h-10 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-3 text-sm text-white outline-none focus-visible:border-cyan-400"
           >
             {[10, 15, 20, 30, 45].map((duration) => (
               <option key={duration} value={duration}>
@@ -230,11 +230,11 @@ export function InterviewExerciseStudio({
       </Button>
 
       {exercise ? (
-        <div className="space-y-4 rounded-xl border border-white/[0.08] bg-[#090a0f] p-4">
+        <div className="space-y-4 rounded-xl border border-white/[0.08] bg-[var(--app-bg)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="text-sm font-semibold text-white">{exercise.title}</h3>
-              <p className="mt-1 text-[10px] text-slate-500">
+              <p className="mt-1 text-[10px] text-[var(--app-muted)]">
                 {exerciseOptions.find((option) => option.value === exercise.exerciseType)?.label}
                 {" · "}{exerciseDuration} minutes
               </p>
@@ -253,12 +253,12 @@ export function InterviewExerciseStudio({
             </div>
           </div>
 
-          <p className="whitespace-pre-wrap text-xs leading-5 text-slate-300">
+          <p className="whitespace-pre-wrap text-xs leading-5 text-[var(--app-text)]">
             {exercise.instructions}
           </p>
 
           {exercise.material ? (
-            <pre className="max-h-80 overflow-auto whitespace-pre-wrap rounded-lg border border-white/[0.08] bg-black/30 p-3 font-mono text-[11px] leading-5 text-slate-200">
+            <pre className="max-h-80 overflow-auto whitespace-pre-wrap rounded-lg border border-white/[0.08] bg-black/30 p-3 font-mono text-[11px] leading-5 text-[var(--app-text)]">
               {exercise.material}
             </pre>
           ) : null}
@@ -287,7 +287,7 @@ export function InterviewExerciseStudio({
           <div className="space-y-2">
             <label
               htmlFor="interview-exercise-notes"
-              className="text-xs font-medium text-slate-300"
+              className="text-xs font-medium text-[var(--app-text)]"
             >
               Your findings, assumptions, and approach
             </label>
@@ -298,16 +298,16 @@ export function InterviewExerciseStudio({
               maxLength={4000}
               rows={7}
               placeholder="Capture what you noticed, what you would prioritize, questions you would ask, and how you would explain your decisions."
-              className="resize-y border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+              className="resize-y border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
             />
           </div>
 
           {exercise.debriefQuestions.length > 0 ? (
             <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-3">
-              <h4 className="text-xs font-semibold text-slate-200">
+              <h4 className="text-xs font-semibold text-[var(--app-text)]">
                 Debrief yourself
               </h4>
-              <ul className="mt-2 list-disc space-y-1 pl-4 text-[11px] leading-5 text-slate-400">
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-[11px] leading-5 text-[var(--app-muted)]">
                 {exercise.debriefQuestions.map((question) => (
                   <li key={question}>{question}</li>
                 ))}
@@ -334,13 +334,13 @@ export function InterviewExerciseStudio({
               <h4 className="text-xs font-semibold text-emerald-200">
                 Feedback on your approach
               </h4>
-              <ul className="list-disc space-y-1 pl-4 text-[11px] leading-5 text-slate-300">
+              <ul className="list-disc space-y-1 pl-4 text-[11px] leading-5 text-[var(--app-text)]">
                 {feedback.strengths.map((item) => <li key={item}>{item}</li>)}
               </ul>
               <ul className="list-disc space-y-1 pl-4 text-[11px] leading-5 text-amber-100/80">
                 {feedback.improvements.map((item) => <li key={item}>{item}</li>)}
               </ul>
-              <p className="text-[11px] leading-5 text-slate-300">
+              <p className="text-[11px] leading-5 text-[var(--app-text)]">
                 {feedback.answerStructure}
               </p>
               <p className="text-[11px] leading-5 text-cyan-100">
@@ -356,7 +356,7 @@ export function InterviewExerciseStudio({
           {error}
         </p>
       ) : null}
-      <p className="text-[10px] leading-4 text-slate-500">
+      <p className="text-[10px] leading-4 text-[var(--app-muted)]">
         Generated exercises are practice material, not an assessment of your
         ability. Only the notes you submit for feedback are sent to AI.
       </p>

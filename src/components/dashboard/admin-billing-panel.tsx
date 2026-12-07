@@ -158,14 +158,14 @@ export function AdminBillingPanel() {
         </p>
       )}
 
-      <section className="rounded-xl border border-[#1f212d] bg-[#12131a] p-5">
+      <section className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
               <ShieldCheck className="size-4 text-violet-300" aria-hidden="true" />
               Paid-access launch switch
             </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-400">
+            <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
               When enabled, accounts without a paid subscription receive Basic
               access and its limits. Expired paid access becomes read-only.
               Public product guidance remains available, and existing
@@ -206,18 +206,18 @@ export function AdminBillingPanel() {
         </p>
       </section>
 
-      <section className="rounded-xl border border-[#1f212d] bg-[#12131a] p-5">
+      <section className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5">
         <h2 className="text-sm font-semibold text-white">Payment operations</h2>
-        <p className="mt-2 text-sm leading-6 text-slate-400">
+        <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
           Checkout mode and readiness are reported by the billing service and
           cannot be changed here. A live mode means checkout can make real
           recurring charges. This switch controls access enforcement only; it
           does not configure PayFast credentials or change payment mode.
         </p>
         <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
-          <div className="rounded-lg border border-[#252735] p-3">
-            <dt className="text-xs text-slate-500">Checkout mode</dt>
-            <dd className="mt-1 text-slate-200">
+          <div className="rounded-lg border border-[var(--app-border)] p-3">
+            <dt className="text-xs text-[var(--app-muted)]">Checkout mode</dt>
+            <dd className="mt-1 text-[var(--app-text)]">
               {operationsStatus?.checkoutEnabled
                 ? operationsStatus.checkoutMode === "live"
                   ? "PayFast live"
@@ -227,9 +227,9 @@ export function AdminBillingPanel() {
                 : "Not configured"}
             </dd>
           </div>
-          <div className="rounded-lg border border-[#252735] p-3">
-            <dt className="text-xs text-slate-500">Checkout readiness</dt>
-            <dd className="mt-1 text-slate-200">
+          <div className="rounded-lg border border-[var(--app-border)] p-3">
+            <dt className="text-xs text-[var(--app-muted)]">Checkout readiness</dt>
+            <dd className="mt-1 text-[var(--app-text)]">
               {operationsStatus
                 ? operationsStatus.checkoutEnabled
                   ? "Configured"
@@ -237,9 +237,9 @@ export function AdminBillingPanel() {
                 : "Loading"}
             </dd>
           </div>
-          <div className="rounded-lg border border-[#252735] p-3">
-            <dt className="text-xs text-slate-500">Operations</dt>
-            <dd className="mt-1 text-slate-200">
+          <div className="rounded-lg border border-[var(--app-border)] p-3">
+            <dt className="text-xs text-[var(--app-muted)]">Operations</dt>
+            <dd className="mt-1 text-[var(--app-text)]">
               {operationsStatus
                 ? `${operationsStatus.currency ?? "Currency unavailable"} · cancellation ${operationsStatus.cancellationEnabled ? "enabled" : "disabled"}`
                 : "Loading"}
@@ -247,7 +247,7 @@ export function AdminBillingPanel() {
           </div>
         </dl>
         {operationsStatus && (
-          <p className="mt-3 text-xs text-slate-500">
+          <p className="mt-3 text-xs text-[var(--app-muted)]">
             Annual plan discount: {operationsStatus.annualDiscountPercent}%.
             No credentials or payment identifiers are shown here.
           </p>

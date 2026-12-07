@@ -67,16 +67,16 @@ export default function LoginPage({
   };
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#090a0f] text-slate-200 md:flex-row">
+    <div className="flex min-h-dvh flex-col app-shell md:flex-row">
       <AuthSidebar mode="login" />
 
       <main className="flex flex-1 items-center justify-center px-6 py-9 sm:px-10 md:px-8 lg:px-12">
         <div className="w-full max-w-md space-y-6">
           <div>
-            <h1 className="text-2xl font-bold text-white tracking-tight">
+            <h1 className="text-2xl font-bold text-[var(--app-text)] tracking-tight">
               Welcome back
             </h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-[var(--app-muted)] mt-1">
               Sign in to continue to your dashboard.
             </p>
           </div>
@@ -90,8 +90,8 @@ export default function LoginPage({
           <OAuthButtons mode="login" onError={setErrorMsg} />
 
           <div className="relative flex items-center justify-center">
-            <div className="w-full border-t border-[#1f212d]" />
-            <span className="absolute bg-[#090a0f] px-3 font-mono text-xs text-slate-500">
+            <div className="w-full border-t border-[var(--app-border)]" />
+            <span className="absolute bg-[var(--app-bg)] px-3 font-mono text-xs text-[var(--app-muted)]">
               or continue with email
             </span>
           </div>
@@ -99,7 +99,7 @@ export default function LoginPage({
           {/* Form */}
           <form onSubmit={handleEmailSignIn} className="space-y-4">
             <div>
-              <label htmlFor="login-email" className="block text-xs font-medium text-slate-400 mb-1.5">
+              <label htmlFor="login-email" className="block text-xs font-medium text-[var(--app-muted)] mb-1.5">
                 Email address
               </label>
               <input
@@ -111,13 +111,13 @@ export default function LoginPage({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full bg-[#12131a] border border-[#1f212d] focus:border-blue-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none transition"
+                className="w-full bg-[var(--app-surface-raised)] border border-[var(--app-border)] focus:border-blue-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-[var(--app-muted)] focus:outline-none transition"
               />
             </div>
 
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label htmlFor="login-password" className="block text-xs font-medium text-slate-400">
+                <label htmlFor="login-password" className="block text-xs font-medium text-[var(--app-muted)]">
                   Password
                 </label>
                 <Link href="/forgot-password" className="text-xs text-blue-400 hover:underline">
@@ -133,13 +133,13 @@ export default function LoginPage({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
-                  className="w-full bg-[#12131a] border border-[#1f212d] focus:border-blue-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none transition pr-10"
+                  className="w-full bg-[var(--app-surface-raised)] border border-[var(--app-border)] focus:border-blue-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-[var(--app-muted)] focus:outline-none transition pr-10"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 text-sm"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--app-muted)] hover:text-[var(--app-text)] text-sm"
                 >
                   {showPassword ? (
                     <EyeOff className="size-4" />
@@ -159,7 +159,7 @@ export default function LoginPage({
             </button>
           </form>
 
-          <p className="text-center text-xs text-slate-500">
+          <p className="text-center text-xs text-[var(--app-muted)]">
             No account yet?{" "}
             <Link
               href="/signup"

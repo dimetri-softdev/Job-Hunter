@@ -92,7 +92,7 @@ export function RoleEvidenceWorksheet() {
   return (
     <section
       aria-labelledby="evidence-worksheet-heading"
-      className="rounded-2xl border border-blue-400/20 bg-[#101119] p-5 sm:p-7"
+      className="rounded-2xl border border-blue-400/20 bg-[var(--app-surface)] p-5 sm:p-7"
     >
       <div className="max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">
@@ -104,7 +104,7 @@ export function RoleEvidenceWorksheet() {
         >
           Map job requirements to your real evidence
         </h2>
-        <p className="mt-3 text-sm leading-6 text-slate-400">
+        <p className="mt-3 text-sm leading-6 text-[var(--app-muted)]">
           Add a requirement from a job posting, note a specific example from
           your work or projects, and mark what you still need to check. This
           helps separate proven skills from assumptions before you apply.
@@ -115,14 +115,14 @@ export function RoleEvidenceWorksheet() {
         {rows.map((row, index) => (
           <fieldset
             key={row.id}
-            className="rounded-xl border border-white/10 bg-[#0b0c12] p-4"
+            className="rounded-xl border border-white/10 bg-[var(--app-surface-raised)] p-4"
           >
-            <legend className="px-1 text-xs font-semibold text-slate-400">
+            <legend className="px-1 text-xs font-semibold text-[var(--app-muted)]">
               Requirement {index + 1}
             </legend>
             <div className="grid gap-3 lg:grid-cols-2">
               <label className="block">
-                <span className="mb-1.5 block text-xs font-medium text-slate-300">
+                <span className="mb-1.5 block text-xs font-medium text-[var(--app-text)]">
                   Requirement from the posting
                 </span>
                 <textarea
@@ -133,11 +133,11 @@ export function RoleEvidenceWorksheet() {
                     updateRow(row.id, { requirement: event.target.value })
                   }
                   placeholder="Example: Coordinate product launches across design and engineering"
-                  className="w-full rounded-lg border border-[#303342] bg-[#090a0f] px-3 py-2 text-sm leading-6 text-white outline-none placeholder:text-slate-600 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
+                  className="w-full rounded-lg border border-[#303342] bg-[var(--app-bg)] px-3 py-2 text-sm leading-6 text-white outline-none placeholder:text-slate-600 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
                 />
               </label>
               <label className="block">
-                <span className="mb-1.5 block text-xs font-medium text-slate-300">
+                <span className="mb-1.5 block text-xs font-medium text-[var(--app-text)]">
                   Specific evidence or a question to investigate
                 </span>
                 <textarea
@@ -148,13 +148,13 @@ export function RoleEvidenceWorksheet() {
                     updateRow(row.id, { evidence: event.target.value })
                   }
                   placeholder="What did you do, in what context, and what happened? If unknown, write a question to check."
-                  className="w-full rounded-lg border border-[#303342] bg-[#090a0f] px-3 py-2 text-sm leading-6 text-white outline-none placeholder:text-slate-600 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
+                  className="w-full rounded-lg border border-[#303342] bg-[var(--app-bg)] px-3 py-2 text-sm leading-6 text-white outline-none placeholder:text-slate-600 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
                 />
               </label>
             </div>
             <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
               <label className="block">
-                <span className="mb-1.5 block text-xs font-medium text-slate-300">
+                <span className="mb-1.5 block text-xs font-medium text-[var(--app-text)]">
                   Your assessment
                 </span>
                 <select
@@ -164,7 +164,7 @@ export function RoleEvidenceWorksheet() {
                       status: parseEvidenceStatus(event.target.value),
                     })
                   }
-                  className="min-h-10 max-w-full rounded-lg border border-[#303342] bg-[#090a0f] px-3 text-sm text-slate-200 outline-none focus:border-blue-400"
+                  className="min-h-10 max-w-full rounded-lg border border-[#303342] bg-[var(--app-bg)] px-3 text-sm text-[var(--app-text)] outline-none focus:border-blue-400"
                 >
                   <option value="">Choose an assessment</option>
                   {STATUS_KEYS.map((value) => (
@@ -182,7 +182,7 @@ export function RoleEvidenceWorksheet() {
                       current.filter((item) => item.id !== row.id),
                     )
                   }
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/10 px-3 text-xs font-medium text-slate-300 transition hover:border-rose-300/30 hover:text-rose-200"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/10 px-3 text-xs font-medium text-[var(--app-text)] transition hover:border-rose-300/30 hover:text-rose-200"
                   aria-label={`Remove requirement ${index + 1}`}
                 >
                   <Trash2 className="size-4" aria-hidden="true" />
@@ -204,7 +204,7 @@ export function RoleEvidenceWorksheet() {
               { id, requirement: "", evidence: "", status: "" },
             ]);
           }}
-          className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 px-3 text-sm font-medium text-slate-200 transition hover:bg-white/[0.05]"
+          className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 px-3 text-sm font-medium text-[var(--app-text)] transition hover:bg-white/[0.05]"
         >
           <Plus className="size-4" aria-hidden="true" />
           Add requirement
@@ -221,7 +221,7 @@ export function RoleEvidenceWorksheet() {
         <button
           type="button"
           onClick={resetWorksheet}
-          className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-slate-400 transition hover:bg-white/[0.05] hover:text-white"
+          className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-[var(--app-muted)] transition hover:bg-white/[0.05] hover:text-[var(--app-text)]"
         >
           <RotateCcw className="size-4" aria-hidden="true" />
           Clear worksheet
@@ -230,7 +230,7 @@ export function RoleEvidenceWorksheet() {
 
       <div
         aria-live="polite"
-        className="mt-5 rounded-xl border border-white/10 bg-[#0b0c12] p-4"
+        className="mt-5 rounded-xl border border-white/10 bg-[var(--app-surface-raised)] p-4"
       >
         <h3 className="text-sm font-semibold text-white">
           Your evidence map
@@ -239,13 +239,13 @@ export function RoleEvidenceWorksheet() {
           {STATUS_KEYS.map((key) => (
             <li
               key={key}
-              className="rounded-full border border-white/10 bg-[#101119] px-3 py-1.5 text-slate-300"
+              className="rounded-full border border-white/10 bg-[var(--app-surface)] px-3 py-1.5 text-[var(--app-text)]"
             >
               {STATUS_LABELS[key]}: {counts[key]}
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs leading-5 text-slate-500">
+        <p className="mt-3 text-xs leading-5 text-[var(--app-muted)]">
           This worksheet is processed only in your current browser page. Your
           entries are not sent to JobHunter or saved automatically. Don’t enter
           confidential information from an employer or another person. If ads

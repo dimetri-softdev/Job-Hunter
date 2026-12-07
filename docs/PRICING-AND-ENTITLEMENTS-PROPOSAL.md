@@ -164,3 +164,10 @@ This display mapping is not permission to rewrite existing database values or to
 ## 8. No production changes made by this proposal
 
 This document is planning only. No live prices, PayFast configuration, subscription rows, checkout schema or entitlements have been changed.
+
+
+## Measurement gate — reaffirmed 2026-12-07
+
+No production AI usage export, provider invoice, payment fee report or infrastructure cost report was available during this modernization pass. Existing feature quota reservations are not sufficient to calculate token-level unit economics. Treat all proposed prices and quota allocations above as hypotheses only.
+
+Before approving pricing, complete the measurement plan in [AI Cost Measurement](./AI-COST-MEASUREMENT.md), reconcile provider invoices to measured usage, and model net revenue after tax/payment fees plus variable infrastructure and support costs. Until then, preserve every existing plan ID, price, recurring amount, quota and customer entitlement.

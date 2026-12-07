@@ -185,7 +185,7 @@ export function ApplicationAssistant({
         Prepare application
       </DialogTrigger>
       <DialogContent className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden rounded-2xl border-[#242736] bg-[#0d0e14] p-0 text-slate-100 shadow-2xl sm:max-w-2xl">
-        <DialogHeader className="shrink-0 border-b border-[#1f212d] px-6 py-5 pr-12">
+        <DialogHeader className="shrink-0 border-b border-[var(--app-border)] px-6 py-5 pr-12">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-300">
               <FileText className="size-5" />
@@ -194,7 +194,7 @@ export function ApplicationAssistant({
               <DialogTitle className="text-base font-semibold text-white">
                 Prepare your application
               </DialogTitle>
-              <DialogDescription className="text-xs leading-5 text-slate-400">
+              <DialogDescription className="text-xs leading-5 text-[var(--app-muted)]">
                 {position} at {company}. Review tailored drafts, then complete
                 the employer&apos;s application yourself.
               </DialogDescription>
@@ -231,7 +231,7 @@ export function ApplicationAssistant({
               <div className="space-y-2">
                 <label
                   htmlFor={`application-assistant-description-${applicationId}`}
-                  className="text-xs font-medium text-slate-300"
+                  className="text-xs font-medium text-[var(--app-text)]"
                 >
                   Job description
                 </label>
@@ -243,9 +243,9 @@ export function ApplicationAssistant({
                   maxLength={20000}
                   rows={7}
                   placeholder="Paste at least 80 characters from the job posting..."
-                  className="min-h-32 w-full resize-y rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500 focus-visible:border-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-400/30"
+                  className="min-h-32 w-full resize-y rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-3 py-2 text-sm text-white outline-none placeholder:text-[var(--app-muted)] focus-visible:border-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-400/30"
                 />
-                <p className="flex justify-between gap-3 text-[11px] text-slate-500">
+                <p className="flex justify-between gap-3 text-[11px] text-[var(--app-muted)]">
                   <span>
                     {jobDescription.length < 80
                       ? `${80 - jobDescription.length} more characters needed`
@@ -258,7 +258,7 @@ export function ApplicationAssistant({
               </div>
             )}
 
-            <label className="flex items-start gap-3 rounded-xl border border-[#2b2e3b] bg-[#101119] p-4 text-xs leading-5 text-slate-400">
+            <label className="flex items-start gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] p-4 text-xs leading-5 text-[var(--app-muted)]">
               <input
                 type="checkbox"
                 checked={consent}
@@ -316,7 +316,7 @@ export function ApplicationAssistant({
                   <h3 className="text-sm font-semibold text-slate-100">
                     Cover letter draft
                   </h3>
-                  <p className="mt-1 text-[11px] text-slate-500">
+                  <p className="mt-1 text-[11px] text-[var(--app-muted)]">
                     Edit it to sound like you before using.
                   </p>
                 </div>
@@ -327,13 +327,13 @@ export function ApplicationAssistant({
                   onClick={() =>
                     void copyText("cover-letter", pack.coverLetter)
                   }
-                  className="border-[#2b2e3b] text-slate-200 hover:bg-[#1f212d]"
+                  className="border-[var(--app-border)] text-[var(--app-text)] hover:bg-[var(--app-surface-raised)]"
                 >
                   {copied === "cover-letter" ? <Check /> : <Copy />}
                   {copied === "cover-letter" ? "Copied" : "Copy"}
                 </Button>
               </div>
-              <div className="max-h-72 overflow-y-auto whitespace-pre-wrap rounded-xl border border-[#252836] bg-[#101119] p-4 text-sm leading-6 text-slate-300">
+              <div className="max-h-72 overflow-y-auto whitespace-pre-wrap rounded-xl border border-[#252836] bg-[var(--app-surface)] p-4 text-sm leading-6 text-[var(--app-text)]">
                 {pack.coverLetter || "No cover letter was returned."}
               </div>
             </section>
@@ -350,23 +350,23 @@ export function ApplicationAssistant({
                   onClick={() =>
                     void copyText("role-summary", pack.roleSummary)
                   }
-                  className="border-[#2b2e3b] text-slate-200 hover:bg-[#1f212d]"
+                  className="border-[var(--app-border)] text-[var(--app-text)] hover:bg-[var(--app-surface-raised)]"
                 >
                   {copied === "role-summary" ? <Check /> : <Copy />}
                   {copied === "role-summary" ? "Copied" : "Copy"}
                 </Button>
               </div>
-              <p className="rounded-xl border border-[#252836] bg-[#101119] p-4 text-sm leading-6 text-slate-300">
+              <p className="rounded-xl border border-[#252836] bg-[var(--app-surface)] p-4 text-sm leading-6 text-[var(--app-text)]">
                 {pack.roleSummary || "No role summary was returned."}
               </p>
             </section>
 
             {pack.evidenceToEmphasize.length > 0 && (
-              <section className="space-y-3 rounded-xl border border-[#252836] bg-[#101119] p-4">
+              <section className="space-y-3 rounded-xl border border-[#252836] bg-[var(--app-surface)] p-4">
                 <h3 className="text-sm font-semibold text-slate-100">
                   Profile evidence to emphasize
                 </h3>
-                <ul className="space-y-2 text-xs leading-5 text-slate-400">
+                <ul className="space-y-2 text-xs leading-5 text-[var(--app-muted)]">
                   {pack.evidenceToEmphasize.map((item, index) => (
                     <li key={`${index}-${item}`} className="flex gap-2">
                       <Check className="mt-0.5 size-3.5 shrink-0 text-emerald-300" />
@@ -382,7 +382,7 @@ export function ApplicationAssistant({
                 <h3 className="text-sm font-semibold text-slate-100">
                   Resume tailoring brief
                 </h3>
-                <p className="mt-1 text-[11px] leading-4 text-slate-500">
+                <p className="mt-1 text-[11px] leading-4 text-[var(--app-muted)]">
                   Suggestions are based only on your saved profile. Check every
                   claim and edit these drafts before using them.
                 </p>
@@ -392,7 +392,7 @@ export function ApplicationAssistant({
                   <div className="flex items-center justify-between gap-3">
                     <label
                       htmlFor={`resume-summary-${applicationId}`}
-                      className="text-xs font-medium text-slate-300"
+                      className="text-xs font-medium text-[var(--app-text)]"
                     >
                       Tailored summary
                     </label>
@@ -403,7 +403,7 @@ export function ApplicationAssistant({
                       onClick={() =>
                         void copyText("resume-summary", resumeSummary)
                       }
-                      className="h-8 border-[#2b2e3b] text-slate-200 hover:bg-[#1f212d]"
+                      className="h-8 border-[var(--app-border)] text-[var(--app-text)] hover:bg-[var(--app-surface-raised)]"
                     >
                       {copied === "resume-summary" ? <Check /> : <Copy />}
                       {copied === "resume-summary" ? "Copied" : "Copy"}
@@ -415,7 +415,7 @@ export function ApplicationAssistant({
                     onChange={(event) => setResumeSummary(event.target.value)}
                     maxLength={1200}
                     rows={3}
-                    className="resize-y border-[#2b2e3b] bg-[#101119] text-sm leading-6 text-slate-200"
+                    className="resize-y border-[var(--app-border)] bg-[var(--app-surface)] text-sm leading-6 text-[var(--app-text)]"
                   />
                 </div>
               )}
@@ -424,7 +424,7 @@ export function ApplicationAssistant({
                   <div className="flex items-center justify-between gap-3">
                     <label
                       htmlFor={`resume-bullets-${applicationId}`}
-                      className="text-xs font-medium text-slate-300"
+                      className="text-xs font-medium text-[var(--app-text)]"
                     >
                       Resume bullet suggestions
                     </label>
@@ -435,7 +435,7 @@ export function ApplicationAssistant({
                       onClick={() =>
                         void copyText("resume-bullets", resumeBullets)
                       }
-                      className="h-8 border-[#2b2e3b] text-slate-200 hover:bg-[#1f212d]"
+                      className="h-8 border-[var(--app-border)] text-[var(--app-text)] hover:bg-[var(--app-surface-raised)]"
                     >
                       {copied === "resume-bullets" ? <Check /> : <Copy />}
                       {copied === "resume-bullets" ? "Copied" : "Copy"}
@@ -447,13 +447,13 @@ export function ApplicationAssistant({
                     onChange={(event) => setResumeBullets(event.target.value)}
                     maxLength={1800}
                     rows={5}
-                    className="resize-y border-[#2b2e3b] bg-[#101119] text-sm leading-6 text-slate-200"
+                    className="resize-y border-[var(--app-border)] bg-[var(--app-surface)] text-sm leading-6 text-[var(--app-text)]"
                   />
                 </div>
               )}
               {pack.supportedKeywords.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-xs font-medium text-slate-300">
+                  <h4 className="text-xs font-medium text-[var(--app-text)]">
                     Job terms supported by your profile
                   </h4>
                   <div className="flex flex-wrap gap-2">
@@ -495,7 +495,7 @@ export function ApplicationAssistant({
           </div>
         )}
         </div>
-        <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-[#1f212d] bg-[#0d0e14] px-6 py-4">
+        <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-[var(--app-border)] bg-[#0d0e14] px-6 py-4">
           {pack && pack.jobUrl && (
             <a
               href={pack.jobUrl}
@@ -512,7 +512,7 @@ export function ApplicationAssistant({
               type="button"
               variant="ghost"
               onClick={() => setPack(null)}
-              className="text-slate-300 hover:bg-[#1f212d] hover:text-white"
+              className="text-[var(--app-text)] hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-text)]"
             >
               Back to details
               <ArrowRight className="size-4 rotate-180" />
@@ -524,7 +524,7 @@ export function ApplicationAssistant({
               variant="outline"
               onClick={() => void saveDraftsToHistory()}
               disabled={savingDrafts || draftsSaved}
-              className="border-violet-500/30 text-violet-200 hover:bg-violet-500/10 hover:text-white"
+              className="border-violet-500/30 text-violet-200 hover:bg-violet-500/10 hover:text-[var(--app-text)]"
             >
               {savingDrafts ? (
                 <Loader2 className="size-4 animate-spin" aria-hidden="true" />

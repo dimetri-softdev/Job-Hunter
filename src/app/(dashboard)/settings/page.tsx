@@ -325,7 +325,7 @@ export default function SettingsPage() {
       />
 
       {loading ? (
-        <div className="flex h-40 items-center justify-center gap-2 text-slate-400">
+        <div className="flex h-40 items-center justify-center gap-2 text-[var(--app-muted)]">
           <Loader2 className="h-4 w-4 animate-spin" />
           <span className="text-xs">Loading account details...</span>
         </div>
@@ -339,7 +339,7 @@ export default function SettingsPage() {
       ) : profile ? (
         <div className="space-y-6">
           <ApplicationReminderSettings />
-          <section className="overflow-hidden rounded-2xl border border-[#252836] bg-[#12131a]">
+          <section className="overflow-hidden rounded-2xl border border-[#252836] bg-[var(--app-surface-raised)]">
             <div className="flex flex-wrap items-center gap-4 bg-gradient-to-r from-blue-500/[0.09] via-transparent to-violet-500/[0.06] p-5 sm:p-6">
               <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10 text-xl font-semibold text-blue-200">
                 {profileInitial}
@@ -353,19 +353,19 @@ export default function SettingsPage() {
                     Account active
                   </span>
                 </div>
-                <p className="mt-1 break-all text-sm text-slate-400">
+                <p className="mt-1 break-all text-sm text-[var(--app-muted)]">
                   {profile.email}
                 </p>
               </div>
-              <div className="rounded-lg border border-[#303342] bg-[#0d0e14]/70 px-3 py-2 text-[11px] text-slate-400">
+              <div className="rounded-lg border border-[#303342] bg-[var(--app-surface)]/70 px-3 py-2 text-[11px] text-[var(--app-muted)]">
                 Managed by your sign-in provider
               </div>
             </div>
-            <div className="grid gap-0 border-t border-[#1f212d] sm:grid-cols-2 sm:divide-x sm:divide-[#1f212d]">
+            <div className="grid gap-0 border-t border-[var(--app-border)] sm:grid-cols-2 sm:divide-x sm:divide-[#1f212d]">
               <div className="flex items-center gap-3 px-5 py-4 sm:px-6">
-                <User className="size-4 text-slate-500" />
+                <User className="size-4 text-[var(--app-muted)]" />
                 <div className="min-w-0">
-                  <p className="text-[10px] font-medium uppercase tracking-wider text-slate-500">
+                  <p className="text-[10px] font-medium uppercase tracking-wider text-[var(--app-muted)]">
                     Account name
                   </p>
                   <p className="mt-1 truncate text-sm text-slate-200">
@@ -373,10 +373,10 @@ export default function SettingsPage() {
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 border-t border-[#1f212d] px-5 py-4 sm:border-t-0 sm:px-6">
-                <CircleUserRound className="size-4 text-slate-500" />
+              <div className="flex items-center gap-3 border-t border-[var(--app-border)] px-5 py-4 sm:border-t-0 sm:px-6">
+                <CircleUserRound className="size-4 text-[var(--app-muted)]" />
                 <div className="min-w-0">
-                  <p className="text-[10px] font-medium uppercase tracking-wider text-slate-500">
+                  <p className="text-[10px] font-medium uppercase tracking-wider text-[var(--app-muted)]">
                     Sign-in email
                   </p>
                   <p className="mt-1 truncate text-sm text-slate-200">
@@ -387,8 +387,8 @@ export default function SettingsPage() {
             </div>
           </section>
 
-          <section className="overflow-hidden rounded-2xl border border-[#252836] bg-[#12131a]">
-            <div className="border-b border-[#1f212d] px-5 py-5 sm:px-6">
+          <section className="overflow-hidden rounded-2xl border border-[#252836] bg-[var(--app-surface-raised)]">
+            <div className="border-b border-[var(--app-border)] px-5 py-5 sm:px-6">
               <div className="flex items-start gap-3">
                 <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border border-violet-500/20 bg-violet-500/10 text-violet-300">
                   <BriefcaseBusiness className="size-4" />
@@ -397,7 +397,7 @@ export default function SettingsPage() {
                   <h2 className="text-sm font-semibold text-white">
                     Autofill &amp; apply profile
                   </h2>
-                  <p className="mt-1 max-w-xl text-xs leading-5 text-slate-400">
+                  <p className="mt-1 max-w-xl text-xs leading-5 text-[var(--app-muted)]">
                     Save the details a browser extension can reuse to prefill
                     job forms. Sensitive fields stay off unless you explicitly
                     opt in for each one.
@@ -407,7 +407,7 @@ export default function SettingsPage() {
             </div>
             <form onSubmit={handleSaveApplicationProfile}>
               <div className="space-y-5 px-5 py-5 sm:px-6 sm:py-6">
-                <label className="flex items-start gap-3 rounded-xl border border-[#2b2e3b] bg-[#0d0e14] p-4 text-xs leading-5 text-slate-400">
+                <label className="flex items-start gap-3 rounded-xl border border-[#2b2e3b] bg-[var(--app-surface)] p-4 text-xs leading-5 text-[var(--app-muted)]">
                   <input
                     type="checkbox"
                     checked={applicationProfile.privacyConsentAccepted}
@@ -429,7 +429,7 @@ export default function SettingsPage() {
 
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-slate-300">
+                    <label className="text-xs font-medium text-[var(--app-text)]">
                       Full name
                     </label>
                     <Input
@@ -440,11 +440,11 @@ export default function SettingsPage() {
                           fullName: event.target.value,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-slate-300">
+                    <label className="text-xs font-medium text-[var(--app-text)]">
                       Email
                     </label>
                     <Input
@@ -455,11 +455,11 @@ export default function SettingsPage() {
                           email: event.target.value,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-slate-300">
+                    <label className="text-xs font-medium text-[var(--app-text)]">
                       Phone
                     </label>
                     <Input
@@ -470,11 +470,11 @@ export default function SettingsPage() {
                           phone: event.target.value,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-slate-300">
+                    <label className="text-xs font-medium text-[var(--app-text)]">
                       Notice period
                     </label>
                     <Input
@@ -485,11 +485,11 @@ export default function SettingsPage() {
                           noticePeriod: event.target.value,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-slate-300">
+                    <label className="text-xs font-medium text-[var(--app-text)]">
                       City
                     </label>
                     <Input
@@ -500,11 +500,11 @@ export default function SettingsPage() {
                           city: event.target.value,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-slate-300">
+                    <label className="text-xs font-medium text-[var(--app-text)]">
                       State
                     </label>
                     <Input
@@ -515,11 +515,11 @@ export default function SettingsPage() {
                           state: event.target.value,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-slate-300">
+                    <label className="text-xs font-medium text-[var(--app-text)]">
                       Country
                     </label>
                     <Input
@@ -530,11 +530,11 @@ export default function SettingsPage() {
                           country: event.target.value,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-slate-300">
+                    <label className="text-xs font-medium text-[var(--app-text)]">
                       Postal code
                     </label>
                     <Input
@@ -545,11 +545,11 @@ export default function SettingsPage() {
                           postalCode: event.target.value,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white"
                     />
                   </div>
                   <div className="space-y-2 md:col-span-2">
-                    <label className="text-xs font-medium text-slate-300">
+                    <label className="text-xs font-medium text-[var(--app-text)]">
                       Address line 1
                     </label>
                     <Input
@@ -560,11 +560,11 @@ export default function SettingsPage() {
                           addressLine1: event.target.value,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white"
                     />
                   </div>
                   <div className="space-y-2 md:col-span-2">
-                    <label className="text-xs font-medium text-slate-300">
+                    <label className="text-xs font-medium text-[var(--app-text)]">
                       Address line 2
                     </label>
                     <Input
@@ -575,11 +575,11 @@ export default function SettingsPage() {
                           addressLine2: event.target.value,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-slate-300">
+                    <label className="text-xs font-medium text-[var(--app-text)]">
                       LinkedIn
                     </label>
                     <Input
@@ -590,11 +590,11 @@ export default function SettingsPage() {
                           linkedInUrl: event.target.value,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-slate-300">
+                    <label className="text-xs font-medium text-[var(--app-text)]">
                       GitHub
                     </label>
                     <Input
@@ -605,11 +605,11 @@ export default function SettingsPage() {
                           githubUrl: event.target.value,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white"
                     />
                   </div>
                   <div className="space-y-2 md:col-span-2">
-                    <label className="text-xs font-medium text-slate-300">
+                    <label className="text-xs font-medium text-[var(--app-text)]">
                       Portfolio
                     </label>
                     <Input
@@ -620,7 +620,7 @@ export default function SettingsPage() {
                           portfolioUrl: event.target.value,
                         }))
                       }
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                      className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white"
                     />
                   </div>
                 </div>
@@ -629,7 +629,7 @@ export default function SettingsPage() {
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-200">
                     Sensitive fields (opt-in only)
                   </h3>
-                  <div className="space-y-3 text-xs text-slate-300">
+                  <div className="space-y-3 text-xs text-[var(--app-text)]">
                     <label className="flex items-center gap-3">
                       <input
                         type="checkbox"
@@ -649,7 +649,7 @@ export default function SettingsPage() {
                       autofill.
                     </label>
                     <div className="space-y-2">
-                      <label className="text-xs font-medium text-slate-300">
+                      <label className="text-xs font-medium text-[var(--app-text)]">
                         Work authorization
                       </label>
                       <Input
@@ -661,7 +661,7 @@ export default function SettingsPage() {
                           }))
                         }
                         disabled={!applicationProfile.workAuthorizationConsent}
-                        className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+                        className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
                         placeholder="US Citizen, H-1B, etc."
                       />
                     </div>
@@ -684,7 +684,7 @@ export default function SettingsPage() {
                       autofill.
                     </label>
                     <div className="space-y-2">
-                      <label className="text-xs font-medium text-slate-300">
+                      <label className="text-xs font-medium text-[var(--app-text)]">
                         Salary expectation
                       </label>
                       <Input
@@ -696,7 +696,7 @@ export default function SettingsPage() {
                           }))
                         }
                         disabled={!applicationProfile.salaryExpectationConsent}
-                        className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+                        className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
                         placeholder="$120,000"
                       />
                     </div>
@@ -738,8 +738,8 @@ export default function SettingsPage() {
                   </div>
                 )}
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1f212d] bg-[#0d0e14]/60 px-5 py-4 sm:px-6">
-                <p className="text-[11px] text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--app-border)] bg-[var(--app-surface)]/60 px-5 py-4 sm:px-6">
+                <p className="text-[11px] text-[var(--app-muted)]">
                   Saved values are reused only for field matching in the browser
                   extension.
                 </p>
@@ -761,8 +761,8 @@ export default function SettingsPage() {
             </form>
           </section>
 
-          <section className="overflow-hidden rounded-2xl border border-[#252836] bg-[#12131a]">
-            <div className="border-b border-[#1f212d] px-5 py-5 sm:px-6">
+          <section className="overflow-hidden rounded-2xl border border-[#252836] bg-[var(--app-surface-raised)]">
+            <div className="border-b border-[var(--app-border)] px-5 py-5 sm:px-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
                   <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border border-violet-500/20 bg-violet-500/10 text-violet-300">
@@ -772,16 +772,16 @@ export default function SettingsPage() {
                     <h2 className="text-sm font-semibold text-white">
                       Career profile
                     </h2>
-                    <p className="mt-1 max-w-xl text-xs leading-5 text-slate-400">
+                    <p className="mt-1 max-w-xl text-xs leading-5 text-[var(--app-muted)]">
                       Add the experience and preferences you want career
                       suggestions to use. More detail helps make them more
                       relevant.
                     </p>
                   </div>
                 </div>
-                <div className="min-w-44 rounded-xl border border-[#2b2e3b] bg-[#0d0e14] px-3 py-2.5">
+                <div className="min-w-44 rounded-xl border border-[#2b2e3b] bg-[var(--app-surface)] px-3 py-2.5">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[10px] font-medium uppercase tracking-wider text-slate-500">
+                    <span className="text-[10px] font-medium uppercase tracking-wider text-[var(--app-muted)]">
                       Profile detail
                     </span>
                     <span className="text-xs font-semibold text-slate-200">
@@ -807,16 +807,16 @@ export default function SettingsPage() {
             <form onSubmit={handleSaveCareerProfile}>
               <div className="space-y-6 px-5 py-5 sm:px-6 sm:py-6">
                 <section className="space-y-4">
-                  <div className="flex items-center gap-2 border-b border-[#1f212d] pb-3">
+                  <div className="flex items-center gap-2 border-b border-[var(--app-border)] pb-3">
                     <Target className="size-4 text-blue-300" />
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--app-text)]">
                       Professional snapshot
                     </h3>
                   </div>
                   <div className="space-y-2">
                     <label
                       htmlFor="career-summary"
-                      className="text-xs font-medium text-slate-300"
+                      className="text-xs font-medium text-[var(--app-text)]"
                     >
                       Experience summary
                     </label>
@@ -829,9 +829,9 @@ export default function SettingsPage() {
                       maxLength={2500}
                       rows={4}
                       placeholder="Describe your work, projects, education, or career change in a few sentences."
-                      className="resize-y border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                      className="resize-y border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                     />
-                    <p className="text-right text-[11px] text-slate-500">
+                    <p className="text-right text-[11px] text-[var(--app-muted)]">
                       {careerProfile.careerSummary.length.toLocaleString()} /
                       2,500
                     </p>
@@ -839,7 +839,7 @@ export default function SettingsPage() {
                   <div className="space-y-2">
                     <label
                       htmlFor="career-skills"
-                      className="text-xs font-medium text-slate-300"
+                      className="text-xs font-medium text-[var(--app-text)]"
                     >
                       Skills
                     </label>
@@ -852,28 +852,28 @@ export default function SettingsPage() {
                       maxLength={2500}
                       rows={3}
                       placeholder="Python, SQL, customer support, project coordination..."
-                      className="resize-y border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                      className="resize-y border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                     />
-                    <p className="text-right text-[11px] text-slate-500">
+                    <p className="text-right text-[11px] text-[var(--app-muted)]">
                       {careerProfile.skills.length.toLocaleString()} / 2,500
                     </p>
                   </div>
                 </section>
 
                 <section className="space-y-4">
-                  <div className="flex items-center gap-2 border-b border-[#1f212d] pb-3">
+                  <div className="flex items-center gap-2 border-b border-[var(--app-border)] pb-3">
                     <GraduationCap className="size-4 text-emerald-300" />
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--app-text)]">
                       Experience and evidence
                     </h3>
                   </div>
                   <div className="space-y-2">
                     <label
                       htmlFor="career-work-history"
-                      className="text-xs font-medium text-slate-300"
+                      className="text-xs font-medium text-[var(--app-text)]"
                     >
                       Work history{" "}
-                      <span className="text-slate-500">(optional)</span>
+                      <span className="text-[var(--app-muted)]">(optional)</span>
                     </label>
                     <Textarea
                       id="career-work-history"
@@ -884,9 +884,9 @@ export default function SettingsPage() {
                       maxLength={6000}
                       rows={5}
                       placeholder="Role, employer, dates, responsibilities, and relevant tools or methods. One position per paragraph."
-                      className="resize-y border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                      className="resize-y border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                     />
-                    <p className="text-right text-[11px] text-slate-500">
+                    <p className="text-right text-[11px] text-[var(--app-muted)]">
                       {careerProfile.workHistory.length.toLocaleString()} /
                       6,000
                     </p>
@@ -894,10 +894,10 @@ export default function SettingsPage() {
                   <div className="space-y-2">
                     <label
                       htmlFor="career-education"
-                      className="text-xs font-medium text-slate-300"
+                      className="text-xs font-medium text-[var(--app-text)]"
                     >
                       Education{" "}
-                      <span className="text-slate-500">(optional)</span>
+                      <span className="text-[var(--app-muted)]">(optional)</span>
                     </label>
                     <Textarea
                       id="career-education"
@@ -908,19 +908,19 @@ export default function SettingsPage() {
                       maxLength={3500}
                       rows={3}
                       placeholder="Qualification, institution, field of study, and completion year."
-                      className="resize-y border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                      className="resize-y border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                     />
-                    <p className="text-right text-[11px] text-slate-500">
+                    <p className="text-right text-[11px] text-[var(--app-muted)]">
                       {careerProfile.education.length.toLocaleString()} / 3,500
                     </p>
                   </div>
                   <div className="space-y-2">
                     <label
                       htmlFor="career-accomplishments"
-                      className="text-xs font-medium text-slate-300"
+                      className="text-xs font-medium text-[var(--app-text)]"
                     >
                       Accomplishments{" "}
-                      <span className="text-slate-500">(optional)</span>
+                      <span className="text-[var(--app-muted)]">(optional)</span>
                     </label>
                     <Textarea
                       id="career-accomplishments"
@@ -934,9 +934,9 @@ export default function SettingsPage() {
                       maxLength={3500}
                       rows={3}
                       placeholder="Projects delivered, measurable outcomes, awards, certifications, or portfolio work."
-                      className="resize-y border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                      className="resize-y border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                     />
-                    <p className="text-right text-[11px] text-slate-500">
+                    <p className="text-right text-[11px] text-[var(--app-muted)]">
                       {careerProfile.accomplishments.length.toLocaleString()} /
                       3,500
                     </p>
@@ -944,9 +944,9 @@ export default function SettingsPage() {
                 </section>
 
                 <section className="space-y-4">
-                  <div className="flex items-center gap-2 border-b border-[#1f212d] pb-3">
+                  <div className="flex items-center gap-2 border-b border-[var(--app-border)] pb-3">
                     <Compass className="size-4 text-amber-300" />
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--app-text)]">
                       What you&apos;re looking for
                     </h3>
                   </div>
@@ -954,7 +954,7 @@ export default function SettingsPage() {
                     <div className="space-y-2">
                       <label
                         htmlFor="experience-level"
-                        className="text-xs font-medium text-slate-300"
+                        className="text-xs font-medium text-[var(--app-text)]"
                       >
                         Experience level
                       </label>
@@ -967,7 +967,7 @@ export default function SettingsPage() {
                             event.target.value,
                           )
                         }
-                        className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
+                        className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[var(--app-bg)] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
                       >
                         <option value="">Not specified</option>
                         <option value="Student">Student</option>
@@ -981,7 +981,7 @@ export default function SettingsPage() {
                     <div className="space-y-2">
                       <label
                         htmlFor="preferred-location"
-                        className="text-xs font-medium text-slate-300"
+                        className="text-xs font-medium text-[var(--app-text)]"
                       >
                         Preferred location
                       </label>
@@ -996,7 +996,7 @@ export default function SettingsPage() {
                         }
                         maxLength={160}
                         placeholder="City, region, or country"
-                        className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                        className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                       />
                     </div>
                   </div>
@@ -1004,10 +1004,10 @@ export default function SettingsPage() {
                     <div className="space-y-2">
                       <label
                         htmlFor="target-roles"
-                        className="text-xs font-medium text-slate-300"
+                        className="text-xs font-medium text-[var(--app-text)]"
                       >
                         Roles of interest{" "}
-                        <span className="text-slate-500">(optional)</span>
+                        <span className="text-[var(--app-muted)]">(optional)</span>
                       </label>
                       <Input
                         id="target-roles"
@@ -1017,13 +1017,13 @@ export default function SettingsPage() {
                         }
                         maxLength={500}
                         placeholder="Junior Python developer, QA analyst"
-                        className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                        className="h-10 border-[#2b2e3b] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                       />
                     </div>
                     <div className="space-y-2">
                       <label
                         htmlFor="work-arrangement"
-                        className="text-xs font-medium text-slate-300"
+                        className="text-xs font-medium text-[var(--app-text)]"
                       >
                         Work arrangement
                       </label>
@@ -1036,7 +1036,7 @@ export default function SettingsPage() {
                             event.target.value,
                           )
                         }
-                        className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
+                        className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[var(--app-bg)] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
                       >
                         <option value="Any">Any</option>
                         <option value="Remote">Remote</option>
@@ -1055,8 +1055,8 @@ export default function SettingsPage() {
                   </div>
                 )}
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1f212d] bg-[#0d0e14]/60 px-5 py-4 sm:px-6">
-                <p className="text-[11px] text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--app-border)] bg-[var(--app-surface)]/60 px-5 py-4 sm:px-6">
+                <p className="text-[11px] text-[var(--app-muted)]">
                   {profileSaved
                     ? "Your career profile is up to date."
                     : "Remember to save your changes before requesting suggestions."}
@@ -1081,8 +1081,8 @@ export default function SettingsPage() {
             </form>
           </section>
 
-          <section className="overflow-hidden rounded-2xl border border-[#252836] bg-[#12131a]">
-            <div className="border-b border-[#1f212d] px-5 py-5 sm:px-6">
+          <section className="overflow-hidden rounded-2xl border border-[#252836] bg-[var(--app-surface-raised)]">
+            <div className="border-b border-[var(--app-border)] px-5 py-5 sm:px-6">
               <div className="flex items-start gap-3">
                 <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-300">
                   <Sparkles className="size-4" />
@@ -1091,7 +1091,7 @@ export default function SettingsPage() {
                   <h2 className="text-sm font-semibold text-white">
                     Suggested roles
                   </h2>
-                  <p className="mt-1 max-w-xl text-xs leading-5 text-slate-400">
+                  <p className="mt-1 max-w-xl text-xs leading-5 text-[var(--app-muted)]">
                     Explore roles based on your saved experience and
                     preferences. Suggestions are starting points, not a
                     guarantee of job fit.
@@ -1100,7 +1100,7 @@ export default function SettingsPage() {
               </div>
             </div>
             <div className="space-y-4 p-5 sm:p-6">
-              <label className="flex items-start gap-3 rounded-xl border border-[#2b2e3b] bg-[#0d0e14] p-4 text-xs leading-5 text-slate-400">
+              <label className="flex items-start gap-3 rounded-xl border border-[#2b2e3b] bg-[var(--app-surface)] p-4 text-xs leading-5 text-[var(--app-muted)]">
                 <input
                   type="checkbox"
                   checked={recommendationConsent}
@@ -1152,11 +1152,11 @@ export default function SettingsPage() {
                 </div>
               )}
               {recommendations.length > 0 && (
-                <div className="grid gap-3 border-t border-[#1f212d] pt-4 md:grid-cols-2">
+                <div className="grid gap-3 border-t border-[var(--app-border)] pt-4 md:grid-cols-2">
                   {recommendations.map((recommendation) => (
                     <article
                       key={recommendation.roleTitle}
-                      className="rounded-xl border border-[#252836] bg-[#0d0e14] p-4"
+                      className="rounded-xl border border-[#252836] bg-[var(--app-surface)] p-4"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <h3 className="text-sm font-semibold text-white">
@@ -1169,25 +1169,25 @@ export default function SettingsPage() {
                         </span>
                       </div>
                       {recommendation.seniority && (
-                        <p className="mt-1.5 text-[11px] text-slate-500">
+                        <p className="mt-1.5 text-[11px] text-[var(--app-muted)]">
                           {recommendation.seniority}
                         </p>
                       )}
-                      <p className="mt-2 text-xs leading-5 text-slate-300">
+                      <p className="mt-2 text-xs leading-5 text-[var(--app-text)]">
                         {recommendation.reason}
                       </p>
                       {recommendation.evidence.length > 0 && (
                         <div className="mt-3">
-                          <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--app-muted)]">
                             Profile evidence
                           </p>
-                          <p className="mt-1 text-xs leading-5 text-slate-400">
+                          <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
                             {recommendation.evidence.join(" · ")}
                           </p>
                         </div>
                       )}
                       {recommendation.skillsToBuild.length > 0 && (
-                        <div className="mt-3 border-t border-[#1f212d] pt-3">
+                        <div className="mt-3 border-t border-[var(--app-border)] pt-3">
                           <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-300/80">
                             Skills to build
                           </p>

@@ -40,7 +40,7 @@ export function GeneratorModal({
           {buttonLabel}
         </DialogTrigger>
       </ActionHint>
-      <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto border-[#1f212d] bg-[#0d0e14] text-slate-100 sm:max-w-2xl">
+      <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto border-[var(--app-border)] bg-[#0d0e14] text-slate-100 sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle className="text-white">
             Create a career roadmap

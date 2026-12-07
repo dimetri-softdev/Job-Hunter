@@ -192,7 +192,7 @@ export default function ResumeUpdatePage() {
             <h2 className="text-sm font-semibold text-white">
               Your original resume stays unchanged
             </h2>
-            <p className="mt-1 text-xs leading-5 text-slate-400">
+            <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
               Upload a text-based PDF or Word (.docx) resume. After you
               explicitly consent, Gemini receives its extracted text, your
               target role, and completed task/proof notes for selected
@@ -208,19 +208,19 @@ export default function ResumeUpdatePage() {
         onSubmit={(event) => void generateDraft(event)}
         className="mx-auto max-w-4xl space-y-5"
       >
-        <section className="space-y-4 rounded-xl border border-[#1f212d] bg-[#12131a] p-5 sm:p-6">
+        <section className="space-y-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5 sm:p-6">
           <div>
             <h2 className="text-sm font-semibold text-white">
               Choose completed work
             </h2>
-            <p className="mt-1 text-xs leading-5 text-slate-500">
+            <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
               Select up to six projects with at least one completed task. Only
               completed tasks and saved proof notes are used as evidence.
             </p>
           </div>
 
           {loadingRoadmaps ? (
-            <div className="flex items-center gap-2 text-xs text-slate-400">
+            <div className="flex items-center gap-2 text-xs text-[var(--app-muted)]">
               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
               Loading your roadmaps...
             </div>
@@ -229,7 +229,7 @@ export default function ResumeUpdatePage() {
               {roadmapError}
             </p>
           ) : eligibleProjects.length === 0 ? (
-            <p className="rounded-lg border border-[#252836] bg-[#0e0f16] p-4 text-xs leading-5 text-slate-400">
+            <p className="rounded-lg border border-[#252836] bg-[#0e0f16] p-4 text-xs leading-5 text-[var(--app-muted)]">
               No completed roadmap tasks yet. Complete at least one project
               task, then come back to build a resume update.
             </p>
@@ -258,13 +258,13 @@ export default function ResumeUpdatePage() {
                       <span className="block text-xs font-medium text-slate-200">
                         {project.title}
                       </span>
-                      <span className="mt-1 block text-[11px] text-slate-500">
+                      <span className="mt-1 block text-[11px] text-[var(--app-muted)]">
                         {project.roadmapTitle} · {project.completedTasks.length}{" "}
                         completed{" "}
                         {project.completedTasks.length === 1 ? "task" : "tasks"}
                       </span>
                       {project.proofNotes && (
-                        <span className="mt-2 block text-[11px] leading-4 text-slate-400">
+                        <span className="mt-2 block text-[11px] leading-4 text-[var(--app-muted)]">
                           Proof notes saved
                         </span>
                       )}
@@ -276,13 +276,13 @@ export default function ResumeUpdatePage() {
           )}
         </section>
 
-        <section className="space-y-4 rounded-xl border border-[#1f212d] bg-[#12131a] p-5 sm:p-6">
+        <section className="space-y-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5 sm:p-6">
           <h2 className="text-sm font-semibold text-white">
             Provide your current resume
           </h2>
           <label
             htmlFor="resume-file"
-            className="block text-xs font-medium text-slate-300"
+            className="block text-xs font-medium text-[var(--app-text)]"
           >
             Text-based PDF or Word (.docx) · maximum 5 MB
             <input
@@ -296,18 +296,18 @@ export default function ResumeUpdatePage() {
                 setError(null);
                 setDownloadError(null);
               }}
-              className="mt-2 block min-h-11 w-full rounded-lg border border-[#2b2e3b] bg-[#0b0c12] px-3 py-2 text-xs text-slate-300 file:mr-3 file:rounded-md file:border-0 file:bg-blue-600/15 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-blue-200 hover:file:bg-blue-600/25"
+              className="mt-2 block min-h-11 w-full rounded-lg border border-[#2b2e3b] bg-[#0b0c12] px-3 py-2 text-xs text-[var(--app-text)] file:mr-3 file:rounded-md file:border-0 file:bg-blue-600/15 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-blue-200 hover:file:bg-blue-600/25"
             />
           </label>
           {resumeFile && (
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[var(--app-muted)]">
               Selected: {resumeFile.name} ·{" "}
               {(resumeFile.size / 1024 / 1024).toFixed(2)} MB
             </p>
           )}
           <label
             htmlFor="target-role"
-            className="block text-xs font-medium text-slate-300"
+            className="block text-xs font-medium text-[var(--app-text)]"
           >
             Target role
             <input
@@ -319,10 +319,10 @@ export default function ResumeUpdatePage() {
               value={targetRole}
               onChange={(event) => setTargetRole(event.target.value)}
               placeholder="e.g. Junior Product Designer"
-              className="mt-2 min-h-11 w-full rounded-lg border border-[#2b2e3b] bg-[#0b0c12] px-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              className="mt-2 min-h-11 w-full rounded-lg border border-[#2b2e3b] bg-[#0b0c12] px-3 text-sm text-white outline-none placeholder:text-[var(--app-muted)] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
             />
           </label>
-          <label className="flex items-start gap-3 rounded-lg border border-amber-300/15 bg-amber-300/[0.04] p-3 text-xs leading-5 text-slate-300">
+          <label className="flex items-start gap-3 rounded-lg border border-amber-300/15 bg-amber-300/[0.04] p-3 text-xs leading-5 text-[var(--app-text)]">
             <input
               type="checkbox"
               checked={consent}
@@ -364,7 +364,7 @@ export default function ResumeUpdatePage() {
 
       {draft && (
         <section className="mx-auto max-w-5xl space-y-6 rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-[#151922] to-[#101116] p-5 shadow-[0_20px_70px_-35px_rgba(16,185,129,0.2)] sm:p-7">
-          <div className="flex flex-col gap-4 border-b border-white/[0.07] pb-5 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex flex-col gap-4 border-b border-[var(--app-border)] pb-5 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-300/15 bg-emerald-300/[0.08] text-emerald-200">
                 <FileText className="size-5" aria-hidden="true" />
@@ -376,7 +376,7 @@ export default function ResumeUpdatePage() {
                 <h2 className="mt-1 text-lg font-semibold tracking-tight text-white">
                   Review your updated resume
                 </h2>
-                <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-400">
+                <p className="mt-1 max-w-2xl text-sm leading-6 text-[var(--app-muted)]">
                   A fresh, editable copy shaped around your completed work. Your
                   original resume stays untouched. Check every detail before
                   you use or share it.
@@ -394,7 +394,7 @@ export default function ResumeUpdatePage() {
             className="block text-sm font-medium text-slate-200"
           >
             Resume content
-            <span className="ml-2 text-xs font-normal text-slate-500">
+            <span className="ml-2 text-xs font-normal text-[var(--app-muted)]">
               Edit any wording before downloading
             </span>
             <Textarea
@@ -412,7 +412,7 @@ export default function ResumeUpdatePage() {
               <h3 className="text-sm font-semibold text-slate-100">
                 Choose a design
               </h3>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-[var(--app-muted)]">
                 Switch styles anytime. Your content stays the same.
               </p>
             </div>
@@ -463,7 +463,7 @@ export default function ResumeUpdatePage() {
                         />
                       )}
                     </span>
-                    <span className="mt-1 block text-[11px] leading-4 text-slate-500">
+                    <span className="mt-1 block text-[11px] leading-4 text-[var(--app-muted)]">
                       {design.description}
                     </span>
                   </button>
@@ -476,11 +476,11 @@ export default function ResumeUpdatePage() {
                 <h3 className="text-sm font-semibold text-slate-100">
                   Live document preview
                 </h3>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-[var(--app-muted)]">
                   Preview updates to match your selected design and downloads.
                 </p>
               </div>
-              <span className="rounded-full border border-[#2b2e3b] bg-[#0b0c12] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400">
+              <span className="rounded-full border border-[#2b2e3b] bg-[#0b0c12] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--app-muted)]">
                 A4 · ATS-friendly
               </span>
             </div>
@@ -573,7 +573,7 @@ export default function ResumeUpdatePage() {
                 <Sparkles className="size-4 text-amber-300" aria-hidden="true" />
                 Review these details before using your resume
               </h3>
-              <ul className="mt-3 list-inside list-disc space-y-1.5 text-sm leading-6 text-slate-300 marker:text-amber-300">
+              <ul className="mt-3 list-inside list-disc space-y-1.5 text-sm leading-6 text-[var(--app-text)] marker:text-amber-300">
                 {draft.revisionNotes.map((note, index) => (
                   <li key={`${index}-${note}`}>{note}</li>
                 ))}
@@ -586,8 +586,8 @@ export default function ResumeUpdatePage() {
               {downloadError}
             </p>
           )}
-          <div className="flex flex-col gap-3 border-t border-white/[0.07] pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs leading-5 text-slate-500">
+          <div className="flex flex-col gap-3 border-t border-[var(--app-border)] pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs leading-5 text-[var(--app-muted)]">
               Keep it editable in Word or save a ready-to-share PDF.
             </p>
             <div className="flex flex-wrap gap-2">
