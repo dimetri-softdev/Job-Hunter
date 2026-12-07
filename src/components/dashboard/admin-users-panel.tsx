@@ -455,25 +455,25 @@ export function AdminUsersPanel() {
         />
       </div>
 
-      <section className="rounded-xl border border-[#1f212d] bg-[#12131a] p-4">
+      <section className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
               <Shield className="size-4 text-violet-300" aria-hidden="true" />
               Administrator access
             </h2>
-            <p className="mt-1 text-xs leading-5 text-slate-400">
+            <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
               Environment-managed admins are protected. Remove database-managed access here.
             </p>
           </div>
           {admins.length > 0 && (
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-[var(--app-muted)]">
               {admins.length} configured
             </span>
           )}
         </div>
         {admins.length === 0 ? (
-          <p className="mt-4 text-sm text-slate-500">
+          <p className="mt-4 text-sm text-[var(--app-muted)]">
             No administrators are listed. Configure <code>ADMIN_EMAILS</code> to bootstrap access.
           </p>
         ) : (
@@ -484,8 +484,8 @@ export function AdminUsersPanel() {
                 className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
               >
                 <div className="min-w-0">
-                  <p className="break-all text-sm text-slate-200">{admin.email}</p>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="break-all text-sm text-[var(--app-text)]">{admin.email}</p>
+                  <p className="mt-1 text-xs text-[var(--app-muted)]">
                     {admin.source === "environment"
                       ? "Protected · ADMIN_EMAILS"
                       : `Added ${admin.createdAt ? new Date(admin.createdAt).toLocaleDateString() : ""}`}
@@ -504,7 +504,7 @@ export function AdminUsersPanel() {
                         ? "You cannot remove your own administrator access."
                         : "Remove administrator access"
                     }
-                    className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[#2b2e3b] px-3 text-xs text-slate-300 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[var(--app-border)] px-3 text-xs text-[var(--app-text)] hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {busyId === admin.userId ? (
                       <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -520,13 +520,13 @@ export function AdminUsersPanel() {
         )}
       </section>
 
-      <section className="rounded-xl border border-[#1f212d] bg-[#12131a] p-4">
+      <section className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-4">
         <div className="mb-4">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
             <UserRound className="size-4 text-violet-300" aria-hidden="true" />
             User accounts
           </h2>
-          <p className="mt-1 text-xs leading-5 text-slate-400">
+          <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
             Search across accounts and review signup, sign-in, subscription, and tracked feature-use metadata.
           </p>
         </div>
@@ -536,7 +536,7 @@ export function AdminUsersPanel() {
           </label>
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500"
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--app-muted)]"
               aria-hidden="true"
             />
             <input
@@ -545,7 +545,7 @@ export function AdminUsersPanel() {
               onChange={(event) => setSearchDraft(event.target.value)}
               maxLength={200}
               placeholder="Search by email or user ID"
-              className="min-h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#0d0e14] pl-9 pr-3 text-sm text-white placeholder:text-slate-600"
+              className="min-h-10 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] pl-9 pr-3 text-sm text-white placeholder:text-slate-600"
             />
           </div>
           <button
@@ -557,12 +557,12 @@ export function AdminUsersPanel() {
           </button>
         </form>
         <div className="mb-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-          <label className="text-xs text-slate-500">
+          <label className="text-xs text-[var(--app-muted)]">
             Subscription status
             <select
               value={statusFilter}
               onChange={(event) => updateFilter(setStatusFilter, event.target.value)}
-              className="mt-1 min-h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#0d0e14] px-3 text-sm text-slate-200"
+              className="mt-1 min-h-10 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] px-3 text-sm text-[var(--app-text)]"
             >
               <option value="">All statuses</option>
               <option value="NONE">No subscription</option>
@@ -573,12 +573,12 @@ export function AdminUsersPanel() {
               <option value="EXPIRED">Expired</option>
             </select>
           </label>
-          <label className="text-xs text-slate-500">
+          <label className="text-xs text-[var(--app-muted)]">
             Plan
             <select
               value={planFilter}
               onChange={(event) => updateFilter(setPlanFilter, event.target.value)}
-              className="mt-1 min-h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#0d0e14] px-3 text-sm text-slate-200"
+              className="mt-1 min-h-10 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] px-3 text-sm text-[var(--app-text)]"
             >
               <option value="">All plans</option>
               <option value="basic">Basic</option>
@@ -588,24 +588,24 @@ export function AdminUsersPanel() {
               <option value="premium">Premium</option>
             </select>
           </label>
-          <label className="text-xs text-slate-500">
+          <label className="text-xs text-[var(--app-muted)]">
             Administrator
             <select
               value={adminFilter}
               onChange={(event) => updateFilter(setAdminFilter, event.target.value)}
-              className="mt-1 min-h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#0d0e14] px-3 text-sm text-slate-200"
+              className="mt-1 min-h-10 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] px-3 text-sm text-[var(--app-text)]"
             >
               <option value="">All accounts</option>
               <option value="true">Admins only</option>
               <option value="false">Non-admins</option>
             </select>
           </label>
-          <label className="text-xs text-slate-500">
+          <label className="text-xs text-[var(--app-muted)]">
             Account access
             <select
               value={suspendedFilter}
               onChange={(event) => updateFilter(setSuspendedFilter, event.target.value)}
-              className="mt-1 min-h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#0d0e14] px-3 text-sm text-slate-200"
+              className="mt-1 min-h-10 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] px-3 text-sm text-[var(--app-text)]"
             >
               <option value="">All access states</option>
               <option value="false">Not suspended</option>
@@ -620,12 +620,12 @@ export function AdminUsersPanel() {
           </p>
         )}
         {loading && !users ? (
-          <p className="flex items-center gap-2 py-6 text-sm text-slate-400">
+          <p className="flex items-center gap-2 py-6 text-sm text-[var(--app-muted)]">
             <Loader2 className="size-4 animate-spin" aria-hidden="true" />
             Loading accounts…
           </p>
         ) : users?.users.length === 0 ? (
-          <p className="py-6 text-center text-sm text-slate-400">
+          <p className="py-6 text-center text-sm text-[var(--app-muted)]">
             No accounts match the selected search and filters.
           </p>
         ) : (
@@ -652,7 +652,7 @@ export function AdminUsersPanel() {
                           </span>
                         )}
                         {isSelf && (
-                          <span className="rounded-full bg-slate-400/10 px-2 py-0.5 text-[10px] text-slate-300">
+                          <span className="rounded-full bg-slate-400/10 px-2 py-0.5 text-[10px] text-[var(--app-text)]">
                             You
                           </span>
                         )}
@@ -660,12 +660,12 @@ export function AdminUsersPanel() {
                       <p className="mt-1 break-all font-mono text-[10px] text-slate-600">
                         {user.id}
                       </p>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-1 text-xs text-[var(--app-muted)]">
                         Signed up {new Date(user.createdAt).toLocaleDateString()}
                         {user.lastSignInAt &&
                           ` · Last sign-in ${new Date(user.lastSignInAt).toLocaleDateString()}`}
                       </p>
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 text-xs text-[var(--app-muted)]">
                         {user.subscription
                           ? `${user.subscription.plan} · ${user.subscription.status.toLowerCase().replaceAll("_", " ")}${user.subscription.provider === "payfast" ? ` · ${user.subscription.providerEnvironment ?? "environment unknown"}` : ""} · ${user.subscription.billingInterval}${
                               user.subscription.trialEndsAt
@@ -679,7 +679,7 @@ export function AdminUsersPanel() {
                           ? " · cancellation scheduled"
                           : ""}
                       </p>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-1 text-xs text-[var(--app-muted)]">
                         {user.featureUsesLast30Days} tracked feature uses in the last 30 days
                       </p>
                     </div>
@@ -718,7 +718,7 @@ export function AdminUsersPanel() {
                             disabled={
                               busyId === user.id || isSelf || user.isBootstrapAdmin
                             }
-                            className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[#2b2e3b] px-3 text-xs text-slate-300 hover:bg-white/5 disabled:opacity-40"
+                            className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[var(--app-border)] px-3 text-xs text-[var(--app-text)] hover:bg-white/5 disabled:opacity-40"
                           >
                             {busyId === user.id ? (
                               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -733,7 +733,7 @@ export function AdminUsersPanel() {
                           type="button"
                           onClick={() => void updateAccount(user.id, "promote")}
                           disabled={busyId === user.id}
-                          className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[#2b2e3b] px-3 text-xs text-slate-300 hover:bg-white/5 disabled:opacity-40"
+                          className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[var(--app-border)] px-3 text-xs text-[var(--app-text)] hover:bg-white/5 disabled:opacity-40"
                         >
                           {busyId === user.id ? (
                             <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -752,7 +752,7 @@ export function AdminUsersPanel() {
                             current === user.id ? null : user.id,
                           );
                         }}
-                        className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[#2b2e3b] px-3 text-xs text-slate-300 hover:bg-white/5"
+                        className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[var(--app-border)] px-3 text-xs text-[var(--app-text)] hover:bg-white/5"
                         aria-expanded={selectedDetailsId === user.id}
                       >
                         <Eye className="size-4" aria-hidden="true" />
@@ -774,7 +774,7 @@ export function AdminUsersPanel() {
                               ? "You cannot suspend your own account."
                               : undefined
                         }
-                        className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[#2b2e3b] px-3 text-xs text-slate-300 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[var(--app-border)] px-3 text-xs text-[var(--app-text)] hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         {busyId === user.id ? (
                           <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -802,9 +802,9 @@ export function AdminUsersPanel() {
                     </div>
                   </div>
                   {selectedDetailsId === user.id && (
-                    <div className="mt-4 rounded-lg border border-[#252735] bg-[#0d0e14] p-4">
+                    <div className="mt-4 rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] p-4">
                       {detailsLoading ? (
-                        <p className="flex items-center gap-2 text-xs text-slate-400">
+                        <p className="flex items-center gap-2 text-xs text-[var(--app-muted)]">
                           <Loader2 className="size-4 animate-spin" aria-hidden="true" />
                           Loading account metadata…
                         </p>
@@ -854,7 +854,7 @@ export function AdminUsersPanel() {
                           </dl>
                           {accountDetails.subscription && (
                             <div>
-                              <p className="text-xs font-medium text-slate-300">
+                              <p className="text-xs font-medium text-[var(--app-text)]">
                                 Subscription details
                               </p>
                               <dl className="mt-2 grid gap-3 text-xs sm:grid-cols-2 xl:grid-cols-4">
@@ -907,22 +907,22 @@ export function AdminUsersPanel() {
                           )}
                           {accountDetails.usage.featureUsesLast30Days.length > 0 && (
                             <div>
-                              <p className="text-xs font-medium text-slate-300">
+                              <p className="text-xs font-medium text-[var(--app-text)]">
                                 Tracked feature use · last 30 days
                               </p>
-                              <p className="mt-1 text-xs text-slate-500">
+                              <p className="mt-1 text-xs text-[var(--app-muted)]">
                                 {accountDetails.usage.featureUsesLast30Days
                                   .map(({ feature, count }) => `${feature.replaceAll("_", " ")}: ${count}`)
                                   .join(" · ")}
                               </p>
                             </div>
                           )}
-                          <section className="space-y-3 border-t border-[#252735] pt-4">
+                          <section className="space-y-3 border-t border-[var(--app-border)] pt-4">
                             <div>
-                              <h3 className="text-xs font-semibold text-slate-200">
+                              <h3 className="text-xs font-semibold text-[var(--app-text)]">
                                 Temporary feature access
                               </h3>
-                              <p className="mt-1 text-[11px] leading-5 text-slate-500">
+                              <p className="mt-1 text-[11px] leading-5 text-[var(--app-muted)]">
                                 Grants bypass plan and monthly usage limits for selected features until they expire. Each grant can be revoked early.
                               </p>
                             </div>
@@ -940,9 +940,9 @@ export function AdminUsersPanel() {
                                   return (
                                     <li
                                       key={grant.id}
-                                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#252735] bg-black/10 px-3 py-2"
+                                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--app-border)] bg-black/10 px-3 py-2"
                                     >
-                                      <p className="text-xs text-slate-300">
+                                      <p className="text-xs text-[var(--app-text)]">
                                         {label} ·{" "}
                                         {active
                                           ? `active until ${new Date(grant.expiresAt).toLocaleString()}`
@@ -972,19 +972,19 @@ export function AdminUsersPanel() {
                                 })}
                               </ul>
                             ) : (
-                              <p className="text-[11px] text-slate-500">
+                              <p className="text-[11px] text-[var(--app-muted)]">
                                 No feature grants recorded for this account.
                               </p>
                             )}
                             <fieldset className="space-y-2">
-                              <legend className="text-[11px] font-medium text-slate-300">
+                              <legend className="text-[11px] font-medium text-[var(--app-text)]">
                                 Select features to grant
                               </legend>
                               <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                                 {BILLING_FEATURES.map((feature) => (
                                   <label
                                     key={feature.key}
-                                    className="flex items-center gap-2 rounded-md border border-[#252735] px-2 py-2 text-[11px] text-slate-300"
+                                    className="flex items-center gap-2 rounded-md border border-[var(--app-border)] px-2 py-2 text-[11px] text-[var(--app-text)]"
                                   >
                                     <input
                                       type="checkbox"
@@ -1009,7 +1009,7 @@ export function AdminUsersPanel() {
                               </div>
                             </fieldset>
                             <div className="flex flex-wrap items-end gap-2">
-                              <label className="text-[11px] text-slate-400">
+                              <label className="text-[11px] text-[var(--app-muted)]">
                                 Duration in days (1–365)
                                 <input
                                   type="number"
@@ -1020,7 +1020,7 @@ export function AdminUsersPanel() {
                                   onChange={(event) =>
                                     setGrantDurationDays(event.target.value)
                                   }
-                                  className="mt-1 block min-h-9 w-28 rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-2 text-sm text-white"
+                                  className="mt-1 block min-h-9 w-28 rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-2 text-sm text-white"
                                 />
                               </label>
                               <button
@@ -1048,14 +1048,14 @@ export function AdminUsersPanel() {
                           </section>
                           {accountDetails.recentAdminActions.length > 0 && (
                             <div>
-                              <p className="text-xs font-medium text-slate-300">
+                              <p className="text-xs font-medium text-[var(--app-text)]">
                                 Recent admin actions
                               </p>
                               <ul className="mt-2 space-y-1">
                                 {accountDetails.recentAdminActions.map((action, index) => (
                                   <li
                                     key={`${action.createdAt}-${action.action}-${index}`}
-                                    className="text-xs text-slate-500"
+                                    className="text-xs text-[var(--app-muted)]"
                                   >
                                     {action.action.toLowerCase().replaceAll("_", " ")} by{" "}
                                     {action.actorEmail} ·{" "}
@@ -1067,7 +1067,7 @@ export function AdminUsersPanel() {
                           )}
                         </div>
                       ) : (
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-[var(--app-muted)]">
                           Account details are unavailable. See the error above and try again.
                         </p>
                       )}
@@ -1093,7 +1093,7 @@ export function AdminUsersPanel() {
                           }
                           autoComplete="off"
                           aria-label="Type account email to confirm deletion"
-                          className="min-h-10 flex-1 rounded-lg border border-rose-500/30 bg-[#0d0e14] px-3 text-sm text-white"
+                          className="min-h-10 flex-1 rounded-lg border border-rose-500/30 bg-[var(--app-surface)] px-3 text-sm text-white"
                         />
                         <button
                           type="button"
@@ -1113,7 +1113,7 @@ export function AdminUsersPanel() {
                         <button
                           type="button"
                           onClick={() => setDeleteCandidate(null)}
-                          className="min-h-10 rounded-lg border border-[#2b2e3b] px-4 text-sm text-slate-300 hover:bg-white/5"
+                          className="min-h-10 rounded-lg border border-[var(--app-border)] px-4 text-sm text-[var(--app-text)] hover:bg-white/5"
                         >
                           Cancel
                         </button>
@@ -1129,23 +1129,23 @@ export function AdminUsersPanel() {
         {users && (page > 1 || users.hasMore) && (
           <nav
             aria-label="User account pages"
-            className="mt-4 flex items-center justify-between border-t border-[#1f212d] pt-4"
+            className="mt-4 flex items-center justify-between border-t border-[var(--app-border)] pt-4"
           >
             <button
               type="button"
               onClick={() => setPage((current) => Math.max(1, current - 1))}
               disabled={page === 1 || loading}
-              className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[#2b2e3b] px-3 text-xs text-slate-300 disabled:opacity-40"
+              className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[var(--app-border)] px-3 text-xs text-[var(--app-text)] disabled:opacity-40"
             >
               <ChevronLeft className="size-4" aria-hidden="true" />
               Previous
             </button>
-            <span className="text-xs text-slate-500">Page {page}</span>
+            <span className="text-xs text-[var(--app-muted)]">Page {page}</span>
             <button
               type="button"
               onClick={() => setPage((current) => current + 1)}
               disabled={!users.hasMore || loading}
-              className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[#2b2e3b] px-3 text-xs text-slate-300 disabled:opacity-40"
+              className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[var(--app-border)] px-3 text-xs text-[var(--app-text)] disabled:opacity-40"
             >
               Next
               <ChevronRight className="size-4" aria-hidden="true" />
@@ -1159,8 +1159,8 @@ export function AdminUsersPanel() {
 
 function AccountStat({ label, value }: { label: string; value: string | number }) {
   return (
-    <article className="rounded-xl border border-[#1f212d] bg-[#12131a] p-4">
-      <p className="text-xs font-medium text-slate-400">{label}</p>
+    <article className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-4">
+      <p className="text-xs font-medium text-[var(--app-muted)]">{label}</p>
       <p className="mt-2 text-2xl font-semibold text-white">{value}</p>
     </article>
   );
@@ -1175,8 +1175,8 @@ function DetailValue({
 }) {
   return (
     <div>
-      <dt className="text-slate-500">{label}</dt>
-      <dd className="mt-1 break-words font-medium text-slate-200">{value}</dd>
+      <dt className="text-[var(--app-muted)]">{label}</dt>
+      <dd className="mt-1 break-words font-medium text-[var(--app-text)]">{value}</dd>
     </div>
   );
 }
