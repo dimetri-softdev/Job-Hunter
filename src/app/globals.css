@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+}
+
 :root {
   color-scheme: dark;
   --app-bg: #090a0f;
@@ -8,6 +31,25 @@
   --app-border: #1f212d;
   --app-text: #e2e8f0;
   --app-muted: #94a3b8;
+  --background: #090a0f;
+  --foreground: #e2e8f0;
+  --card: #0d0e14;
+  --card-foreground: #e2e8f0;
+  --popover: #12131a;
+  --popover-foreground: #e2e8f0;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #1e293b;
+  --secondary-foreground: #e2e8f0;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1e293b;
+  --accent-foreground: #e2e8f0;
+  --border: #1f212d;
+  --input: #1f212d;
+  --ring: #3b82f6;
+  --destructive: #e11d48;
+  --radius: 0.75rem;
 }
 
 :root[data-theme="light"] {
@@ -18,6 +60,24 @@
   --app-border: #dce3ee;
   --app-text: #172033;
   --app-muted: #596579;
+  --background: #f5f7fb;
+  --foreground: #172033;
+  --card: #ffffff;
+  --card-foreground: #172033;
+  --popover: #ffffff;
+  --popover-foreground: #172033;
+  --primary: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --secondary: #e8edf5;
+  --secondary-foreground: #25324a;
+  --muted: #eef2f8;
+  --muted-foreground: #596579;
+  --accent: #e8edf5;
+  --accent-foreground: #25324a;
+  --border: #dce3ee;
+  --input: #dce3ee;
+  --ring: #2563eb;
+  --destructive: #be123c;
 }
 
 @media (prefers-color-scheme: light) {
