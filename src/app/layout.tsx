@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { AuthProvider } from "@/context/AuthContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { RouteTransition } from "@/components/dashboard/route-transition";
 import { AssistantWidget } from "@/components/assistant/assistant-widget";
 import { siteUrl } from "@/lib/site-url";
@@ -42,11 +43,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="bg-[#090a0f] text-slate-200 antialiased">
-        <AuthProvider>
-          <RouteTransition>{children}</RouteTransition>
-          <AssistantWidget />
-        </AuthProvider>
+      <body className="antialiased">
+        <ThemeProvider>
+          <AuthProvider>
+            <RouteTransition>{children}</RouteTransition>
+            <AssistantWidget />
+          </AuthProvider>
+        </ThemeProvider>
         {process.env.NODE_ENV === "production" && cloudflareAnalyticsToken ? (
           <Script
             id="cloudflare-web-analytics"
