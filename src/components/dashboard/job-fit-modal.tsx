@@ -56,7 +56,7 @@ const verdictDetails: Record<FitVerdict, { label: string; className: string }> =
   },
   INSUFFICIENT_INFO: {
     label: "Not enough information",
-    className: "border-slate-500/30 bg-slate-500/10 text-slate-300",
+    className: "border-slate-500/30 bg-slate-500/10 text-[var(--app-text)]",
   },
 };
 
@@ -237,7 +237,7 @@ export function JobFitModal({
         </DialogTrigger>
       </ActionHint>
       <DialogContent className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden rounded-2xl border-[#242736] bg-[#0d0e14] p-0 text-slate-100 shadow-2xl sm:max-w-2xl">
-        <DialogHeader className="shrink-0 border-b border-[#1f212d] px-6 py-5 pr-12">
+        <DialogHeader className="shrink-0 border-b border-[var(--app-border)] px-6 py-5 pr-12">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-300">
               <FileSearch className="size-5" />
@@ -246,7 +246,7 @@ export function JobFitModal({
               <DialogTitle className="text-base font-semibold text-white">
                 Check your fit for a job
               </DialogTitle>
-              <DialogDescription className="text-xs leading-5 text-slate-400">
+              <DialogDescription className="text-xs leading-5 text-[var(--app-muted)]">
                 Compare a resume with a job posting. Get a qualitative
                 assessment, not a hiring prediction.
               </DialogDescription>
@@ -282,9 +282,9 @@ export function JobFitModal({
               />
               <label
                 htmlFor="fit-resume"
-                className="group flex min-h-[76px] min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#343848] bg-[#101119] px-4 py-3 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/[0.04] peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-400"
+                className="group flex min-h-[76px] min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#343848] bg-[var(--app-surface)] px-4 py-3 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/[0.04] peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-400"
               >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#2b2e3b] bg-[#171923] text-slate-300 group-hover:text-emerald-300">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[var(--app-border)] bg-[#171923] text-[var(--app-text)] group-hover:text-emerald-300">
                   {resume ? (
                     <FileText className="size-5" />
                   ) : (
@@ -292,14 +292,14 @@ export function JobFitModal({
                   )}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium text-slate-200">
+                  <span className="block truncate text-sm font-medium text-[var(--app-text)]">
                     {resume ? resume.name : "Choose a resume"}
                   </span>
-                  <span className="mt-1 block text-[11px] text-slate-500">
+                  <span className="mt-1 block text-[11px] text-[var(--app-muted)]">
                     PDF, DOCX, JPEG, PNG, or WebP · up to 5 MB
                   </span>
                 </span>
-                <span className="shrink-0 rounded-lg border border-[#343848] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors group-hover:border-emerald-500/40 group-hover:text-white">
+                <span className="shrink-0 rounded-lg border border-[#343848] px-3 py-1.5 text-xs font-medium text-[var(--app-text)] transition-colors group-hover:border-emerald-500/40 group-hover:text-[var(--app-text)]">
                   {resume ? "Replace" : "Browse files"}
                 </span>
               </label>
@@ -314,7 +314,7 @@ export function JobFitModal({
                     setAssessment(null);
                     setFileInputKey((key) => key + 1);
                   }}
-                  className="mt-3 shrink-0 text-slate-400 hover:bg-rose-500/10 hover:text-rose-300"
+                  className="mt-3 shrink-0 text-[var(--app-muted)] hover:bg-rose-500/10 hover:text-rose-300"
                 >
                   <X className="size-4" />
                 </Button>
@@ -334,7 +334,7 @@ export function JobFitModal({
             </div>
             <div className="space-y-2">
             {savedApplication ? (
-              <p className="rounded-lg border border-[#252836] bg-[#101119] p-3 text-xs leading-5 text-slate-400">
+              <p className="rounded-lg border border-[#252836] bg-[var(--app-surface)] p-3 text-xs leading-5 text-[var(--app-muted)]">
                 The saved job posting for {savedApplication.position} at{" "}
                 {savedApplication.company} will be used for this check.
               </p>
@@ -342,7 +342,7 @@ export function JobFitModal({
               <>
                 <label
                   htmlFor="fit-job-description"
-                  className="text-xs font-medium text-slate-300"
+                  className="text-xs font-medium text-[var(--app-text)]"
                 >
                   Job description
                 </label>
@@ -358,9 +358,9 @@ export function JobFitModal({
                   maxLength={20000}
                   rows={7}
                   placeholder="Paste the job description here..."
-                  className="min-h-32 resize-y border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                  className="min-h-32 resize-y border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                 />
-                <p className="flex justify-between gap-3 text-[11px] text-slate-500">
+                <p className="flex justify-between gap-3 text-[11px] text-[var(--app-muted)]">
                   <span>
                     {jobDocument
                       ? "You can combine pasted text, a document, and a poster image."
@@ -375,9 +375,9 @@ export function JobFitModal({
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="fit-job-document" className="text-xs font-medium text-slate-300">
+              <label htmlFor="fit-job-document" className="text-xs font-medium text-[var(--app-text)]">
                 Job posting document{" "}
-                <span className="font-normal text-slate-500">Optional · PDF, DOCX, or TXT · up to 5 MB</span>
+                <span className="font-normal text-[var(--app-muted)]">Optional · PDF, DOCX, or TXT · up to 5 MB</span>
               </label>
               <div className="flex items-center gap-2">
                 <input
@@ -389,7 +389,7 @@ export function JobFitModal({
                     setJobDocument(event.target.files?.[0] ?? null);
                     setAssessment(null);
                   }}
-                  className="block min-w-0 flex-1 text-xs text-slate-300 file:mr-3 file:rounded-md file:border-0 file:bg-blue-600 file:px-3 file:py-2 file:text-xs file:font-medium file:text-white hover:file:bg-blue-500"
+                  className="block min-w-0 flex-1 text-xs text-[var(--app-text)] file:mr-3 file:rounded-md file:border-0 file:bg-blue-600 file:px-3 file:py-2 file:text-xs file:font-medium file:text-white hover:file:bg-blue-500"
                 />
                 {jobDocument && (
                   <Button
@@ -402,21 +402,21 @@ export function JobFitModal({
                       setAssessment(null);
                       setJobDocumentInputKey((key) => key + 1);
                     }}
-                    className="shrink-0 text-slate-400 hover:bg-rose-500/10 hover:text-rose-300"
+                    className="shrink-0 text-[var(--app-muted)] hover:bg-rose-500/10 hover:text-rose-300"
                   >
                     <X className="size-4" />
                   </Button>
                 )}
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-[var(--app-muted)]">
                 Text-based PDFs, Word documents, and UTF-8 text files are supported.
               </p>
             </div>
 
             <div className="space-y-2">
-            <label htmlFor="fit-job-image" className="text-xs font-medium text-slate-300">
+            <label htmlFor="fit-job-image" className="text-xs font-medium text-[var(--app-text)]">
               Job poster image{" "}
-              <span className="font-normal text-slate-500">Optional</span>
+              <span className="font-normal text-[var(--app-muted)]">Optional</span>
             </label>
             <div className="flex gap-2">
               <input
@@ -432,9 +432,9 @@ export function JobFitModal({
               />
               <label
                 htmlFor="fit-job-image"
-                className="group flex min-h-[68px] min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#343848] bg-[#101119] px-4 py-3 transition-colors hover:border-blue-500/50 hover:bg-blue-500/[0.04] peer-focus-visible:ring-2 peer-focus-visible:ring-blue-400"
+                className="group flex min-h-[68px] min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#343848] bg-[var(--app-surface)] px-4 py-3 transition-colors hover:border-blue-500/50 hover:bg-blue-500/[0.04] peer-focus-visible:ring-2 peer-focus-visible:ring-blue-400"
               >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#2b2e3b] bg-[#171923] text-slate-400 group-hover:text-blue-300">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[var(--app-border)] bg-[#171923] text-[var(--app-muted)] group-hover:text-blue-300">
                   {jobImage ? (
                     <FileText className="size-4" />
                   ) : (
@@ -442,14 +442,14 @@ export function JobFitModal({
                   )}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium text-slate-200">
+                  <span className="block truncate text-sm font-medium text-[var(--app-text)]">
                     {jobImage ? jobImage.name : "Add a job poster"}
                   </span>
-                  <span className="mt-1 block text-[11px] text-slate-500">
+                  <span className="mt-1 block text-[11px] text-[var(--app-muted)]">
                     JPEG, PNG, or WebP · up to 5 MB
                   </span>
                 </span>
-                <span className="shrink-0 rounded-lg border border-[#343848] px-3 py-1.5 text-xs font-medium text-slate-200 group-hover:border-blue-500/40 group-hover:text-white">
+                <span className="shrink-0 rounded-lg border border-[#343848] px-3 py-1.5 text-xs font-medium text-[var(--app-text)] group-hover:border-blue-500/40 group-hover:text-[var(--app-text)]">
                   {jobImage ? "Replace" : "Browse"}
                 </span>
               </label>
@@ -464,13 +464,13 @@ export function JobFitModal({
                     setAssessment(null);
                     setFileInputKey((key) => key + 1);
                   }}
-                  className="mt-2 shrink-0 text-slate-400 hover:bg-rose-500/10 hover:text-rose-300"
+                  className="mt-2 shrink-0 text-[var(--app-muted)] hover:bg-rose-500/10 hover:text-rose-300"
                 >
                   <X className="size-4" />
                 </Button>
               )}
             </div>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[var(--app-muted)]">
               Images must be 25 megapixels or smaller.
             </p>
           </div>
@@ -485,7 +485,7 @@ export function JobFitModal({
                 Review privacy
               </h3>
             </div>
-            <label className="flex items-start gap-3 rounded-xl border border-[#2b2e3b] bg-[#101119] p-4 text-xs leading-5 text-slate-400">
+            <label className="flex items-start gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] p-4 text-xs leading-5 text-[var(--app-muted)]">
               <input
                 type="checkbox"
                 required
@@ -504,7 +504,7 @@ export function JobFitModal({
 
           {assessment && verdict && (
             <section
-              className="space-y-4 rounded-xl border border-[#252836] bg-[#101119] p-4"
+              className="space-y-4 rounded-xl border border-[#252836] bg-[var(--app-surface)] p-4"
               aria-live="polite"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -513,7 +513,7 @@ export function JobFitModal({
                     <Target className="size-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--app-muted)]">
                       Fit assessment
                     </p>
                     <h3 className="truncate text-sm font-semibold text-white">
@@ -527,7 +527,7 @@ export function JobFitModal({
                   {verdict.label}
                 </span>
               </div>
-              <p className="rounded-lg border border-[#252836] bg-[#0b0c12] p-3 text-sm leading-6 text-slate-300">
+              <p className="rounded-lg border border-[#252836] bg-[var(--app-surface-raised)] p-3 text-sm leading-6 text-[var(--app-text)]">
                 {assessment.assessment}
               </p>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -556,7 +556,7 @@ export function JobFitModal({
                   <h4 className="text-xs font-semibold text-slate-100">
                     Turn skill and requirement gaps into a learning plan
                   </h4>
-                  <p className="text-[11px] leading-5 text-slate-400">
+                  <p className="text-[11px] leading-5 text-[var(--app-muted)]">
                     Generate a focused roadmap to learn the skills identified
                     in this fit check. Missing resume details may not reflect
                     your full experience.
@@ -582,7 +582,7 @@ export function JobFitModal({
                     </>
                   ) : (
                     <div className="space-y-2">
-                      <p className="text-[11px] leading-5 text-slate-500">
+                      <p className="text-[11px] leading-5 text-[var(--app-muted)]">
                         Save this job and fit check first to attach the roadmap
                         to it.
                       </p>
@@ -605,7 +605,7 @@ export function JobFitModal({
                   )}
                 </section>
               )}
-              <p className="flex items-start gap-2 text-[11px] leading-5 text-slate-500">
+              <p className="flex items-start gap-2 text-[11px] leading-5 text-[var(--app-muted)]">
                 <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />
                 This assessment is based only on the provided documents. Review
                 the posting yourself; missing resume details may not reflect
@@ -624,14 +624,14 @@ export function JobFitModal({
                   <h4 className="text-sm font-semibold text-slate-100">
                     Save this role?
                   </h4>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-[var(--app-muted)]">
                     Add a few details to keep the assessment in your tracker.
                   </p>
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="fit-source" className="text-xs text-slate-300">
+                  <label htmlFor="fit-source" className="text-xs text-[var(--app-text)]">
                     Where did you find this role?{" "}
-                    <span className="text-slate-500">(optional)</span>
+                    <span className="text-[var(--app-muted)]">(optional)</span>
                   </label>
                   <select
                     id="fit-source"
@@ -639,7 +639,7 @@ export function JobFitModal({
                     onChange={(event) =>
                       setSource(event.target.value as ApplicationSource | "")
                     }
-                    className="h-10 w-full rounded-lg border border-[#2b2e3b] bg-[#090a0f] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
+                    className="h-10 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-3 text-sm text-white outline-none focus-visible:border-blue-400"
                   >
                     <option value="">Not recorded</option>
                     {APPLICATION_SOURCES.map((item) => (
@@ -651,7 +651,7 @@ export function JobFitModal({
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <label htmlFor="fit-company" className="text-xs text-slate-300">
+                    <label htmlFor="fit-company" className="text-xs text-[var(--app-text)]">
                       Company
                     </label>
                     <Input
@@ -660,11 +660,11 @@ export function JobFitModal({
                       onChange={(event) => setCompany(event.target.value)}
                       maxLength={120}
                       placeholder="e.g. Acme"
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                      className="h-10 border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label htmlFor="fit-position" className="text-xs text-slate-300">
+                    <label htmlFor="fit-position" className="text-xs text-[var(--app-text)]">
                       Job title
                     </label>
                     <Input
@@ -673,12 +673,12 @@ export function JobFitModal({
                       onChange={(event) => setPosition(event.target.value)}
                       maxLength={120}
                       placeholder="e.g. Product Designer"
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                      className="h-10 border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                     />
                   </div>
                   <div className="space-y-1.5 sm:col-span-2">
-                    <label htmlFor="fit-job-url" className="text-xs text-slate-300">
-                      Job link <span className="text-slate-500">(optional)</span>
+                    <label htmlFor="fit-job-url" className="text-xs text-[var(--app-text)]">
+                      Job link <span className="text-[var(--app-muted)]">(optional)</span>
                     </label>
                     <Input
                       id="fit-job-url"
@@ -687,12 +687,12 @@ export function JobFitModal({
                       type="url"
                       maxLength={2000}
                       placeholder="https://company.com/careers/job"
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                      className="h-10 border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label htmlFor="fit-next-action" className="text-xs text-slate-300">
-                      Next action <span className="text-slate-500">(optional)</span>
+                    <label htmlFor="fit-next-action" className="text-xs text-[var(--app-text)]">
+                      Next action <span className="text-[var(--app-muted)]">(optional)</span>
                     </label>
                     <Input
                       id="fit-next-action"
@@ -700,23 +700,23 @@ export function JobFitModal({
                       onChange={(event) => setNextAction(event.target.value)}
                       maxLength={280}
                       placeholder="e.g. Tailor resume"
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+                      className="h-10 border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label htmlFor="fit-follow-up" className="text-xs text-slate-300">
-                      Reminder date <span className="text-slate-500">(optional)</span>
+                    <label htmlFor="fit-follow-up" className="text-xs text-[var(--app-text)]">
+                      Reminder date <span className="text-[var(--app-muted)]">(optional)</span>
                     </label>
                     <Input
                       id="fit-follow-up"
                       value={followUpAt}
                       onChange={(event) => setFollowUpAt(event.target.value)}
                       type="date"
-                      className="h-10 border-[#2b2e3b] bg-[#090a0f] text-sm text-white"
+                      className="h-10 border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white"
                     />
                   </div>
               </div>
-              <p className="text-[11px] leading-5 text-slate-500">
+              <p className="text-[11px] leading-5 text-[var(--app-muted)]">
                 Saving stores this assessment and the pasted job text with the
                 application. Uploaded files and extracted resume text are not
                 stored.
@@ -759,13 +759,13 @@ export function JobFitModal({
 
           </div>
 
-          <div className="flex shrink-0 justify-end gap-2 border-t border-[#1f212d] bg-[#0d0e14] px-6 py-4">
+          <div className="flex shrink-0 justify-end gap-2 border-t border-[var(--app-border)] bg-[#0d0e14] px-6 py-4">
             <Button
               type="button"
               variant="ghost"
               onClick={() => setOpen(false)}
               disabled={loading}
-              className="text-slate-300 hover:bg-[#1f212d] hover:text-white"
+              className="text-[var(--app-text)] hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-text)]"
             >
               Close
             </Button>
@@ -798,13 +798,13 @@ function AssessmentList({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="space-y-2 rounded-lg border border-[#252836] bg-[#0b0c12] p-3">
-      <h4 className="flex items-center gap-2 text-xs font-semibold text-slate-200">
+    <div className="space-y-2 rounded-lg border border-[#252836] bg-[var(--app-surface-raised)] p-3">
+      <h4 className="flex items-center gap-2 text-xs font-semibold text-[var(--app-text)]">
         {icon}
         {title}
       </h4>
       {items.length > 0 ? (
-        <ul className="space-y-2 text-xs leading-5 text-slate-400">
+        <ul className="space-y-2 text-xs leading-5 text-[var(--app-muted)]">
           {items.map((item, index) => (
             <li key={`${index}-${item}`} className="flex gap-2">
               <span className="mt-2 size-1 shrink-0 rounded-full bg-slate-600" />
@@ -813,7 +813,7 @@ function AssessmentList({
           ))}
         </ul>
       ) : (
-        <p className="text-xs leading-5 text-slate-500">
+        <p className="text-xs leading-5 text-[var(--app-muted)]">
           No specific points identified.
         </p>
       )}
