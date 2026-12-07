@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   description:
     "Organize your job search, assess role fit, prepare application drafts, track progress, and plan your next career steps with JobHunter.",
   applicationName: "JobHunter",
+  icons: { icon: "/job-hunter-lynx-mark.svg" },
   ...(process.env.GOOGLE_SITE_VERIFICATION
     ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
     : {}),
