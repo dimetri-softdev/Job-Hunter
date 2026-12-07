@@ -227,7 +227,7 @@ export function StandaloneInterviewPractice() {
             type="button"
             variant="outline"
             onClick={startNewPractice}
-            className="gap-2 border-white/10 text-slate-200"
+            className="gap-2 border-white/10 text-[var(--app-text)]"
           >
             New practice
           </Button>
@@ -237,7 +237,7 @@ export function StandaloneInterviewPractice() {
       <div className="grid gap-5 xl:grid-cols-[minmax(18rem,0.8fr)_minmax(0,1.2fr)]">
         <form
           onSubmit={(event) => void generateQuestions(event)}
-          className="h-fit space-y-4 rounded-2xl border border-white/[0.08] bg-[#101119] p-5"
+          className="h-fit space-y-4 rounded-2xl border border-white/[0.08] bg-[var(--app-surface)] p-5"
         >
           <div className="flex items-start gap-3">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10 text-violet-200">
@@ -247,7 +247,7 @@ export function StandaloneInterviewPractice() {
               <h2 className="text-sm font-semibold text-white">
                 Set up your practice
               </h2>
-              <p className="mt-1 text-[11px] leading-5 text-slate-400">
+              <p className="mt-1 text-[11px] leading-5 text-[var(--app-muted)]">
                 Practice a role from your tracker or prepare for an opportunity
                 you have not saved yet.
               </p>
@@ -257,7 +257,7 @@ export function StandaloneInterviewPractice() {
           <div className="space-y-2">
             <label
               htmlFor="standalone-interview-role"
-              className="text-xs font-medium text-slate-300"
+              className="text-xs font-medium text-[var(--app-text)]"
             >
               Role you&apos;re targeting
             </label>
@@ -268,16 +268,16 @@ export function StandaloneInterviewPractice() {
               maxLength={160}
               required
               placeholder="e.g. Product Designer"
-              className="border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+              className="border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
             />
           </div>
 
           <div className="space-y-2">
             <label
               htmlFor="standalone-interview-company"
-              className="text-xs font-medium text-slate-300"
+              className="text-xs font-medium text-[var(--app-text)]"
             >
-              Company <span className="text-slate-500">(optional)</span>
+              Company <span className="text-[var(--app-muted)]">(optional)</span>
             </label>
             <Input
               id="standalone-interview-company"
@@ -285,17 +285,17 @@ export function StandaloneInterviewPractice() {
               onChange={(event) => setCompany(event.target.value)}
               maxLength={160}
               placeholder="Company name"
-              className="border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+              className="border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
             />
           </div>
 
           <div className="space-y-2">
             <label
               htmlFor="standalone-interview-description"
-              className="text-xs font-medium text-slate-300"
+              className="text-xs font-medium text-[var(--app-text)]"
             >
               Job description{" "}
-              <span className="text-slate-500">(optional, for tailored questions)</span>
+              <span className="text-[var(--app-muted)]">(optional, for tailored questions)</span>
             </label>
             <Textarea
               id="standalone-interview-description"
@@ -304,17 +304,17 @@ export function StandaloneInterviewPractice() {
               maxLength={12000}
               rows={7}
               placeholder="Paste the role responsibilities or requirements you want to practice against."
-              className="resize-y border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+              className="resize-y border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
             />
           </div>
 
           <div className="space-y-2">
             <label
               htmlFor="standalone-interview-outline"
-              className="text-xs font-medium text-slate-300"
+              className="text-xs font-medium text-[var(--app-text)]"
             >
               Interview outline or invitation{" "}
-              <span className="text-slate-500">(optional, for tailored practice)</span>
+              <span className="text-[var(--app-muted)]">(optional, for tailored practice)</span>
             </label>
             <Textarea
               id="standalone-interview-outline"
@@ -323,20 +323,20 @@ export function StandaloneInterviewPractice() {
               maxLength={12000}
               rows={6}
               placeholder="Paste an interview email, agenda, exercise instructions, or topics you expect. Remove private details you do not want to share."
-              className="resize-y border-[#2b2e3b] bg-[#090a0f] text-sm text-white placeholder:text-slate-500"
+              className="resize-y border-[var(--app-border)] bg-[var(--app-bg)] text-sm text-white placeholder:text-[var(--app-muted)]"
             />
           </div>
 
           <fieldset className="space-y-2">
-            <legend className="text-xs font-medium text-slate-300">
+            <legend className="text-xs font-medium text-[var(--app-text)]">
               What would you like to practice?{" "}
-              <span className="text-slate-500">(optional)</span>
+              <span className="text-[var(--app-muted)]">(optional)</span>
             </legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {availableFocusAreas.map((area) => (
                 <label
                   key={area}
-                  className="flex items-start gap-2 rounded-lg border border-white/[0.06] bg-black/10 p-2 text-[11px] leading-4 text-slate-300"
+                  className="flex items-start gap-2 rounded-lg border border-white/[0.06] bg-black/10 p-2 text-[11px] leading-4 text-[var(--app-text)]"
                 >
                   <input
                     type="checkbox"
@@ -354,14 +354,14 @@ export function StandaloneInterviewPractice() {
                 </label>
               ))}
             </div>
-            <p className="text-[10px] leading-4 text-slate-500">
+            <p className="text-[10px] leading-4 text-[var(--app-muted)]">
               Leave all unchecked to let the AI choose a balanced mix suited
               to the role and outline.
             </p>
           </fieldset>
 
           <div className="space-y-3 rounded-xl border border-violet-400/15 bg-violet-500/[0.04] p-3">
-            <label className="flex items-start gap-2 text-[11px] leading-5 text-slate-300">
+            <label className="flex items-start gap-2 text-[11px] leading-5 text-[var(--app-text)]">
               <input
                 type="checkbox"
                 checked={aiConsent}
@@ -374,7 +374,7 @@ export function StandaloneInterviewPractice() {
               the answers or exercise notes and the exercise material needed
               to review them if I request coaching.
             </label>
-            <p className="text-[10px] leading-4 text-slate-500">
+            <p className="text-[10px] leading-4 text-[var(--app-muted)]">
               No job application is required. Video is a local preview only.
               Audio/video are not uploaded by JobHunter; browser speech
               recognition may process audio through its provider.
@@ -444,14 +444,14 @@ export function StandaloneInterviewPractice() {
               }}
             />
           ) : (
-            <div className="flex min-h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-[#101119]/60 px-6 py-10 text-center">
+            <div className="flex min-h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-[var(--app-surface)]/60 px-6 py-10 text-center">
               <span className="flex size-12 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-500/[0.06] text-cyan-200">
                 <Sparkles className="size-6" aria-hidden="true" />
               </span>
               <h2 className="mt-4 text-sm font-semibold text-white">
                 Your interview room is ready when you are
               </h2>
-              <p className="mt-2 max-w-md text-xs leading-5 text-slate-400">
+              <p className="mt-2 max-w-md text-xs leading-5 text-[var(--app-muted)]">
                 Enter a role and generate a practice set. Choose voice or typed
                 answers, turn on the optional camera preview, and review a
                 coaching scorecard when you finish.
@@ -473,7 +473,7 @@ export function StandaloneInterviewPractice() {
               type="button"
               variant="outline"
               onClick={downloadSessionNotes}
-              className="gap-2 border-white/10 text-slate-200"
+              className="gap-2 border-white/10 text-[var(--app-text)]"
             >
               <Download className="size-4" aria-hidden="true" />
               Download session notes
