@@ -89,6 +89,24 @@
     --app-border: #dce3ee;
     --app-text: #172033;
     --app-muted: #596579;
+    --background: #f5f7fb;
+    --foreground: #172033;
+    --card: #ffffff;
+    --card-foreground: #172033;
+    --popover: #ffffff;
+    --popover-foreground: #172033;
+    --primary: #1d4ed8;
+    --primary-foreground: #ffffff;
+    --secondary: #e8edf5;
+    --secondary-foreground: #25324a;
+    --muted: #eef2f8;
+    --muted-foreground: #596579;
+    --accent: #e8edf5;
+    --accent-foreground: #25324a;
+    --border: #dce3ee;
+    --input: #dce3ee;
+    --ring: #2563eb;
+    --destructive: #be123c;
   }
 }
 
