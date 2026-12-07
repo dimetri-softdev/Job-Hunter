@@ -44,8 +44,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       saved === "light" || saved === "dark" || saved === "system"
         ? saved
         : "system";
-    setThemeState(initial);
-    applyTheme(initial);
+
+    // Defer hydration of the saved preference until the next browser frame.
+    // This keeps the server and first client render consistent.
+    const frame = window.requestAnimationFrame(() => {
+      setThemeState(initial);
+      applyTheme(initial);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
