@@ -107,7 +107,7 @@ export function AdminAdsPanel() {
   }
 
   return (
-    <section className="rounded-xl border border-[#1f212d] bg-[#12131a] p-5">
+    <section className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5">
       {error && (
         <p
           role="alert"
@@ -122,7 +122,7 @@ export function AdminAdsPanel() {
             <Megaphone className="size-4 text-violet-300" aria-hidden="true" />
             Advertising feature switch
           </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-400">
+          <p className="mt-2 text-sm leading-6 text-[var(--app-muted)]">
             This global switch controls Google AdSense placements on the public
             home page and signed-in workspace. It is off by default. Ads load
             only when this switch is on and the provider IDs are configured.
@@ -134,7 +134,7 @@ export function AdminAdsPanel() {
               redeploy before enabling ads.
             </p>
           )}
-          <p className="mt-3 text-xs leading-5 text-slate-500">
+          <p className="mt-3 text-xs leading-5 text-[var(--app-muted)]">
             Before enabling, verify AdSense site approval and set up the privacy
             notice and consent experience required for your audience.
           </p>
@@ -171,7 +171,7 @@ export function AdminAdsPanel() {
         className={`mt-4 inline-flex rounded-full px-3 py-1 text-xs font-medium ${
           settings?.enabled
             ? "bg-amber-400/10 text-amber-200"
-            : "bg-slate-700/50 text-slate-300"
+            : "bg-slate-700/50 text-[var(--app-text)]"
         }`}
       >
         {settings?.enabled ? "Ads are globally enabled" : "Ads are disabled"}
