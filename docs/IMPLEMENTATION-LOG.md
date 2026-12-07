@@ -57,3 +57,20 @@ Additional commits after the initial log:
 - `da00eeb`: apply theme tokens to homepage surfaces.
 
 The theme foundation and the public homepage/billing surfaces have now been migrated to semantic tokens. Other public pages and many dashboard feature components still contain fixed dark-mode colours and must be migrated before claiming full light-theme coverage.
+
+
+## Continued theme migration
+
+Additional commits:
+- `4ca344e`: theme shared dashboard page header.
+- `11a9151`: migrate project card surfaces and muted text.
+- `836147a`: migrate first-steps component.
+- `dd7ab2e`: migrate career-momentum component.
+- `ef2d30c`: migrate About page surfaces and text.
+- `0178a39`: migrate Contact page surfaces and text.
+- `6ef873b`: migrate Privacy page surfaces and text.
+- `7c20442`: migrate Guide page surfaces and text.
+- `2923300`: migrate Settings page surfaces and text.
+- `0f857ef`: migrate Dashboard page surfaces and text.
+
+This is a targeted semantic-token pass, not a guarantee that every nested component, status badge, form control or embedded widget is fully theme-aware. A visual QA pass remains required.
