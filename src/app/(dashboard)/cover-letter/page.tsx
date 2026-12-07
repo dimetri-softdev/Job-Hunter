@@ -194,7 +194,7 @@ export default function CoverLetterPage() {
             <h2 className="text-sm font-semibold text-white">
               One tailored draft, still reviewed by you
             </h2>
-            <p className="mt-1 text-xs leading-5 text-slate-400">
+            <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
               Upload your current resume, choose the company and role, and select completed roadmap work to support your story. Gemini drafts the cover letter and keeps the original resume untouched. You review, edit, and download the final version when ready.
             </p>
           </div>
@@ -205,16 +205,16 @@ export default function CoverLetterPage() {
         onSubmit={(event) => void generateDraft(event)}
         className="mx-auto max-w-4xl space-y-5"
       >
-        <section className="space-y-4 rounded-xl border border-[#1f212d] bg-[#12131a] p-5 sm:p-6">
+        <section className="space-y-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5 sm:p-6">
           <div>
             <h2 className="text-sm font-semibold text-white">Choose the role and evidence</h2>
-            <p className="mt-1 text-xs leading-5 text-slate-500">
+            <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
               Use a text-based PDF or DOCX resume and select the completed projects that best support the role.
             </p>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
-            <label className="space-y-2 text-sm text-slate-300">
+            <label className="space-y-2 text-sm text-[var(--app-text)]">
               <span>Company</span>
               <input
                 value={companyName}
@@ -223,7 +223,7 @@ export default function CoverLetterPage() {
                 placeholder="Acme Studio"
               />
             </label>
-            <label className="space-y-2 text-sm text-slate-300">
+            <label className="space-y-2 text-sm text-[var(--app-text)]">
               <span>Target role</span>
               <input
                 value={targetRole}
@@ -234,17 +234,17 @@ export default function CoverLetterPage() {
             </label>
           </div>
 
-          <label className="flex flex-col gap-2 text-sm text-slate-300">
+          <label className="flex flex-col gap-2 text-sm text-[var(--app-text)]">
             <span>Resume upload</span>
             <input
               type="file"
               accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
               onChange={(event) => setResumeFile(event.target.files?.[0] ?? null)}
-              className="block w-full text-sm text-slate-300 file:mr-4 file:rounded-md file:border-0 file:bg-blue-600 file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-blue-500"
+              className="block w-full text-sm text-[var(--app-text)] file:mr-4 file:rounded-md file:border-0 file:bg-blue-600 file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-blue-500"
             />
           </label>
 
-          <label className="flex items-center gap-3 rounded-lg border border-[#252836] bg-[#0e0f16] p-3 text-sm text-slate-300">
+          <label className="flex items-center gap-3 rounded-lg border border-[#252836] bg-[#0e0f16] p-3 text-sm text-[var(--app-text)]">
             <input
               type="checkbox"
               checked={consent}
@@ -255,7 +255,7 @@ export default function CoverLetterPage() {
           </label>
 
           {loadingRoadmaps ? (
-            <div className="flex items-center gap-2 text-xs text-slate-400">
+            <div className="flex items-center gap-2 text-xs text-[var(--app-muted)]">
               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
               Loading your roadmaps...
             </div>
@@ -264,7 +264,7 @@ export default function CoverLetterPage() {
               {roadmapError}
             </p>
           ) : eligibleProjects.length === 0 ? (
-            <p className="rounded-lg border border-[#252836] bg-[#0e0f16] p-4 text-xs leading-5 text-slate-400">
+            <p className="rounded-lg border border-[#252836] bg-[#0e0f16] p-4 text-xs leading-5 text-[var(--app-muted)]">
               No completed roadmap tasks yet. Complete a project task, then generate a tailored cover letter.
             </p>
           ) : (
@@ -292,7 +292,7 @@ export default function CoverLetterPage() {
                       <span className="block text-sm font-medium text-white">
                         {project.title}
                       </span>
-                      <span className="mt-1 block text-xs text-slate-400">
+                      <span className="mt-1 block text-xs text-[var(--app-muted)]">
                         {project.roadmapTitle}
                       </span>
                     </span>
@@ -326,11 +326,11 @@ export default function CoverLetterPage() {
         </section>
       </form>
 
-      <section className="mx-auto max-w-4xl space-y-4 rounded-xl border border-[#1f212d] bg-[#12131a] p-5 sm:p-6">
+      <section className="mx-auto max-w-4xl space-y-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-semibold text-white">Preview and edit</h2>
-            <p className="mt-1 text-xs leading-5 text-slate-500">
+            <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
               Review the draft, make edits, and export the final version.
             </p>
           </div>
@@ -376,7 +376,7 @@ export default function CoverLetterPage() {
           {coverLetter ? (
             <div className="whitespace-pre-wrap">{coverLetter}</div>
           ) : (
-            <p className="text-slate-500">
+            <p className="text-[var(--app-muted)]">
               Your generated cover letter will appear here for review and download.
             </p>
           )}
@@ -384,10 +384,10 @@ export default function CoverLetterPage() {
 
         {draft?.revisionNotes?.length ? (
           <div className="rounded-xl border border-[#252836] bg-[#0e0f16] p-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--app-muted)]">
               Quick checks
             </h3>
-            <ul className="mt-3 space-y-2 text-sm text-slate-300">
+            <ul className="mt-3 space-y-2 text-sm text-[var(--app-text)]">
               {draft.revisionNotes.map((note) => (
                 <li key={note} className="flex gap-2">
                   <span className="mt-1.5 size-1.5 rounded-full bg-blue-400" aria-hidden="true" />
