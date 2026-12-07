@@ -17,21 +17,21 @@ export function SavedRoadmaps({
   onSelect,
 }: SavedRoadmapsProps) {
   return (
-    <div className="bg-[#12131a] border border-[#1f212d] rounded-2xl p-5 space-y-4">
-      <div className="flex justify-between items-center pb-2 border-b border-[#1f212d]">
+    <div className="bg-[var(--app-surface-raised)] border border-[var(--app-border)] rounded-2xl p-5 space-y-4">
+      <div className="flex justify-between items-center pb-2 border-b border-[var(--app-border)]">
         <div>
           <h3 className="font-semibold text-white text-sm">Saved roadmaps</h3>
-          <p className="mt-1 text-[11px] leading-4 text-slate-500">
+          <p className="mt-1 text-[11px] leading-4 text-[var(--app-muted)]">
             Select one to view its projects and tasks on your dashboard.
           </p>
         </div>
-        <span className="text-xs bg-[#1f212d] text-slate-400 px-2 py-0.5 rounded-full font-mono">
+        <span className="text-xs bg-[#1f212d] text-[var(--app-muted)] px-2 py-0.5 rounded-full font-mono">
           {roadmaps.length}
         </span>
       </div>
 
       {roadmaps.length === 0 ? (
-        <p className="py-5 text-center text-xs text-slate-500">
+        <p className="py-5 text-center text-xs text-[var(--app-muted)]">
           No saved roadmaps yet.
         </p>
       ) : (
@@ -53,14 +53,14 @@ export function SavedRoadmaps({
                 className={`w-full rounded-xl border p-3.5 text-left transition-all ${
                   isActive
                     ? "border-blue-500/50 bg-[#181a24] shadow-lg shadow-blue-500/5"
-                    : "border-[#1f212d] bg-[#090a0f] hover:border-slate-700 hover:bg-[#0e0f17]"
+                    : "border-[var(--app-border)] bg-[var(--app-bg)] hover:border-slate-700 hover:bg-[#0e0f17]"
                 }`}
               >
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <h4 className="truncate text-xs font-semibold text-slate-100">
                     {item.title}
                   </h4>
-                  <span className="shrink-0 text-[10px] text-slate-400 font-mono">
+                  <span className="shrink-0 text-[10px] text-[var(--app-muted)] font-mono">
                     {new Date(item.createdAt).toLocaleDateString(undefined, {
                       month: "short",
                       year: "numeric",
@@ -74,7 +74,7 @@ export function SavedRoadmaps({
                       style={{ width: `${progress}%` }}
                     />
                   </div>
-                  <span className="w-7 text-right text-[10px] text-slate-400 font-mono">
+                  <span className="w-7 text-right text-[10px] text-[var(--app-muted)] font-mono">
                     {progress}%
                   </span>
                 </div>
