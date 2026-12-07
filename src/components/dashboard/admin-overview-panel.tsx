@@ -194,7 +194,7 @@ export function AdminOverviewPanel() {
         </p>
       )}
       {loading && !overview ? (
-        <p className="py-8 text-sm text-slate-400">Loading admin overview…</p>
+        <p className="py-8 text-sm text-[var(--app-muted)]">Loading admin overview…</p>
       ) : overview ? (
         <>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -225,13 +225,13 @@ export function AdminOverviewPanel() {
           </div>
 
           <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
-            <section className="rounded-xl border border-[#1f212d] bg-[#12131a] p-5">
+            <section className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h2 className="text-sm font-semibold text-white">
                     Account growth
                   </h2>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-[var(--app-muted)]">
                     New accounts per day · last 30 days
                   </p>
                 </div>
@@ -263,9 +263,9 @@ export function AdminOverviewPanel() {
               </div>
             </section>
 
-            <section className="rounded-xl border border-[#1f212d] bg-[#12131a] p-5">
+            <section className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5">
               <h2 className="text-sm font-semibold text-white">Billing operations</h2>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-[var(--app-muted)]">
                 Read-only status from the billing service
               </p>
               {billingError && (
@@ -301,7 +301,7 @@ export function AdminOverviewPanel() {
                   value={estimatedMrr === null ? "Unavailable" : formatCurrency(estimatedMrr)}
                 />
               </dl>
-              <p className="mt-4 border-t border-[#1f212d] pt-3 text-[11px] leading-5 text-slate-500">
+              <p className="mt-4 border-t border-[var(--app-border)] pt-3 text-[11px] leading-5 text-[var(--app-muted)]">
                 MRR is an estimate from active live PayFast plans; annual plans
                 are divided by 12. Sandbox records are excluded. It is not a
                 payment ledger and excludes refunds, fees, discounts, and failed
@@ -311,7 +311,7 @@ export function AdminOverviewPanel() {
           </div>
 
           <div className="grid gap-4 xl:grid-cols-2">
-            <section className="rounded-xl border border-[#1f212d] bg-[#12131a] p-5">
+            <section className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5">
               <h2 className="text-sm font-semibold text-white">
                 Subscription status
               </h2>
@@ -320,18 +320,18 @@ export function AdminOverviewPanel() {
                   overview.subscriptionsByStatus.map((row) => (
                     <div
                       key={row.status}
-                      className="flex items-center justify-between rounded-lg border border-[#252735] px-3 py-2"
+                      className="flex items-center justify-between rounded-lg border border-[var(--app-border)] px-3 py-2"
                     >
-                      <span className="text-xs text-slate-400">{label(row.status)}</span>
+                      <span className="text-xs text-[var(--app-muted)]">{label(row.status)}</span>
                       <span className="text-sm font-semibold text-white">{row.count}</span>
                     </div>
                   ))
                 ) : (
-                  <p className="text-xs text-slate-500">No subscriptions recorded.</p>
+                  <p className="text-xs text-[var(--app-muted)]">No subscriptions recorded.</p>
                 )}
               </div>
             </section>
-            <section className="rounded-xl border border-[#1f212d] bg-[#12131a] p-5">
+            <section className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5">
               <h2 className="text-sm font-semibold text-white">Recent admin actions</h2>
               {overview.recentAdminActions.length ? (
                 <ul className="mt-3 divide-y divide-[#1f212d]">
@@ -341,10 +341,10 @@ export function AdminOverviewPanel() {
                       className="flex flex-wrap items-start justify-between gap-2 py-3 first:pt-0 last:pb-0"
                     >
                       <div>
-                        <p className="text-xs font-medium text-slate-200">
+                        <p className="text-xs font-medium text-[var(--app-text)]">
                           {label(action.action)}
                         </p>
-                        <p className="mt-1 text-[11px] text-slate-500">
+                        <p className="mt-1 text-[11px] text-[var(--app-muted)]">
                           {action.actorEmail}
                           {action.subjectUserId
                             ? ` · account ${action.subjectUserId.slice(0, 8)}…`
@@ -358,7 +358,7 @@ export function AdminOverviewPanel() {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-3 text-xs text-slate-500">No admin actions recorded.</p>
+                <p className="mt-3 text-xs text-[var(--app-muted)]">No admin actions recorded.</p>
               )}
             </section>
           </div>
@@ -383,13 +383,13 @@ function OverviewStat({
   detail: string;
 }) {
   return (
-    <article className="rounded-xl border border-[#1f212d] bg-[#12131a] p-4">
+    <article className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-4">
       <div className="flex items-center gap-2 text-violet-300">
         {icon}
-        <p className="text-xs font-medium text-slate-400">{label}</p>
+        <p className="text-xs font-medium text-[var(--app-muted)]">{label}</p>
       </div>
       <p className="mt-3 text-2xl font-semibold text-white">{value}</p>
-      <p className="mt-1 text-[11px] text-slate-500">{detail}</p>
+      <p className="mt-1 text-[11px] text-[var(--app-muted)]">{detail}</p>
     </article>
   );
 }
@@ -397,8 +397,8 @@ function OverviewStat({
 function BillingRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-start justify-between gap-3">
-      <dt className="text-xs text-slate-500">{label}</dt>
-      <dd className="text-right text-xs font-medium text-slate-200">{value}</dd>
+      <dt className="text-xs text-[var(--app-muted)]">{label}</dt>
+      <dd className="text-right text-xs font-medium text-[var(--app-text)]">{value}</dd>
     </div>
   );
 }
