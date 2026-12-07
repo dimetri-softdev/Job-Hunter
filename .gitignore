@@ -29,6 +29,19 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+hs_err_pid*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local development databases (never commit real user data)
+/dev.db
+*.sqlite
+*.sqlite3
 
 # env files (can opt-in for committing if needed)
 .env*
