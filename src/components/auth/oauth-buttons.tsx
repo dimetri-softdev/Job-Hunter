@@ -72,7 +72,7 @@ export function OAuthButtons({
           disabled={disabled || loadingProvider !== null}
           onClick={() => handleOAuthSignIn(id)}
           aria-label={`${label} ${mode === "login" ? "sign-in" : "sign-up"}`}
-          className="flex h-11 items-center justify-center gap-2 rounded-lg border border-[#2b2e3b] bg-[#12131a] px-4 text-sm font-medium text-slate-200 transition hover:border-blue-500/60 hover:bg-[#171923] disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex h-11 items-center justify-center gap-2 rounded-lg border border-[var(--app-border)] bg-[var(--app-surface-raised)] px-4 text-sm font-medium text-[var(--app-text)] transition hover:border-blue-500/60 hover:bg-[var(--app-surface)] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Icon className="size-4" aria-hidden="true" />
           {loadingProvider === id ? "Connecting..." : label}
