@@ -357,7 +357,7 @@ export function AssistantChat({
                 Here to help
               </span>
             </div>
-            <p className="mt-0.5 text-xs text-slate-300">
+            <p className="mt-0.5 text-xs text-[var(--app-text)]">
               {activeMode === "career"
                 ? "Career guidance and help using JobHunter"
                 : "Friendly help using JobHunter"}
@@ -369,14 +369,14 @@ export function AssistantChat({
               onClick={clearConversation}
               aria-label="Clear conversation and start a new chat"
               title="Start a new chat"
-              className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-slate-300 transition hover:border-white/30 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-[var(--app-text)] transition hover:border-white/30 hover:bg-white/10 hover:text-[var(--app-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
             >
               <RotateCcw className="size-4" aria-hidden="true" />
             </button>
           )}
         </div>
         <div className="mt-4 flex items-center justify-between gap-3">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--app-muted)]">
             Choose what you need
           </span>
           <div
@@ -392,7 +392,7 @@ export function AssistantChat({
               className={`inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-medium transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:opacity-45 ${
                 activeMode === "career"
                   ? "bg-blue-500/25 text-blue-100 shadow-sm ring-1 ring-blue-300/25"
-                  : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                  : "text-[var(--app-text)] hover:bg-white/[0.06] hover:text-[var(--app-text)]"
               }`}
             >
               <BriefcaseBusiness className="size-3.5" aria-hidden="true" />
@@ -411,7 +411,7 @@ export function AssistantChat({
               className={`inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-medium transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-300 ${
                 activeMode === "product"
                   ? "bg-blue-500/25 text-blue-100 shadow-sm ring-1 ring-blue-300/25"
-                  : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                  : "text-[var(--app-text)] hover:bg-white/[0.06] hover:text-[var(--app-text)]"
               } disabled:cursor-not-allowed disabled:opacity-45`}
             >
               <CircleHelp className="size-3.5" aria-hidden="true" />
@@ -436,13 +436,13 @@ export function AssistantChat({
                   ? "What would you like help with?"
                   : "What would you like help with?"}
               </p>
-              <p className="mt-1.5 text-xs leading-5 text-slate-300">
+              <p className="mt-1.5 text-xs leading-5 text-[var(--app-text)]">
                 {activeMode === "career"
                   ? "Ask about JobHunter or your career, or choose a prompt to get started."
                   : "Get help navigating the website, using a feature, or troubleshooting a problem."}
               </p>
               {!user && (
-                <p className="mt-3 text-xs text-slate-300">
+                <p className="mt-3 text-xs text-[var(--app-text)]">
                   <Link
                     href="/login"
                     className="font-semibold text-blue-300 underline decoration-blue-300/40 underline-offset-4 hover:text-blue-200"
@@ -454,7 +454,7 @@ export function AssistantChat({
               )}
             </div>
             <div className="mx-auto w-full max-w-md">
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[var(--app-muted)]">
                 Try asking
               </p>
               <div className="grid gap-2 sm:grid-cols-2">
@@ -463,7 +463,7 @@ export function AssistantChat({
                     key={prompt}
                     type="button"
                     onClick={() => setInput(prompt)}
-                    className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2.5 text-left text-xs leading-5 text-slate-200 transition hover:border-blue-300/30 hover:bg-blue-400/[0.09] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
+                    className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2.5 text-left text-xs leading-5 text-[var(--app-text)] transition hover:border-blue-300/30 hover:bg-blue-400/[0.09] hover:text-[var(--app-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
                   >
                     {prompt}
                   </button>
@@ -481,7 +481,7 @@ export function AssistantChat({
                   : "self-start rounded-bl-md border border-white/15 bg-slate-800/80 text-slate-100 shadow-black/20"
               }`}
             >
-              <span className="mb-1 block text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-300/80">
+              <span className="mb-1 block text-[9px] font-semibold uppercase tracking-[0.14em] text-[var(--app-text)]/80">
                 {item.role === "user" ? "You" : "JobHunter assistant"}
               </span>
               {item.content}
@@ -489,7 +489,7 @@ export function AssistantChat({
           ))
         )}
         {sending && (
-          <div className="flex items-center gap-2 self-start rounded-2xl rounded-bl-md border border-white/15 bg-slate-800/80 px-4 py-3 text-xs text-slate-200">
+          <div className="flex items-center gap-2 self-start rounded-2xl rounded-bl-md border border-white/15 bg-slate-800/80 px-4 py-3 text-xs text-[var(--app-text)]">
             <Loader2 className="size-4 animate-spin text-blue-300" aria-hidden="true" />
             Putting together a helpful reply…
           </div>
@@ -506,7 +506,7 @@ export function AssistantChat({
           <div className="space-y-2 rounded-xl border border-white/10 bg-slate-900/75 p-3 shadow-inner shadow-white/[0.03]">
             {user && (
               <>
-                <label className="flex items-center gap-2 text-xs text-slate-300">
+                <label className="flex items-center gap-2 text-xs text-[var(--app-text)]">
                   <input
                     type="checkbox"
                     checked={includeProfile}
@@ -517,7 +517,7 @@ export function AssistantChat({
                   />
                   Include my saved career profile in this message
                 </label>
-                <label className="flex items-center gap-2 text-xs text-slate-300">
+                <label className="flex items-center gap-2 text-xs text-[var(--app-text)]">
                   <input
                     type="checkbox"
                     checked={includeApplication}
@@ -532,7 +532,7 @@ export function AssistantChat({
                   Include one saved application
                 </label>
                 {pendingContextPermission && (
-                  <div className="rounded-lg border border-amber-200/20 bg-amber-300/[0.06] p-3 text-xs leading-5 text-slate-200">
+                  <div className="rounded-lg border border-amber-200/20 bg-amber-300/[0.06] p-3 text-xs leading-5 text-[var(--app-text)]">
                     <p className="font-semibold text-amber-100">
                       Allow saved information for the assistant?
                     </p>
@@ -555,7 +555,7 @@ export function AssistantChat({
                       <button
                         type="button"
                         onClick={() => setPendingContextPermission(null)}
-                        className="rounded-lg border border-white/15 px-3 py-1.5 text-slate-200 hover:bg-white/[0.06]"
+                        className="rounded-lg border border-white/15 px-3 py-1.5 text-[var(--app-text)] hover:bg-white/[0.06]"
                       >
                         Not now
                       </button>
@@ -568,7 +568,7 @@ export function AssistantChat({
                     <button
                       type="button"
                       onClick={revokeSavedContextConsent}
-                      className="underline underline-offset-2 hover:text-white"
+                      className="underline underline-offset-2 hover:text-[var(--app-text)]"
                     >
                       Turn off
                     </button>
@@ -578,7 +578,7 @@ export function AssistantChat({
                   <div className="space-y-1">
                     <label
                       htmlFor="assistant-application"
-                      className="text-xs text-slate-400"
+                      className="text-xs text-[var(--app-muted)]"
                     >
                       Choose application
                     </label>
@@ -606,7 +606,7 @@ export function AssistantChat({
             )}
             <label
               htmlFor="assistant-context"
-              className="block text-xs text-slate-400"
+              className="block text-xs text-[var(--app-muted)]"
             >
               Optional context for this message (not saved by JobHunter)
             </label>
@@ -617,10 +617,10 @@ export function AssistantChat({
               maxLength={6000}
               rows={compact ? 2 : 3}
               placeholder="You can paste relevant experience or a resume excerpt here."
-              className="w-full resize-y rounded-xl border border-white/15 bg-slate-950/80 px-3 py-2.5 text-xs text-white outline-none placeholder:text-slate-400 focus-visible:border-blue-300/60 focus-visible:ring-2 focus-visible:ring-blue-400/20"
+              className="w-full resize-y rounded-xl border border-white/15 bg-slate-950/80 px-3 py-2.5 text-xs text-white outline-none placeholder:text-[var(--app-muted)] focus-visible:border-blue-300/60 focus-visible:ring-2 focus-visible:ring-blue-400/20"
             />
             {!user && (
-              <p className="text-[11px] leading-4 text-slate-500">
+              <p className="text-[11px] leading-4 text-[var(--app-muted)]">
                 Public chats can use text you provide here, but can’t access saved account data.
               </p>
             )}
@@ -642,13 +642,13 @@ export function AssistantChat({
             />
           )}
           {attachedFile && (
-            <div className="mb-2 flex items-center gap-2 rounded-lg border border-blue-200/15 bg-blue-400/[0.07] px-3 py-2 text-xs text-slate-200">
+            <div className="mb-2 flex items-center gap-2 rounded-lg border border-blue-200/15 bg-blue-400/[0.07] px-3 py-2 text-xs text-[var(--app-text)]">
               <FileText
                 className="size-4 shrink-0 text-blue-200"
                 aria-hidden="true"
               />
               <span className="min-w-0 flex-1 truncate">{attachedFile.name}</span>
-              <span className="shrink-0 text-slate-400">
+              <span className="shrink-0 text-[var(--app-muted)]">
                 {(attachedFile.size / (1024 * 1024)).toFixed(1)} MB
               </span>
               <button
@@ -660,7 +660,7 @@ export function AssistantChat({
                   setFileError(null);
                   if (fileInputRef.current) fileInputRef.current.value = "";
                 }}
-                className="rounded p-1 text-slate-400 hover:bg-white/10 hover:text-white"
+                className="rounded p-1 text-[var(--app-muted)] hover:bg-white/10 hover:text-[var(--app-text)]"
               >
                 <X className="size-3.5" aria-hidden="true" />
               </button>
@@ -677,7 +677,7 @@ export function AssistantChat({
                 : "Ask a question about JobHunter…"
             }
             aria-label="Your message"
-            className="w-full resize-y border-0 bg-transparent px-2 py-1.5 text-sm leading-6 text-white outline-none placeholder:text-slate-400 focus-visible:ring-0"
+            className="w-full resize-y border-0 bg-transparent px-2 py-1.5 text-sm leading-6 text-white outline-none placeholder:text-[var(--app-muted)] focus-visible:ring-0"
           />
           <div className="flex items-center justify-between gap-2 px-2 pb-1 pt-1">
             <div className="flex items-center gap-2">
@@ -687,12 +687,12 @@ export function AssistantChat({
                   aria-label="Attach a document"
                   title="Attach a PDF, DOCX, or TXT document (max 5 MB)"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex size-8 items-center justify-center rounded-lg border border-white/10 text-slate-300 hover:border-blue-300/30 hover:bg-blue-400/[0.08] hover:text-white"
+                  className="inline-flex size-8 items-center justify-center rounded-lg border border-white/10 text-[var(--app-text)] hover:border-blue-300/30 hover:bg-blue-400/[0.08] hover:text-[var(--app-text)]"
                 >
                   <Paperclip className="size-4" aria-hidden="true" />
                 </button>
               )}
-              <span className="text-[10px] text-slate-500">
+              <span className="text-[10px] text-[var(--app-muted)]">
                 {input.length.toLocaleString()} / 2,000
               </span>
             </div>
@@ -707,7 +707,7 @@ export function AssistantChat({
                   includeApplication &&
                   !selectedApplicationId)
               }
-              className="inline-flex h-9 shrink-0 items-center gap-2 rounded-xl bg-blue-500 px-4 text-xs font-semibold text-white shadow-md shadow-blue-950/40 transition hover:bg-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400 disabled:shadow-none"
+              className="inline-flex h-9 shrink-0 items-center gap-2 rounded-xl bg-blue-500 px-4 text-xs font-semibold text-white shadow-md shadow-blue-950/40 transition hover:bg-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-[var(--app-muted)] disabled:shadow-none"
             >
               {sending ? "Sending" : "Send message"}
               {sending ? (
@@ -719,7 +719,7 @@ export function AssistantChat({
           </div>
         </div>
         {attachedFile && (
-          <p className="text-[11px] leading-4 text-slate-400">
+          <p className="text-[11px] leading-4 text-[var(--app-muted)]">
             PDF, DOCX, or TXT · 5 MB max · not stored by JobHunter. Scanned
             image-only PDFs are not supported.
           </p>
@@ -728,7 +728,7 @@ export function AssistantChat({
           <div
             role="group"
             aria-label="Confirm document sharing"
-            className="rounded-xl border border-amber-200/20 bg-amber-300/[0.06] p-3 text-xs leading-5 text-slate-200"
+            className="rounded-xl border border-amber-200/20 bg-amber-300/[0.06] p-3 text-xs leading-5 text-[var(--app-text)]"
           >
             <p className="font-semibold text-amber-100">
               Send “{attachedFile.name}” to the AI provider for analysis?
@@ -749,14 +749,14 @@ export function AssistantChat({
               <button
                 type="button"
                 onClick={() => setConfirmDocument(false)}
-                className="rounded-lg border border-white/15 px-3 py-1.5 text-slate-200 hover:bg-white/[0.06]"
+                className="rounded-lg border border-white/15 px-3 py-1.5 text-[var(--app-text)] hover:bg-white/[0.06]"
               >
                 Cancel
               </button>
             </div>
           </div>
         )}
-        <p className="text-[11px] leading-4 text-slate-400">
+        <p className="text-[11px] leading-4 text-[var(--app-muted)]">
           Your message, recent chat history, and the JobHunter page you’re on are
           processed by our AI provider. Don’t include passwords, verification
           codes, or financial account details.{" "}
@@ -778,7 +778,7 @@ export function AssistantChat({
           </p>
         )}
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <p className="flex items-center gap-1.5 text-[10px] text-slate-400">
+          <p className="flex items-center gap-1.5 text-[10px] text-[var(--app-muted)]">
             <ShieldCheck className="size-3.5" aria-hidden="true" />
             {user
               ? "Daily assistant usage limit applies."
