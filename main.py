@@ -429,17 +429,6 @@ FEATURE_LABELS = {
 
 PAYFAST_SETTINGS = PayFastSettings.from_environment(os.environ)
 
-app.include_router(
-    create_payfast_router(
-        db,
-        get_current_user,
-        PAYFAST_SETTINGS,
-        BILLING_PRICES,
-        PLAN_ORDER,
-    )
-)
-
-
 
 async def enforce_api_rate_limit(
     scope: str,
@@ -531,6 +520,18 @@ async def enforce_feedback_rate_limit(
     )
 
 
+async def enforce_billing_rate_limit(
+    request: Request,
+    user_id: str = Depends(get_current_user),
+) -> None:
+    await enforce_api_rate_limit(
+        "billing_actions",
+        user_id,
+        BILLING_ACTION_REQUEST_LIMIT,
+        BILLING_ACTION_WINDOW_SECONDS,
+    )
+
+
 async def enforce_public_assistant_rate_limit(request: Request) -> None:
     client_ip = request.client.host if request.client else "unknown"
     await enforce_api_rate_limit(
@@ -542,6 +543,17 @@ async def enforce_public_assistant_rate_limit(request: Request) -> None:
 
 
 app.include_router(create_feedback_router(db, get_current_user, enforce_feedback_rate_limit))
+app.include_router(
+    create_payfast_router(
+        db,
+        get_current_user,
+        PAYFAST_SETTINGS,
+        BILLING_PRICES,
+        PLAN_ORDER,
+    )
+)
+
+
 async def billing_is_enabled() -> bool:
     rows = await db.query_raw(
         'SELECT "enabled" FROM "BillingConfiguration" WHERE "id" = $1',
@@ -1466,6 +1478,8 @@ AI_UPLOAD_REQUEST_LIMIT = 3
 AI_UPLOAD_WINDOW_SECONDS = 600
 FEEDBACK_REQUEST_LIMIT = 3
 FEEDBACK_WINDOW_SECONDS = 3600
+BILLING_ACTION_REQUEST_LIMIT = 10
+BILLING_ACTION_WINDOW_SECONDS = 3600
 RATE_LIMIT_CLEANUP_COUNTER = 0
 MAX_ASSISTANT_DOCUMENT_BYTES = 5 * 1024 * 1024
 MAX_ASSISTANT_DOCUMENT_TEXT = 12000
