@@ -343,7 +343,6 @@ app.include_router(
 app.include_router(create_application_profiles_router(db, get_current_user))
 app.include_router(create_profiles_router(db, get_current_user))
 app.include_router(create_roadmaps_router(db, get_current_user))
-app.include_router(create_feedback_router(db, get_current_user, enforce_feedback_rate_limit))
 
 BILLING_PLANS = {
     "basic": {
@@ -542,6 +541,7 @@ async def enforce_public_assistant_rate_limit(request: Request) -> None:
     )
 
 
+app.include_router(create_feedback_router(db, get_current_user, enforce_feedback_rate_limit))
 async def billing_is_enabled() -> bool:
     rows = await db.query_raw(
         'SELECT "enabled" FROM "BillingConfiguration" WHERE "id" = $1',
