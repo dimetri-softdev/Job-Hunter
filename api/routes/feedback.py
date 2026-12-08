@@ -1,7 +1,7 @@
 import json
 import uuid
 from collections.abc import Awaitable, Callable
-from typing import Any
+from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -11,10 +11,14 @@ from api.schemas.feedback import PeerFeedbackRequest
 def create_feedback_router(
     db: Any,
     get_current_user: Callable[..., Awaitable[str]],
+    rate_limit_dependency: Optional[Callable[..., Awaitable[None]]] = None,
 ) -> APIRouter:
     router = APIRouter()
 
-    @router.post("/api/v1/feedback")
+    @router.post(
+        "/api/v1/feedback",
+        dependencies=[Depends(rate_limit_dependency)] if rate_limit_dependency else [],
+    )
     async def submit_peer_feedback(
         payload: PeerFeedbackRequest,
         user_id: str = Depends(get_current_user),
