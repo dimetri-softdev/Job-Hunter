@@ -33,6 +33,12 @@ class RateLimitDatabase:
             raise AssertionError("Rate limit must use one atomic PostgreSQL upsert.")
 
 
+class FrozenDateTime(datetime):
+    @classmethod
+    def now(cls, tz=None):
+        return cls(2026, 12, 8, 12, 0, 20, tzinfo=tz)
+
+
 class ApiRateLimitTests(unittest.TestCase):
     def setUp(self):
         self.database = RateLimitDatabase()
@@ -75,9 +81,7 @@ class ApiRateLimitTests(unittest.TestCase):
         self.assertNotIn("sensitive-user-id", stored_key_hash)
 
     def test_counter_uses_a_fixed_utc_window(self):
-        with patch.object(main, "datetime") as mocked_datetime:
-            mocked_datetime.now.return_value = datetime(2026, 12, 8, 12, 0, 20, tzinfo=timezone.utc)
-            mocked_datetime.fromtimestamp.side_effect = datetime.fromtimestamp
+        with patch.object(main, "datetime", FrozenDateTime):
             asyncio.run(main.enforce_api_rate_limit("ai", "user-1", 2, 60))
 
         bucket_start = next(iter(self.database.buckets))[2]
