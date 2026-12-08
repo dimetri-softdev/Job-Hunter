@@ -281,3 +281,16 @@ model BillingAuditLog {
 
   @@index([subjectUserId, createdAt])
 }
+
+model ApiRateLimitBucket {
+  id           String   @id
+  scope        String
+  keyHash      String
+  windowStart  DateTime
+  requestCount Int      @default(1)
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  @@unique([scope, keyHash, windowStart])
+  @@index([expiresAt])
+}
