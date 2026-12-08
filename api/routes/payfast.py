@@ -353,6 +353,7 @@ def create_payfast_router(
     settings: PayFastSettings,
     prices: dict[str, dict[str, Decimal]],
     plan_order: Optional[dict[str, int]] = None,
+    rate_limit_dependency: Optional[Callable[..., Awaitable[None]]] = None,
 ) -> APIRouter:
     router = APIRouter()
     ranks = plan_order or {
@@ -360,7 +361,7 @@ def create_payfast_router(
         **{plan: index + 1 for index, plan in enumerate(prices)},
     }
 
-    @router.post("/api/v1/billing/checkout")
+    @router.post("/api/v1/billing/checkout", dependencies=[Depends(rate_limit_dependency)] if rate_limit_dependency else [])
     async def create_checkout(
         payload: SubscriptionCheckoutRequest,
         user_id: str = Depends(get_current_user),
@@ -539,7 +540,7 @@ def create_payfast_router(
             "mode": settings.mode,
         }
 
-    @router.post("/api/v1/billing/payfast/change")
+    @router.post("/api/v1/billing/payfast/change", dependencies=[Depends(rate_limit_dependency)] if rate_limit_dependency else [])
     async def schedule_downgrade(
         payload: SubscriptionChangeRequest,
         user_id: str = Depends(get_current_user),
@@ -638,7 +639,7 @@ def create_payfast_router(
             "currentPeriodEnd": period_end.isoformat(),
         }
 
-    @router.delete("/api/v1/billing/payfast/change")
+    @router.delete("/api/v1/billing/payfast/change", dependencies=[Depends(rate_limit_dependency)] if rate_limit_dependency else [])
     async def undo_scheduled_downgrade(
         user_id: str = Depends(get_current_user),
     ):
@@ -688,7 +689,7 @@ def create_payfast_router(
 
         return {"cancelAtPeriodEnd": False, "scheduledPlan": None}
 
-    @router.post("/api/v1/billing/payfast/cancel")
+    @router.post("/api/v1/billing/payfast/cancel", dependencies=[Depends(rate_limit_dependency)] if rate_limit_dependency else [])
     async def request_period_end_cancellation(
         user_id: str = Depends(get_current_user),
     ):
@@ -759,7 +760,7 @@ def create_payfast_router(
             "currentPeriodEnd": period_end.isoformat(),
         }
 
-    @router.delete("/api/v1/billing/payfast/cancel")
+    @router.delete("/api/v1/billing/payfast/cancel", dependencies=[Depends(rate_limit_dependency)] if rate_limit_dependency else [])
     async def undo_period_end_cancellation(
         user_id: str = Depends(get_current_user),
     ):
