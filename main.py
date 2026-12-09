@@ -550,6 +550,7 @@ app.include_router(
         PAYFAST_SETTINGS,
         BILLING_PRICES,
         PLAN_ORDER,
+        enforce_billing_rate_limit,
     )
 )
 
