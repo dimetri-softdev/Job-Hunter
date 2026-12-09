@@ -27,6 +27,7 @@ load_dotenv()
 from fastapi import FastAPI, HTTPException, Depends, Header, Request, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 from prisma import Prisma
 from groq import BadRequestError, Groq
 from pypdf import PdfReader
@@ -1340,7 +1341,8 @@ async def generate_extension_autofill_suggestions(
     """
 
     try:
-        completion = gemini_generate_with_retry(
+        completion = await run_in_threadpool(
+            gemini_generate_with_retry,
             contents=[prompt],
             config=genai_types.GenerateContentConfig(
                 system_instruction=(
@@ -2327,7 +2329,8 @@ async def match_job_fit(
                 genai_types.Part.from_bytes(data=job_image_bytes, mime_type=job_image_mime),
             ])
 
-        completion = gemini_generate_with_retry(
+        completion = await run_in_threadpool(
+            gemini_generate_with_retry,
             contents=content,
             config=genai_types.GenerateContentConfig(
                 system_instruction="You are a cautious career-fit analyst. Compare only job-related evidence and always return valid JSON.",
@@ -2577,7 +2580,8 @@ async def generate_resume_roadmap_update(
     """
 
     try:
-        completion = gemini_generate_with_retry(
+        completion = await run_in_threadpool(
+            gemini_generate_with_retry,
             contents=[prompt],
             config=genai_types.GenerateContentConfig(
                 system_instruction=(
@@ -2775,7 +2779,8 @@ async def generate_cover_letter(
     """
 
     try:
-        completion = gemini_generate_with_retry(
+        completion = await run_in_threadpool(
+            gemini_generate_with_retry,
             contents=[prompt],
             config=genai_types.GenerateContentConfig(
                 system_instruction=(

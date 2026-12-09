@@ -1,6 +1,8 @@
+import ast
 import importlib
 import sys
 import types
+from pathlib import Path
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -99,6 +101,25 @@ class GeminiRetryTests(unittest.TestCase):
                 main.gemini_generate_with_retry(contents=["prompt"])
 
         self.assertEqual(calls, ["gemini-primary"])
+
+
+    def test_async_routes_offload_gemini_calls_to_worker_threads(self):
+        main_path = Path(__file__).resolve().parents[1] / "main.py"
+        tree = ast.parse(main_path.read_text(encoding="utf-8"))
+
+        offloaded_calls = [
+            node
+            for node in ast.walk(tree)
+            if isinstance(node, ast.Await)
+            and isinstance(node.value, ast.Call)
+            and isinstance(node.value.func, ast.Name)
+            and node.value.func.id == "run_in_threadpool"
+            and node.value.args
+            and isinstance(node.value.args[0], ast.Name)
+            and node.value.args[0].id == "gemini_generate_with_retry"
+        ]
+
+        self.assertEqual(len(offloaded_calls), 4)
 
 
 if __name__ == "__main__":
