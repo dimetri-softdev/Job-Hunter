@@ -138,6 +138,7 @@ model Roadmap {
   createdAt      DateTime       @default(now())
 
   @@index([applicationId])
+  @@index([userId])
 }
 
 model ProjectTrack {
@@ -150,6 +151,7 @@ model ProjectTrack {
   roadmapId   String
   roadmap     Roadmap  @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
   tasks       Task[]
+  @@index([roadmapId])
 }
 
 model Task {
@@ -158,6 +160,7 @@ model Task {
   completed      Boolean      @default(false)
   projectTrackId String
   projectTrack   ProjectTrack @relation(fields: [projectTrackId], references: [id], onDelete: Cascade)
+  @@index([projectTrackId])
 }
 
 model Application {
@@ -184,6 +187,7 @@ model Application {
   user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
+  @@index([userId])
 }
 
 model ApplicationActivity {
