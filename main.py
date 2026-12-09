@@ -7,6 +7,7 @@ import re
 import uuid
 import time
 import hmac
+import hashlib
 from zipfile import BadZipFile, ZipFile
 from xml.etree import ElementTree
 from contextlib import asynccontextmanager
@@ -342,7 +343,6 @@ app.include_router(
 app.include_router(create_application_profiles_router(db, get_current_user))
 app.include_router(create_profiles_router(db, get_current_user))
 app.include_router(create_roadmaps_router(db, get_current_user))
-app.include_router(create_feedback_router(db, get_current_user))
 
 BILLING_PLANS = {
     "basic": {
@@ -429,6 +429,120 @@ FEATURE_LABELS = {
 
 PAYFAST_SETTINGS = PayFastSettings.from_environment(os.environ)
 
+
+async def enforce_api_rate_limit(
+    scope: str,
+    key: str,
+    limit: int,
+    window_seconds: int,
+) -> None:
+    """Atomically enforce a shared PostgreSQL fixed-window rate limit."""
+    if not key:
+        key = "unknown"
+
+    now_epoch = int(datetime.now(timezone.utc).timestamp())
+    bucket_epoch = (now_epoch // window_seconds) * window_seconds
+    window_start = datetime.fromtimestamp(
+        bucket_epoch, timezone.utc
+    ).replace(tzinfo=None)
+    expires_at = window_start + timedelta(seconds=window_seconds)
+    retry_after = max(1, window_seconds - (now_epoch - bucket_epoch))
+    key_hash = hashlib.sha256(key.encode("utf-8")).hexdigest()
+
+    rows = await db.query_raw(
+        'INSERT INTO "ApiRateLimitBucket" '
+        '("id", "scope", "keyHash", "windowStart", "requestCount", "expiresAt") '
+        'VALUES ($1, $2, $3, $4, 1, $5) '
+        'ON CONFLICT ("scope", "keyHash", "windowStart") DO UPDATE SET '
+        '"requestCount" = "ApiRateLimitBucket"."requestCount" + 1 '
+        'WHERE "ApiRateLimitBucket"."requestCount" < $6 '
+        'RETURNING "requestCount"',
+        str(uuid.uuid4()),
+        scope,
+        key_hash,
+        window_start,
+        expires_at,
+        limit,
+    )
+    if not rows:
+        raise HTTPException(
+            status_code=429,
+            detail="Too many requests. Please wait before trying again.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
+    # Cleanup is opportunistic and deliberately separate from the atomic counter.
+    global RATE_LIMIT_CLEANUP_COUNTER
+    RATE_LIMIT_CLEANUP_COUNTER += 1
+    if RATE_LIMIT_CLEANUP_COUNTER % 100 == 0:
+        try:
+            await db.execute_raw(
+                'DELETE FROM "ApiRateLimitBucket" WHERE "expiresAt" <= $1',
+                datetime.now(timezone.utc).replace(tzinfo=None),
+            )
+        except Exception:
+            logger.warning("Unable to clean expired API rate-limit buckets", exc_info=True)
+
+
+async def enforce_signed_in_ai_rate_limit(
+    request: Request,
+    user_id: str = Depends(get_current_user),
+) -> None:
+    await enforce_api_rate_limit(
+        "signed_in_ai",
+        user_id,
+        SIGNED_IN_AI_REQUEST_LIMIT,
+        SIGNED_IN_AI_WINDOW_SECONDS,
+    )
+
+
+async def enforce_ai_upload_rate_limit(
+    request: Request,
+    user_id: str = Depends(get_current_user),
+) -> None:
+    await enforce_api_rate_limit(
+        "ai_upload",
+        user_id,
+        AI_UPLOAD_REQUEST_LIMIT,
+        AI_UPLOAD_WINDOW_SECONDS,
+    )
+
+
+async def enforce_feedback_rate_limit(
+    request: Request,
+    user_id: str = Depends(get_current_user),
+) -> None:
+    await enforce_api_rate_limit(
+        "feedback",
+        user_id,
+        FEEDBACK_REQUEST_LIMIT,
+        FEEDBACK_WINDOW_SECONDS,
+    )
+
+
+async def enforce_billing_rate_limit(
+    request: Request,
+    user_id: str = Depends(get_current_user),
+) -> None:
+    await enforce_api_rate_limit(
+        "billing_actions",
+        user_id,
+        BILLING_ACTION_REQUEST_LIMIT,
+        BILLING_ACTION_WINDOW_SECONDS,
+    )
+
+
+async def enforce_public_assistant_rate_limit(request: Request) -> None:
+    client_ip = request.client.host if request.client else "unknown"
+    await enforce_api_rate_limit(
+        "public_assistant_ip",
+        client_ip,
+        PUBLIC_ASSISTANT_HOURLY_LIMIT,
+        3600,
+    )
+
+
+app.include_router(create_feedback_router(db, get_current_user, enforce_feedback_rate_limit))
 app.include_router(
     create_payfast_router(
         db,
@@ -1020,7 +1134,7 @@ def _profile_text(value: Any, maximum: int) -> str:
     return value.strip()[:maximum]
 
 
-@app.post("/api/v1/extension/autofill-suggestions")
+@app.post("/api/v1/extension/autofill-suggestions", dependencies=[Depends(enforce_signed_in_ai_rate_limit)])
 async def generate_extension_autofill_suggestions(
     request: Request,
     payload: ExtensionAutofillSuggestionsRequest,
@@ -1274,7 +1388,7 @@ async def generate_extension_autofill_suggestions(
 
 
 # 6. User & Roadmap Route Handlers
-@app.post("/api/v1/career-profile/recommendations")
+@app.post("/api/v1/career-profile/recommendations", dependencies=[Depends(enforce_signed_in_ai_rate_limit)])
 async def recommend_job_roles(
     request: Request,
     payload: CareerRecommendationsRequest,
@@ -1358,7 +1472,15 @@ async def recommend_job_roles(
 
 ASSISTANT_DAILY_MESSAGE_LIMIT = 10
 PUBLIC_ASSISTANT_HOURLY_LIMIT = 10
-PUBLIC_ASSISTANT_REQUESTS: dict[str, list[float]] = {}
+SIGNED_IN_AI_REQUEST_LIMIT = 12
+SIGNED_IN_AI_WINDOW_SECONDS = 60
+AI_UPLOAD_REQUEST_LIMIT = 3
+AI_UPLOAD_WINDOW_SECONDS = 600
+FEEDBACK_REQUEST_LIMIT = 3
+FEEDBACK_WINDOW_SECONDS = 3600
+BILLING_ACTION_REQUEST_LIMIT = 10
+BILLING_ACTION_WINDOW_SECONDS = 3600
+RATE_LIMIT_CLEANUP_COUNTER = 0
 MAX_ASSISTANT_DOCUMENT_BYTES = 5 * 1024 * 1024
 MAX_ASSISTANT_DOCUMENT_TEXT = 12000
 MAX_ASSISTANT_DOCUMENT_XML_BYTES = 10 * 1024 * 1024
@@ -1404,27 +1526,6 @@ async def reserve_assistant_daily_usage(
             "assistant_chat_daily",
         )
     return event_id
-
-
-def enforce_public_assistant_limit(request: Request) -> None:
-    now = time.monotonic()
-    client_ip = request.client.host if request.client else "unknown"
-    requests = [
-        timestamp
-        for timestamp in PUBLIC_ASSISTANT_REQUESTS.get(client_ip, [])
-        if now - timestamp < 3600
-    ]
-    if len(requests) >= PUBLIC_ASSISTANT_HOURLY_LIMIT:
-        raise HTTPException(
-            status_code=429,
-            detail="The public assistant is temporarily at its request limit. Please try again later.",
-        )
-    requests.append(now)
-    PUBLIC_ASSISTANT_REQUESTS[client_ip] = requests
-    if len(PUBLIC_ASSISTANT_REQUESTS) > 10000:
-        for ip, timestamps in list(PUBLIC_ASSISTANT_REQUESTS.items()):
-            if not timestamps or now - timestamps[-1] >= 3600:
-                PUBLIC_ASSISTANT_REQUESTS.pop(ip, None)
 
 
 def generate_assistant_reply(
@@ -1660,14 +1761,13 @@ async def generate_signed_in_assistant_reply(
         )
     return answer
 
-@app.post("/api/v1/assistant/public")
+@app.post("/api/v1/assistant/public", dependencies=[Depends(enforce_public_assistant_rate_limit)])
 async def chat_with_public_assistant(
     payload: PublicAssistantRequest,
     request: Request,
 ):
     if not payload.message.strip():
         raise HTTPException(status_code=400, detail="Enter a message for the assistant.")
-    enforce_public_assistant_limit(request)
     answer = generate_assistant_reply(
         system_prompt=(
             "You are the public JobHunter website help assistant. Help visitors "
@@ -1687,7 +1787,7 @@ async def chat_with_public_assistant(
     return {"reply": answer}
 
 
-@app.post("/api/v1/assistant/chat")
+@app.post("/api/v1/assistant/chat", dependencies=[Depends(enforce_signed_in_ai_rate_limit)])
 async def chat_with_signed_in_assistant(
     payload: AssistantChatRequest,
     request: Request,
@@ -1722,7 +1822,7 @@ async def chat_with_signed_in_assistant(
     return {"reply": answer}
 
 
-@app.post("/api/v1/assistant/chat/document")
+@app.post("/api/v1/assistant/chat/document", dependencies=[Depends(enforce_signed_in_ai_rate_limit), Depends(enforce_ai_upload_rate_limit)])
 async def chat_with_signed_in_assistant_document(
     request: Request,
     message: str = Form(..., min_length=1, max_length=2000),
@@ -1794,7 +1894,7 @@ async def chat_with_signed_in_assistant_document(
     )
     return {"reply": answer}
 
-@app.post("/api/v1/roadmaps/generate")
+@app.post("/api/v1/roadmaps/generate", dependencies=[Depends(enforce_signed_in_ai_rate_limit)])
 async def generate_roadmap(
     request: Request,
     payload: GenerateRoadmapRequest,
@@ -1839,7 +1939,7 @@ async def generate_roadmap(
         logger.exception("Roadmap generation failed")
         raise HTTPException(status_code=502, detail="Unable to generate a roadmap right now.") from exc
 
-@app.post("/api/v1/roadmaps/{roadmap_id}/continue")
+@app.post("/api/v1/roadmaps/{roadmap_id}/continue", dependencies=[Depends(enforce_signed_in_ai_rate_limit)])
 async def continue_roadmap(
     roadmap_id: str,
     request: Request,
@@ -1928,7 +2028,7 @@ async def continue_roadmap(
             detail="Unable to generate the next roadmap stage right now.",
         ) from exc
 
-@app.post("/api/v1/roadmaps/generate-from-cv")
+@app.post("/api/v1/roadmaps/generate-from-cv", dependencies=[Depends(enforce_signed_in_ai_rate_limit), Depends(enforce_ai_upload_rate_limit)])
 async def generate_roadmap_from_cv(
     request: Request,
     file: UploadFile = File(...),
@@ -1989,7 +2089,7 @@ async def generate_roadmap_from_cv(
         raise HTTPException(status_code=502, detail="Unable to generate a roadmap from this resume right now.") from exc
 
 # 7. Job Application Tracker Handlers
-@app.post("/api/v1/applications/analyze")
+@app.post("/api/v1/applications/analyze", dependencies=[Depends(enforce_signed_in_ai_rate_limit)])
 async def analyze_job_posting(
     request: Request,
     payload: JobPostingAnalyzeRequest,
@@ -1998,7 +2098,7 @@ async def analyze_job_posting(
     return await analyze_job_posting_text(request, user_id, payload.description)
 
 
-@app.post("/api/v1/applications/analyze-document")
+@app.post("/api/v1/applications/analyze-document", dependencies=[Depends(enforce_signed_in_ai_rate_limit), Depends(enforce_ai_upload_rate_limit)])
 async def analyze_job_posting_document(
     request: Request,
     description: str = Form(""),
@@ -2083,7 +2183,7 @@ async def analyze_job_posting_text(
         logger.exception("Groq request failed while analyzing a job posting")
         raise HTTPException(status_code=502, detail="Unable to analyze this job posting right now.") from exc
 
-@app.post("/api/v1/applications/match")
+@app.post("/api/v1/applications/match", dependencies=[Depends(enforce_signed_in_ai_rate_limit), Depends(enforce_ai_upload_rate_limit)])
 async def match_job_fit(
     request: Request,
     resume: UploadFile = File(...),
@@ -2273,7 +2373,7 @@ async def match_job_fit(
         logger.exception("Gemini request failed while assessing job fit")
         raise HTTPException(status_code=502, detail="Unable to assess this job match right now.") from exc
 
-@app.post("/api/v1/resume/roadmap-update")
+@app.post("/api/v1/resume/roadmap-update", dependencies=[Depends(enforce_signed_in_ai_rate_limit), Depends(enforce_ai_upload_rate_limit)])
 async def generate_resume_roadmap_update(
     request: Request,
     resume: UploadFile = File(...),
@@ -2491,7 +2591,7 @@ async def generate_resume_roadmap_update(
             detail="Unable to draft resume updates right now. Please try again.",
         ) from exc
 
-@app.post("/api/v1/resume/cover-letter")
+@app.post("/api/v1/resume/cover-letter", dependencies=[Depends(enforce_signed_in_ai_rate_limit), Depends(enforce_ai_upload_rate_limit)])
 async def generate_cover_letter(
     request: Request,
     resume: UploadFile = File(...),
@@ -3209,7 +3309,7 @@ async def import_applications(
 
     return {"created": len(payload.applications)}
 
-@app.post("/api/v1/applications/{application_id}/roadmaps")
+@app.post("/api/v1/applications/{application_id}/roadmaps", dependencies=[Depends(enforce_signed_in_ai_rate_limit)])
 async def generate_roadmap_from_fit_gaps(
     request: Request,
     application_id: str,
@@ -3291,7 +3391,7 @@ async def generate_roadmap_from_fit_gaps(
         logger.exception("Groq request failed while generating a roadmap from job-fit gaps")
         raise HTTPException(status_code=502, detail="Unable to generate a roadmap from this fit assessment right now.") from exc
 
-@app.post("/api/v1/applications/{application_id}/proof-sprints")
+@app.post("/api/v1/applications/{application_id}/proof-sprints", dependencies=[Depends(enforce_signed_in_ai_rate_limit)])
 async def generate_proof_sprint(
     request: Request,
     application_id: str,
@@ -3415,8 +3515,8 @@ async def generate_proof_sprint(
         logger.exception("Failed to save the generated proof sprint")
         raise HTTPException(status_code=500, detail="The proof sprint could not be saved.") from exc
 
-@app.post("/api/v1/applications/{application_id}/application-pack")
-@app.post("/api/v1/applications/{application_id}/pnet-pack", include_in_schema=False)
+@app.post("/api/v1/applications/{application_id}/application-pack", dependencies=[Depends(enforce_signed_in_ai_rate_limit)])
+@app.post("/api/v1/applications/{application_id}/pnet-pack", include_in_schema=False, dependencies=[Depends(enforce_signed_in_ai_rate_limit)])
 async def prepare_application_pack(
     request: Request,
     application_id: str,
@@ -3572,7 +3672,7 @@ async def prepare_application_pack(
         raise HTTPException(status_code=502, detail="Unable to prepare application drafts right now.") from exc
 
 
-@app.post("/api/v1/applications/{application_id}/interview-practice")
+@app.post("/api/v1/applications/{application_id}/interview-practice", dependencies=[Depends(enforce_signed_in_ai_rate_limit)])
 async def practice_interview_answer(
     request: Request,
     application_id: str,
@@ -3618,7 +3718,7 @@ async def practice_interview_answer(
     )
 
 
-@app.post("/api/v1/interview-practice")
+@app.post("/api/v1/interview-practice", dependencies=[Depends(enforce_signed_in_ai_rate_limit)])
 async def practice_standalone_interview(
     request: Request,
     payload: InterviewPracticeRequest,
@@ -3952,7 +4052,7 @@ async def _generate_interview_practice(
         ) from exc
 
 
-@app.post("/api/v1/applications/{application_id}/follow-up-sequence")
+@app.post("/api/v1/applications/{application_id}/follow-up-sequence", dependencies=[Depends(enforce_signed_in_ai_rate_limit)])
 async def generate_follow_up_sequence(
     request: Request,
     application_id: str,
