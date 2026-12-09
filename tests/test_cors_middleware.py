@@ -47,6 +47,29 @@ class CorsMiddlewareTests(unittest.TestCase):
             frontend_origin,
         )
 
+    def test_unexpected_exception_returns_safe_server_error(self):
+        def raise_unexpected_error():
+            raise RuntimeError("database password must not be exposed")
+
+        main.app.add_api_route(
+            "/__test/unexpected-error",
+            raise_unexpected_error,
+            methods=["GET"],
+        )
+        with patch.object(main.logger, "exception") as log_exception:
+            response = TestClient(
+                main.app,
+                raise_server_exceptions=False,
+            ).get("/__test/unexpected-error")
+
+        self.assertEqual(response.status_code, 500)
+        self.assertEqual(
+            response.json(),
+            {"detail": "An unexpected server error occurred. Please try again later."},
+        )
+        self.assertNotIn("database password", response.text)
+        log_exception.assert_called_once()
+
     def test_payfast_router_attaches_rate_limit_to_customer_billing_actions(self):
         async def fake_current_user():
             return "test-user"
