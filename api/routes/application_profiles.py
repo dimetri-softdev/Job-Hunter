@@ -136,150 +136,151 @@ def create_application_profiles_router(
                 detail="Confirm the application-profile consent text before saving or using your autofill profile.",
             )
 
-        data = _sanitize_application_profile_payload(payload)
-        existing = await db.query_raw(
-            'SELECT "id" FROM "ApplicationProfile" WHERE "userId" = $1',
-            user_id,
-        )
-        profile_id = existing[0]["id"] if existing else str(uuid.uuid4())
-
-        if existing:
-            await db.execute_raw(
-                'UPDATE "ApplicationProfile" SET "fullName" = $1, "email" = $2, "phone" = $3, '
-                '"city" = $4, "state" = $5, "country" = $6, "postalCode" = $7, '
-                '"addressLine1" = $8, "addressLine2" = $9, "linkedInUrl" = $10, '
-                '"githubUrl" = $11, "portfolioUrl" = $12, "noticePeriod" = $13, '
-                '"workAuthorization" = $14, "salaryExpectation" = $15, "eeoData" = $16::jsonb, '
-                '"privacyConsentAccepted" = $17, "workAuthorizationConsent" = $18, '
-                '"salaryExpectationConsent" = $19, "eeoDataConsent" = $20, "updatedAt" = NOW() '
-                'WHERE "id" = $21 AND "userId" = $22',
-                data["fullName"],
-                data["email"],
-                data["phone"],
-                data["city"],
-                data["state"],
-                data["country"],
-                data["postalCode"],
-                data["addressLine1"],
-                data["addressLine2"],
-                data["linkedInUrl"],
-                data["githubUrl"],
-                data["portfolioUrl"],
-                data["noticePeriod"],
-                data["workAuthorization"],
-                data["salaryExpectation"],
-                json.dumps(data["eeoData"]) if data.get("eeoData") is not None else None,
-                data["privacyConsentAccepted"],
-                data["workAuthorizationConsent"],
-                data["salaryExpectationConsent"],
-                data["eeoDataConsent"],
-                profile_id,
+        async with db.tx() as transaction:
+            data = _sanitize_application_profile_payload(payload)
+            existing = await transaction.query_raw(
+                'SELECT "id" FROM "ApplicationProfile" WHERE "userId" = $1',
                 user_id,
             )
-        else:
-            await db.execute_raw(
-                'INSERT INTO "ApplicationProfile" ("id", "userId", "fullName", "email", "phone", "city", '
-                '"state", "country", "postalCode", "addressLine1", "addressLine2", "linkedInUrl", '
-                '"githubUrl", "portfolioUrl", "noticePeriod", "workAuthorization", "salaryExpectation", '
-                '"eeoData", "privacyConsentAccepted", "workAuthorizationConsent", '
-                '"salaryExpectationConsent", "eeoDataConsent", "createdAt", "updatedAt") '
-                'VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18::jsonb, '
-                '$19, $20, $21, $22, NOW(), NOW())',
-                profile_id,
-                user_id,
-                data["fullName"],
-                data["email"],
-                data["phone"],
-                data["city"],
-                data["state"],
-                data["country"],
-                data["postalCode"],
-                data["addressLine1"],
-                data["addressLine2"],
-                data["linkedInUrl"],
-                data["githubUrl"],
-                data["portfolioUrl"],
-                data["noticePeriod"],
-                data["workAuthorization"],
-                data["salaryExpectation"],
-                json.dumps(data["eeoData"]) if data.get("eeoData") is not None else None,
-                data["privacyConsentAccepted"],
-                data["workAuthorizationConsent"],
-                data["salaryExpectationConsent"],
-                data["eeoDataConsent"],
-            )
+            profile_id = existing[0]["id"] if existing else str(uuid.uuid4())
 
-        for table in (
-            "ApplicationProfileWorkHistoryEntry",
-            "ApplicationProfileEducationEntry",
-            "ApplicationProfileSkill",
-            "ApplicationProfileAnswer",
-        ):
-            await db.execute_raw(
-                f'DELETE FROM "{table}" WHERE "profileId" = $1',
-                profile_id,
-            )
+            if existing:
+                await transaction.execute_raw(
+                    'UPDATE "ApplicationProfile" SET "fullName" = $1, "email" = $2, "phone" = $3, '
+                    '"city" = $4, "state" = $5, "country" = $6, "postalCode" = $7, '
+                    '"addressLine1" = $8, "addressLine2" = $9, "linkedInUrl" = $10, '
+                    '"githubUrl" = $11, "portfolioUrl" = $12, "noticePeriod" = $13, '
+                    '"workAuthorization" = $14, "salaryExpectation" = $15, "eeoData" = $16::jsonb, '
+                    '"privacyConsentAccepted" = $17, "workAuthorizationConsent" = $18, '
+                    '"salaryExpectationConsent" = $19, "eeoDataConsent" = $20, "updatedAt" = NOW() '
+                    'WHERE "id" = $21 AND "userId" = $22',
+                    data["fullName"],
+                    data["email"],
+                    data["phone"],
+                    data["city"],
+                    data["state"],
+                    data["country"],
+                    data["postalCode"],
+                    data["addressLine1"],
+                    data["addressLine2"],
+                    data["linkedInUrl"],
+                    data["githubUrl"],
+                    data["portfolioUrl"],
+                    data["noticePeriod"],
+                    data["workAuthorization"],
+                    data["salaryExpectation"],
+                    json.dumps(data["eeoData"]) if data.get("eeoData") is not None else None,
+                    data["privacyConsentAccepted"],
+                    data["workAuthorizationConsent"],
+                    data["salaryExpectationConsent"],
+                    data["eeoDataConsent"],
+                    profile_id,
+                    user_id,
+                )
+            else:
+                await transaction.execute_raw(
+                    'INSERT INTO "ApplicationProfile" ("id", "userId", "fullName", "email", "phone", "city", '
+                    '"state", "country", "postalCode", "addressLine1", "addressLine2", "linkedInUrl", '
+                    '"githubUrl", "portfolioUrl", "noticePeriod", "workAuthorization", "salaryExpectation", '
+                    '"eeoData", "privacyConsentAccepted", "workAuthorizationConsent", '
+                    '"salaryExpectationConsent", "eeoDataConsent", "createdAt", "updatedAt") '
+                    'VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18::jsonb, '
+                    '$19, $20, $21, $22, NOW(), NOW())',
+                    profile_id,
+                    user_id,
+                    data["fullName"],
+                    data["email"],
+                    data["phone"],
+                    data["city"],
+                    data["state"],
+                    data["country"],
+                    data["postalCode"],
+                    data["addressLine1"],
+                    data["addressLine2"],
+                    data["linkedInUrl"],
+                    data["githubUrl"],
+                    data["portfolioUrl"],
+                    data["noticePeriod"],
+                    data["workAuthorization"],
+                    data["salaryExpectation"],
+                    json.dumps(data["eeoData"]) if data.get("eeoData") is not None else None,
+                    data["privacyConsentAccepted"],
+                    data["workAuthorizationConsent"],
+                    data["salaryExpectationConsent"],
+                    data["eeoDataConsent"],
+                )
 
-        for item in payload.workHistory:
-            await db.execute_raw(
-                'INSERT INTO "ApplicationProfileWorkHistoryEntry" '
-                '("id", "profileId", "company", "title", "location", "startDate", "endDate", '
-                '"isCurrent", "description", "createdAt", "updatedAt") '
-                'VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NOW(), NOW())',
-                str(uuid.uuid4()),
-                profile_id,
-                item.company.strip() if item.company else None,
-                item.title.strip() if item.title else None,
-                item.location.strip() if item.location else None,
-                item.startDate.strip() if item.startDate else None,
-                item.endDate.strip() if item.endDate else None,
-                item.isCurrent,
-                item.description.strip() if item.description else None,
-            )
+            for table in (
+                "ApplicationProfileWorkHistoryEntry",
+                "ApplicationProfileEducationEntry",
+                "ApplicationProfileSkill",
+                "ApplicationProfileAnswer",
+            ):
+                await transaction.execute_raw(
+                    f'DELETE FROM "{table}" WHERE "profileId" = $1',
+                    profile_id,
+                )
 
-        for item in payload.education:
-            await db.execute_raw(
-                'INSERT INTO "ApplicationProfileEducationEntry" '
-                '("id", "profileId", "school", "degree", "fieldOfStudy", "startDate", '
-                '"endDate", "location", "description", "createdAt", "updatedAt") '
-                'VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NOW(), NOW())',
-                str(uuid.uuid4()),
-                profile_id,
-                item.school.strip() if item.school else None,
-                item.degree.strip() if item.degree else None,
-                item.fieldOfStudy.strip() if item.fieldOfStudy else None,
-                item.startDate.strip() if item.startDate else None,
-                item.endDate.strip() if item.endDate else None,
-                item.location.strip() if item.location else None,
-                item.description.strip() if item.description else None,
-            )
+            for item in payload.workHistory:
+                await transaction.execute_raw(
+                    'INSERT INTO "ApplicationProfileWorkHistoryEntry" '
+                    '("id", "profileId", "company", "title", "location", "startDate", "endDate", '
+                    '"isCurrent", "description", "createdAt", "updatedAt") '
+                    'VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NOW(), NOW())',
+                    str(uuid.uuid4()),
+                    profile_id,
+                    item.company.strip() if item.company else None,
+                    item.title.strip() if item.title else None,
+                    item.location.strip() if item.location else None,
+                    item.startDate.strip() if item.startDate else None,
+                    item.endDate.strip() if item.endDate else None,
+                    item.isCurrent,
+                    item.description.strip() if item.description else None,
+                )
 
-        for item in payload.skills:
-            await db.execute_raw(
-                'INSERT INTO "ApplicationProfileSkill" '
-                '("id", "profileId", "name", "category", "proficiency", "createdAt") '
-                'VALUES ($1, $2, $3, $4, $5, NOW())',
-                str(uuid.uuid4()),
-                profile_id,
-                item.name.strip(),
-                item.category.strip() if item.category else None,
-                item.proficiency.strip() if item.proficiency else None,
-            )
+            for item in payload.education:
+                await transaction.execute_raw(
+                    'INSERT INTO "ApplicationProfileEducationEntry" '
+                    '("id", "profileId", "school", "degree", "fieldOfStudy", "startDate", '
+                    '"endDate", "location", "description", "createdAt", "updatedAt") '
+                    'VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NOW(), NOW())',
+                    str(uuid.uuid4()),
+                    profile_id,
+                    item.school.strip() if item.school else None,
+                    item.degree.strip() if item.degree else None,
+                    item.fieldOfStudy.strip() if item.fieldOfStudy else None,
+                    item.startDate.strip() if item.startDate else None,
+                    item.endDate.strip() if item.endDate else None,
+                    item.location.strip() if item.location else None,
+                    item.description.strip() if item.description else None,
+                )
 
-        for item in payload.savedAnswers:
-            if not item.answerText.strip():
-                continue
-            await db.execute_raw(
-                'INSERT INTO "ApplicationProfileAnswer" '
-                '("id", "profileId", "questionKey", "answerText", "isSensitive", "consentGiven", '
-                '"createdAt", "updatedAt") VALUES ($1, $2, $3, $4, $5, $6, NOW(), NOW())',
-                str(uuid.uuid4()),
-                profile_id,
-                item.questionKey.strip(),
-                item.answerText.strip(),
-                bool(item.isSensitive),
-                bool(item.consentGiven),
-            )
+            for item in payload.skills:
+                await transaction.execute_raw(
+                    'INSERT INTO "ApplicationProfileSkill" '
+                    '("id", "profileId", "name", "category", "proficiency", "createdAt") '
+                    'VALUES ($1, $2, $3, $4, $5, NOW())',
+                    str(uuid.uuid4()),
+                    profile_id,
+                    item.name.strip(),
+                    item.category.strip() if item.category else None,
+                    item.proficiency.strip() if item.proficiency else None,
+                )
+
+            for item in payload.savedAnswers:
+                if not item.answerText.strip():
+                    continue
+                await transaction.execute_raw(
+                    'INSERT INTO "ApplicationProfileAnswer" '
+                    '("id", "profileId", "questionKey", "answerText", "isSensitive", "consentGiven", '
+                    '"createdAt", "updatedAt") VALUES ($1, $2, $3, $4, $5, $6, NOW(), NOW())',
+                    str(uuid.uuid4()),
+                    profile_id,
+                    item.questionKey.strip(),
+                    item.answerText.strip(),
+                    bool(item.isSensitive),
+                    bool(item.consentGiven),
+                )
 
         return await load_application_profile(user_id)
 
