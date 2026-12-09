@@ -52,23 +52,41 @@ class CorsMiddlewareTests(unittest.TestCase):
         }
         discovered_routes = set()
 
-        for route in main.app.routes:
-            if not isinstance(route, APIRoute):
-                continue
+        def iter_api_routes(routes):
+            for route in routes:
+                if isinstance(route, APIRoute):
+                    yield route
+                    continue
 
+                # Newer FastAPI versions may keep included routers nested
+                # instead of flattening every APIRoute onto app.routes.
+                nested_routes = getattr(route, "routes", None)
+                if nested_routes:
+                    yield from iter_api_routes(nested_routes)
+
+                nested_router = getattr(route, "router", None)
+                nested_router_routes = getattr(nested_router, "routes", None)
+                if nested_router_routes:
+                    yield from iter_api_routes(nested_router_routes)
+
+        api_routes = list(iter_api_routes(main.app.routes))
+
+        for route in api_routes:
             route_methods = route.methods or set()
-            route_key = (route.path, next(iter(route_methods & {"POST", "DELETE"}), None))
-            if route_key in rate_limited_routes:
-                dependency_calls = {
-                    dependency.call for dependency in route.dependant.dependencies
-                }
-                self.assertIn(main.enforce_billing_rate_limit, dependency_calls)
-                discovered_routes.add(route_key)
+            matching_methods = route_methods & {"POST", "DELETE"}
+            for method in matching_methods:
+                route_key = (route.path, method)
+                if route_key in rate_limited_routes:
+                    dependency_calls = {
+                        dependency.call for dependency in route.dependant.dependencies
+                    }
+                    self.assertIn(main.enforce_billing_rate_limit, dependency_calls)
+                    discovered_routes.add(route_key)
 
         self.assertEqual(discovered_routes, rate_limited_routes)
 
-        for route in main.app.routes:
-            if isinstance(route, APIRoute) and route.path in {
+        for route in api_routes:
+            if route.path in {
                 "/api/v1/billing/payfast/itn",
                 "/api/v1/internal/payfast/cancellations/process",
             }:
