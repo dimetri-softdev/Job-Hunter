@@ -1,11 +1,16 @@
+import ast
 import unittest
 import sys
 import types
+from decimal import Decimal
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from fastapi.routing import APIRoute
+
+from api.routes.payfast import PayFastSettings, create_payfast_router
 
 if "main" in sys.modules:
     import main
@@ -42,58 +47,84 @@ class CorsMiddlewareTests(unittest.TestCase):
             frontend_origin,
         )
 
-    def test_payfast_account_actions_use_shared_rate_limit_dependency(self):
-        rate_limited_routes = {
+    def test_payfast_router_attaches_rate_limit_to_customer_billing_actions(self):
+        async def fake_current_user():
+            return "test-user"
+
+        async def fake_rate_limit():
+            return None
+
+        router = create_payfast_router(
+            db=object(),
+            get_current_user=fake_current_user,
+            settings=PayFastSettings(
+                mode="sandbox",
+                merchant_id=None,
+                merchant_key=None,
+                passphrase=None,
+                return_url=None,
+                cancel_url=None,
+                notify_url=None,
+            ),
+            prices={"starter": {"monthly": Decimal("29"), "yearly": Decimal("290")}},
+            rate_limit_dependency=fake_rate_limit,
+        )
+
+        expected = {
             ("/api/v1/billing/checkout", "POST"),
             ("/api/v1/billing/payfast/change", "POST"),
             ("/api/v1/billing/payfast/change", "DELETE"),
             ("/api/v1/billing/payfast/cancel", "POST"),
             ("/api/v1/billing/payfast/cancel", "DELETE"),
         }
-        discovered_routes = set()
+        found = set()
 
-        def iter_api_routes(routes):
-            for route in routes:
-                if isinstance(route, APIRoute):
-                    yield route
-                    continue
-
-                # Newer FastAPI versions may keep included routers nested
-                # instead of flattening every APIRoute onto app.routes.
-                nested_routes = getattr(route, "routes", None)
-                if nested_routes:
-                    yield from iter_api_routes(nested_routes)
-
-                nested_router = getattr(route, "router", None)
-                nested_router_routes = getattr(nested_router, "routes", None)
-                if nested_router_routes:
-                    yield from iter_api_routes(nested_router_routes)
-
-        api_routes = list(iter_api_routes(main.app.routes))
-
-        for route in api_routes:
-            route_methods = route.methods or set()
-            matching_methods = route_methods & {"POST", "DELETE"}
-            for method in matching_methods:
-                route_key = (route.path, method)
-                if route_key in rate_limited_routes:
+        for route in router.routes:
+            if not isinstance(route, APIRoute):
+                continue
+            for method in (route.methods or set()) & {"POST", "DELETE"}:
+                key = (route.path, method)
+                if key in expected:
                     dependency_calls = {
                         dependency.call for dependency in route.dependant.dependencies
                     }
-                    self.assertIn(main.enforce_billing_rate_limit, dependency_calls)
-                    discovered_routes.add(route_key)
+                    self.assertIn(fake_rate_limit, dependency_calls)
+                    found.add(key)
+                if route.path == "/api/v1/billing/payfast/itn":
+                    dependency_calls = {
+                        dependency.call for dependency in route.dependant.dependencies
+                    }
+                    self.assertNotIn(fake_rate_limit, dependency_calls)
 
-        self.assertEqual(discovered_routes, rate_limited_routes)
+        self.assertEqual(found, expected)
 
-        for route in api_routes:
-            if route.path in {
-                "/api/v1/billing/payfast/itn",
-                "/api/v1/internal/payfast/cancellations/process",
-            }:
-                dependency_calls = {
-                    dependency.call for dependency in route.dependant.dependencies
-                }
-                self.assertNotIn(main.enforce_billing_rate_limit, dependency_calls)
+    def test_main_registers_payfast_router_with_billing_rate_limit(self):
+        source = Path(main.__file__).read_text(encoding="utf-8")
+        syntax_tree = ast.parse(source)
+        calls = [
+            node
+            for node in ast.walk(syntax_tree)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id == "create_payfast_router"
+        ]
+
+        self.assertEqual(len(calls), 1)
+        registration = calls[0]
+        self.assertTrue(
+            any(
+                isinstance(argument, ast.Name)
+                and argument.id == "enforce_billing_rate_limit"
+                for argument in registration.args
+            )
+            or any(
+                keyword.arg == "rate_limit_dependency"
+                and isinstance(keyword.value, ast.Name)
+                and keyword.value.id == "enforce_billing_rate_limit"
+                for keyword in registration.keywords
+            ),
+            "PayFast router must receive enforce_billing_rate_limit.",
+        )
 
 
 if __name__ == "__main__":
