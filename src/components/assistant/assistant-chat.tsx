@@ -88,6 +88,7 @@ export function AssistantChat({
   const [fileError, setFileError] = useState<string | null>(null);
   const [confirmDocument, setConfirmDocument] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const activeMode: AssistantMode = user ? mode : "product";
@@ -103,6 +104,10 @@ export function AssistantChat({
           "How do I use JobHunter for my job search?",
           "I’m having trouble with my account. Where do I start?",
         ];
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, sending]);
 
   useEffect(() => {
     if (
@@ -507,6 +512,7 @@ export function AssistantChat({
             Putting together a helpful reply…
           </div>
         )}
+        <div ref={messagesEndRef} aria-hidden="true" />
       </div>
 
       <form
