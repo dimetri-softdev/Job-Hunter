@@ -9,14 +9,17 @@ import {
   CircleHelp,
   FileText,
   Loader2,
+  Moon,
   Paperclip,
   RotateCcw,
   Send,
   ShieldCheck,
   Sparkles,
+  Sun,
   X,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
 import { fetcher } from "@/lib/api";
 import {
   setAssistantContextConsent,
@@ -62,6 +65,7 @@ export function AssistantChat({
   compact = false,
 }: AssistantChatProps) {
   const { user, loading: authLoading } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
   const [mode, setMode] = useState<AssistantMode>("career");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -84,6 +88,7 @@ export function AssistantChat({
   const [fileError, setFileError] = useState<string | null>(null);
   const [confirmDocument, setConfirmDocument] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const activeMode: AssistantMode = user ? mode : "product";
@@ -99,6 +104,10 @@ export function AssistantChat({
           "How do I use JobHunter for my job search?",
           "I’m having trouble with my account. Where do I start?",
         ];
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, sending]);
 
   useEffect(() => {
     if (
@@ -336,13 +345,13 @@ export function AssistantChat({
   return (
     <section
       aria-label="JobHunter AI assistant"
-      className={`relative isolate flex min-h-0 flex-col overflow-hidden rounded-2xl border border-sky-200/20 bg-[#080d1a]/95 shadow-2xl shadow-blue-950/50 ring-1 ring-white/[0.06] backdrop-blur-2xl ${className}`}
+      className={`assistant-chat relative isolate flex min-h-0 flex-col overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-xl ring-1 ring-black/[0.04] ${className}`}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-16 -top-24 -z-10 size-72 rounded-full bg-blue-500/20 blur-3xl"
       />
-      <header className="relative shrink-0 border-b border-white/10 bg-gradient-to-r from-blue-950/80 via-slate-900/80 to-indigo-950/70 px-4 py-3 sm:px-5 sm:py-4">
+      <header className="assistant-chat__header relative shrink-0 border-b border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-3 sm:px-5 sm:py-4">
         <div className="flex items-center gap-3">
           <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-blue-200/30 bg-gradient-to-br from-blue-400/30 to-indigo-500/20 text-blue-100 shadow-lg shadow-blue-950/40">
             <Bot className="size-5" aria-hidden="true" />
@@ -363,13 +372,22 @@ export function AssistantChat({
                 : "Friendly help using JobHunter"}
             </p>
           </div>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] text-[var(--app-muted)] transition hover:text-[var(--app-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+          >
+            {theme === "light" ? <Moon className="size-4" aria-hidden="true" /> : <Sun className="size-4" aria-hidden="true" />}
+          </button>
           {messages.length > 0 && (
             <button
               type="button"
               onClick={clearConversation}
               aria-label="Clear conversation and start a new chat"
               title="Start a new chat"
-              className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-[var(--app-text)] transition hover:border-white/30 hover:bg-white/10 hover:text-[var(--app-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] text-[var(--app-muted)] transition hover:text-[var(--app-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
             >
               <RotateCcw className="size-4" aria-hidden="true" />
             </button>
@@ -423,7 +441,7 @@ export function AssistantChat({
 
       <div
         aria-live="polite"
-        className={`flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-gradient-to-b from-slate-950/35 to-blue-950/[0.12] p-4 sm:p-5 ${compact ? "max-h-[38vh]" : "max-h-[60vh]"}`}
+        className={`assistant-chat__conversation flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-[var(--app-bg)] p-4 sm:p-5 ${compact ? "max-h-[38vh]" : "max-h-[60vh]"}`}
       >
         {messages.length === 0 ? (
           <div className="my-auto w-full space-y-4">
@@ -494,11 +512,12 @@ export function AssistantChat({
             Putting together a helpful reply…
           </div>
         )}
+        <div ref={messagesEndRef} aria-hidden="true" />
       </div>
 
       <form
         onSubmit={sendMessage}
-        className={`shrink-0 space-y-3 border-t border-white/10 bg-[#0b1120]/95 p-3 sm:p-5 ${
+        className={`assistant-chat__composer shrink-0 space-y-3 border-t border-[var(--app-border)] bg-[var(--app-surface)] p-3 sm:p-5 ${
           compact ? "max-h-[55%] overflow-y-auto" : ""
         }`}
       >
