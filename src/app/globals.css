@@ -175,3 +175,48 @@
     animation: none;
   }
 }
+
+
+/* Light theme compatibility for legacy dark-only utility classes. */
+:root[data-theme="light"] :is(h1, h2, h3, h4, p, label, legend, td, th, li).text-white,
+:root[data-theme="light"] :is(h1, h2, h3, h4, p, label, legend, td, th, li).text-slate-100,
+:root[data-theme="light"] :is(h1, h2, h3, h4, p, label, legend, td, th, li).text-slate-200,
+:root[data-theme="light"] :is(h1, h2, h3, h4, p, label, legend, td, th, li).text-slate-300,
+:root[data-theme="light"] :is(a).text-slate-100,
+:root[data-theme="light"] :is(a).text-slate-200,
+:root[data-theme="light"] :is(a).text-slate-300 {
+  color: var(--app-text) !important;
+}
+
+:root[data-theme="light"] :is(input, textarea, select).text-white,
+:root[data-theme="light"] :is(input, textarea, select).text-slate-100,
+:root[data-theme="light"] :is(input, textarea, select).text-slate-200 {
+  color: var(--app-text) !important;
+}
+
+:root[data-theme="light"] [class*="bg-[#0d0e14]"],
+:root[data-theme="light"] [class*="bg-[#0b0c12]"],
+:root[data-theme="light"] [class*="bg-[#101119]"],
+:root[data-theme="light"] [class*="bg-[#12131a]"],
+:root[data-theme="light"] [class*="bg-[#0d0f16]"],
+:root[data-theme="light"] [class*="bg-[#090a0f]"] {
+  background-color: var(--app-surface) !important;
+}
+
+:root[data-theme="light"] [class*="border-[#"] {
+  border-color: var(--app-border) !important;
+}
+
+:root[data-theme="light"] [class*="divide-[#"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--app-border) !important;
+}
+
+:root[data-theme="light"] .app-shell .theme-toggle {
+  color: var(--app-text);
+}
+
+:root[data-theme="light"] input::placeholder,
+:root[data-theme="light"] textarea::placeholder {
+  color: #667085;
+  opacity: 1;
+}
