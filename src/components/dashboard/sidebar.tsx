@@ -22,72 +22,87 @@ import { ActionHint } from "@/components/action-hint";
 
 const navItems = [
   {
+    section: "Workspace",
     name: "Career dashboard",
     description: "Your next steps and current progress",
     href: "/dashboard",
     icon: LayoutDashboard,
   },
   {
-    name: "Search insights",
-    description: "Patterns in your job search",
-    href: "/analytics",
-    icon: BarChart3,
-  },
-  {
-    name: "Learning plans",
-    description: "Learning plans and project tasks",
-    href: "/roadmaps",
-    icon: Compass,
-  },
-  {
+    section: "Workspace",
     name: "Job applications",
     description: "Saved jobs, status, and follow-ups",
     href: "/applications",
     icon: Briefcase,
   },
   {
+    section: "Workspace",
+    name: "Search insights",
+    description: "Patterns in your job search",
+    href: "/analytics",
+    icon: BarChart3,
+  },
+  {
+    section: "Career tools",
+    name: "Learning plans",
+    description: "Learning plans and project tasks",
+    href: "/roadmaps",
+    icon: Compass,
+  },
+  {
+    section: "Career tools",
     name: "Interview practice",
     description: "Practice any role with voice and AI coaching",
     href: "/interview-practice",
     icon: Video,
   },
   {
-    name: "Account settings",
-    description: "Your profile and account preferences",
-    href: "/settings",
-    icon: Settings,
-  },
-  {
+    section: "Career tools",
     name: "Resume update",
     description: "Create a role-specific resume draft",
     href: "/resume-update",
     icon: FileText,
   },
   {
+    section: "Career tools",
     name: "Cover letter",
     description: "Generate a tailored cover letter",
     href: "/cover-letter",
     icon: FileText,
   },
   {
+    section: "Career tools",
+    name: "AI assistant",
+    description: "Product help and career guidance",
+    href: "/assistant",
+    icon: Bot,
+  },
+  {
+    section: "Account",
     name: "Plans & usage",
     description: "Your access, plan limits, and billing status",
     href: "/billing",
     icon: CreditCard,
   },
   {
+    section: "Account",
+    name: "Account settings",
+    description: "Your profile and account preferences",
+    href: "/settings",
+    icon: Settings,
+  },
+  {
+    section: "Account",
     name: "Send feedback",
     description: "Send an idea or report an issue",
     href: "/feedback",
     icon: MessageSquareText,
   },
-  {
-    name: "AI assistant",
-    description: "Product help and career guidance",
-    href: "/assistant",
-    icon: Bot,
-  },
 ];
+
+function isItemActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function Sidebar() {
   const pathname = usePathname();
@@ -112,7 +127,12 @@ export function Sidebar() {
           <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--app-border)] px-1 md:px-4">
             <div className="flex min-w-0 items-center gap-2 overflow-hidden">
               <BrandLogo compact className="size-9 md:hidden" />
-              <BrandLogo className="hidden h-11 w-[198px] md:block" />
+              <div className="hidden min-w-0 md:block">
+                <BrandLogo className="h-11 w-[198px]" />
+                <p className="mt-0.5 pl-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-[var(--app-muted)]">
+                  Career workspace
+                </p>
+              </div>
             </div>
 
             <ActionHint
@@ -132,43 +152,60 @@ export function Sidebar() {
           </div>
 
           <nav
-            className="flex-1 space-y-1 overflow-y-auto p-1.5 md:space-y-1.5 md:p-3"
+            className="flex-1 space-y-4 overflow-y-auto px-2 py-4 md:px-3"
             aria-label="Dashboard navigation"
           >
-            {navItems.map((item) => {
-              const isActive =
-                pathname === item.href || pathname.startsWith(`${item.href}/`);
+            {navItems.map((item, index) => {
+              const isActive = isItemActive(pathname, item.href);
               const Icon = item.icon;
+              const showSection = index === 0 || navItems[index - 1].section !== item.section;
 
               return (
-                <ActionHint
-                  key={item.name}
-                  label={item.description}
-                  placement="right"
-                  className="block w-full"
-                >
-                  <Link
-                    href={item.href}
-                    title={`${item.name}: ${item.description}`}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-2 text-center text-[9px] font-medium leading-tight transition-[color,background-color,border-color] duration-200 md:min-h-0 md:flex-row md:gap-3 md:px-3 md:py-2.5 md:text-left md:text-sm ${
-                      isActive
-                        ? "border-blue-500/20 bg-blue-600/10 text-blue-400"
-                        : "border-transparent text-[var(--app-muted)] hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-text)]"
-                    }`}
+                <div key={item.name}>
+                  {showSection ? (
+                    <p className="mb-2 hidden px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--app-muted)] md:block">
+                      {item.section}
+                    </p>
+                  ) : null}
+                  <ActionHint
+                    label={item.description}
+                    placement="right"
+                    className="block w-full"
                   >
-                    <Icon className="h-5 w-5 shrink-0" />
-                    <span className="min-w-0 md:block">
-                      <span className="block truncate">{item.name}</span>
-                      <span className="hidden truncate text-[10px] font-normal text-[var(--app-muted)] md:block">
-                        {item.description}
+                    <Link
+                      href={item.href}
+                      title={`${item.name}: ${item.description}`}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`group relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-2 text-center text-[9px] font-semibold leading-tight transition-all duration-200 md:min-h-0 md:flex-row md:gap-3 md:px-3 md:py-2.5 md:text-left md:text-sm ${
+                        isActive
+                          ? "border-blue-500/25 bg-blue-500/10 text-blue-600 shadow-sm dark:text-blue-300"
+                          : "border-transparent text-[var(--app-muted)] hover:border-[var(--app-border)] hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-text)]"
+                      }`}
+                    >
+                      <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors md:size-9 ${
+                        isActive
+                          ? "bg-blue-600 text-white shadow-sm shadow-blue-900/15"
+                          : "bg-[var(--app-surface-raised)] text-[var(--app-muted)] group-hover:text-[var(--app-text)]"
+                      }`}>
+                        <Icon className="size-4" aria-hidden="true" />
                       </span>
-                    </span>
-                  </Link>
-                </ActionHint>
+                      <span className="min-w-0 md:block">
+                        <span className="block truncate">{item.name}</span>
+                        <span className="mt-0.5 hidden truncate text-[10px] font-normal text-[var(--app-muted)] md:block">
+                          {item.description}
+                        </span>
+                      </span>
+                    </Link>
+                  </ActionHint>
+                </div>
               );
             })}
           </nav>
+          <div className="hidden border-t border-[var(--app-border)] px-5 py-3 md:block">
+            <p className="text-[10px] leading-5 text-[var(--app-muted)]">
+              Small steps. Better opportunities.
+            </p>
+          </div>
         </div>
       </aside>
 
@@ -181,7 +218,7 @@ export function Sidebar() {
           <button
             type="button"
             onClick={() => setCollapsed(false)}
-            className="rounded-r-lg border border-l-0 border-[var(--app-border)] bg-[var(--app-surface-raised)] p-2 text-[var(--app-text)] shadow-lg transition-colors hover:bg-blue-600 hover:text-[var(--app-text)]"
+            className="rounded-r-lg border border-l-0 border-[var(--app-border)] bg-[var(--app-surface-raised)] p-2 text-[var(--app-text)] shadow-lg transition-colors hover:bg-blue-600 hover:text-white"
             aria-label="Show dashboard navigation"
           >
             <ChevronRight className="h-4 w-4" />
@@ -197,12 +234,11 @@ export function MobileNavigation() {
 
   return (
     <nav
-      className="flex w-full shrink-0 items-center gap-2 overflow-x-auto border-b border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2 md:hidden"
+      className="flex w-full shrink-0 items-center gap-2 overflow-x-auto border-b border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2.5 md:hidden"
       aria-label="Dashboard navigation"
     >
       {navItems.map((item) => {
-        const isActive =
-          pathname === item.href || pathname.startsWith(`${item.href}/`);
+        const isActive = isItemActive(pathname, item.href);
         const Icon = item.icon;
 
         return (
@@ -211,10 +247,10 @@ export function MobileNavigation() {
             href={item.href}
             title={item.description}
             aria-current={isActive ? "page" : undefined}
-            className={`flex min-h-10 shrink-0 items-center gap-2 rounded-lg border px-3 text-xs font-medium transition-colors ${
+            className={`flex min-h-10 shrink-0 items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold transition-all ${
               isActive
-                ? "border-blue-500/20 bg-blue-600/10 text-blue-400"
-                : "border-transparent text-[var(--app-muted)] hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-text)]"
+                ? "border-blue-600 bg-blue-600 text-white shadow-sm shadow-blue-900/15"
+                : "border-[var(--app-border)] bg-[var(--app-surface-raised)] text-[var(--app-muted)] hover:text-[var(--app-text)]"
             }`}
           >
             <Icon className="size-4 shrink-0" aria-hidden="true" />
