@@ -207,8 +207,7 @@ export function AssistantChat({
     }
 
     const visibleMessage = attachedFile
-      ? `${message}
-[Document attached: ${attachedFile.name}]`
+      ? `${message}\n[Document attached: ${attachedFile.name}]`
       : message;
     const submittedMessages = [
       ...messages,
@@ -225,8 +224,7 @@ export function AssistantChat({
       const savedContextParts: string[] = [];
       if (activeMode === "career" && user && includeProfile) {
         const profile = await fetcher<CareerProfileContext>("/career-profile");
-        savedContextParts.push(`Selected career profile:
-${JSON.stringify(profile)}`);
+        savedContextParts.push(`Selected career profile:\n${JSON.stringify(profile)}`);
       }
       if (
         activeMode === "career" &&
@@ -241,8 +239,7 @@ ${JSON.stringify(profile)}`);
         );
         if (application) {
           savedContextParts.push(
-            `Selected application:
-${JSON.stringify({
+            `Selected application:\n${JSON.stringify({
               company: application.company,
               position: application.position,
               status: application.status,
@@ -258,9 +255,7 @@ ${JSON.stringify({
       const context =
         activeMode === "career" ? typedContext.trim() || null : null;
       const savedContext = savedContextParts.length
-        ? savedContextParts.join("
-
-").slice(0, 15000)
+        ? savedContextParts.join("\n\n").slice(0, 15000)
         : null;
       let result: { reply: string };
       if (attachedFile && user) {
