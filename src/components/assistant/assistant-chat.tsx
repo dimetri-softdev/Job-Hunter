@@ -207,7 +207,8 @@ export function AssistantChat({
     }
 
     const visibleMessage = attachedFile
-      ? `${message}\n[Document attached: ${attachedFile.name}]`
+      ? `${message}
+[Document attached: ${attachedFile.name}]`
       : message;
     const submittedMessages = [
       ...messages,
@@ -224,7 +225,8 @@ export function AssistantChat({
       const savedContextParts: string[] = [];
       if (activeMode === "career" && user && includeProfile) {
         const profile = await fetcher<CareerProfileContext>("/career-profile");
-        savedContextParts.push(`Selected career profile:\n${JSON.stringify(profile)}`);
+        savedContextParts.push(`Selected career profile:
+${JSON.stringify(profile)}`);
       }
       if (
         activeMode === "career" &&
@@ -239,7 +241,8 @@ export function AssistantChat({
         );
         if (application) {
           savedContextParts.push(
-            `Selected application:\n${JSON.stringify({
+            `Selected application:
+${JSON.stringify({
               company: application.company,
               position: application.position,
               status: application.status,
@@ -255,7 +258,9 @@ export function AssistantChat({
       const context =
         activeMode === "career" ? typedContext.trim() || null : null;
       const savedContext = savedContextParts.length
-        ? savedContextParts.join("\n\n").slice(0, 15000)
+        ? savedContextParts.join("
+
+").slice(0, 15000)
         : null;
       let result: { reply: string };
       if (attachedFile && user) {
@@ -367,7 +372,16 @@ export function AssistantChat({
                 : "Friendly help using JobHunter"}
             </p>
           </div>
-          <button\n            type="button"\n            onClick={toggleTheme}\n            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}\n            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}\n            className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] text-[var(--app-muted)] transition hover:text-[var(--app-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"\n          >\n            {theme === "light" ? <Moon className="size-4" aria-hidden="true" /> : <Sun className="size-4" aria-hidden="true" />}\n          </button>\n          {messages.length > 0 && (
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] text-[var(--app-muted)] transition hover:text-[var(--app-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+          >
+            {theme === "light" ? <Moon className="size-4" aria-hidden="true" /> : <Sun className="size-4" aria-hidden="true" />}
+          </button>
+          {messages.length > 0 && (
             <button
               type="button"
               onClick={clearConversation}
