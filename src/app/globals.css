@@ -178,19 +178,19 @@
 
 
 /* Light theme compatibility for legacy dark-only utility classes. */
-:root[data-theme="light"] .app-shell :is(h1, h2, h3, h4, p, label, legend, td, th, li).text-white,
-:root[data-theme="light"] .app-shell :is(h1, h2, h3, h4, p, label, legend, td, th, li).text-slate-100,
-:root[data-theme="light"] .app-shell :is(h1, h2, h3, h4, p, label, legend, td, th, li).text-slate-200,
-:root[data-theme="light"] .app-shell :is(h1, h2, h3, h4, p, label, legend, td, th, li).text-slate-300,
-:root[data-theme="light"] .app-shell :is(a).text-slate-100,
-:root[data-theme="light"] .app-shell :is(a).text-slate-200,
-:root[data-theme="light"] .app-shell :is(a).text-slate-300 {
+:root[data-theme="light"] :is(h1, h2, h3, h4, p, label, legend, td, th, li).text-white,
+:root[data-theme="light"] :is(h1, h2, h3, h4, p, label, legend, td, th, li).text-slate-100,
+:root[data-theme="light"] :is(h1, h2, h3, h4, p, label, legend, td, th, li).text-slate-200,
+:root[data-theme="light"] :is(h1, h2, h3, h4, p, label, legend, td, th, li).text-slate-300,
+:root[data-theme="light"] :is(a).text-slate-100,
+:root[data-theme="light"] :is(a).text-slate-200,
+:root[data-theme="light"] :is(a).text-slate-300 {
   color: var(--app-text) !important;
 }
 
-:root[data-theme="light"] .app-shell :is(input, textarea, select).text-white,
-:root[data-theme="light"] .app-shell :is(input, textarea, select).text-slate-100,
-:root[data-theme="light"] .app-shell :is(input, textarea, select).text-slate-200 {
+:root[data-theme="light"] :is(input, textarea, select).text-white,
+:root[data-theme="light"] :is(input, textarea, select).text-slate-100,
+:root[data-theme="light"] :is(input, textarea, select).text-slate-200 {
   color: var(--app-text) !important;
 }
 
@@ -207,7 +207,7 @@
   border-color: var(--app-border) !important;
 }
 
-:root[data-theme="light"] .app-shell [class*="divide-[#"] > :not([hidden]) ~ :not([hidden]) {
+:root[data-theme="light"] [class*="divide-[#"] > :not([hidden]) ~ :not([hidden]) {
   border-color: var(--app-border) !important;
 }
 
@@ -215,8 +215,8 @@
   color: var(--app-text);
 }
 
-:root[data-theme="light"] .app-shell input::placeholder,
-:root[data-theme="light"] .app-shell textarea::placeholder {
+:root[data-theme="light"] input::placeholder,
+:root[data-theme="light"] textarea::placeholder {
   color: #667085;
   opacity: 1;
 }
