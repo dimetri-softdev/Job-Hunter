@@ -292,3 +292,27 @@
 :root[data-theme="light"] .assistant-chat [class*="bg-gradient-to-br"] .text-white {
   color: #ffffff !important;
 }
+
+
+/* Keep secondary assistant controls readable in the light theme. */
+:root[data-theme="light"] .assistant-chat [class*="text-[var(--app-muted)]"] {
+  color: #475569 !important;
+}
+:root[data-theme="light"] .assistant-chat [class*="text-[var(--app-text)]/"] {
+  color: #334155 !important;
+}
+:root[data-theme="light"] .assistant-chat button:disabled {
+  opacity: 0.72;
+}
+:root[data-theme="light"] .assistant-chat button:disabled,
+:root[data-theme="light"] .assistant-chat button:disabled [class*="text-blue-100"],
+:root[data-theme="light"] .assistant-chat button:disabled [class*="text-blue-200"] {
+  color: #64748b !important;
+}
+:root[data-theme="light"] .assistant-chat [class*="text-emerald-200"] {
+  color: #047857 !important;
+}
+:root[data-theme="light"] .assistant-chat [class*="text-amber-100"],
+:root[data-theme="light"] .assistant-chat [class*="text-amber-200"] {
+  color: #854d0e !important;
+}
