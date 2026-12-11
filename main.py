@@ -20,6 +20,7 @@ from google import genai
 from google.genai import types as genai_types
 
 from dotenv import load_dotenv
+import sentry_sdk
 
 # Load environment variables from .env file
 load_dotenv()
@@ -81,6 +82,43 @@ from api.services.roadmaps import build_roadmap_continuation, build_roadmap_data
 
 logger = logging.getLogger(__name__)
 
+def _scrub_sentry_event(event: dict[str, Any], hint: dict[str, Any]) -> dict[str, Any]:
+    """Remove personal and request-specific data before an error leaves the API."""
+    event.pop("user", None)
+
+    request_data = event.get("request")
+    if isinstance(request_data, dict):
+        for field in ("data", "cookies", "headers", "query_string", "env"):
+            request_data.pop(field, None)
+
+        request_url = request_data.get("url")
+        if isinstance(request_url, str):
+            parsed_url = urlparse(request_url)
+            request_data["url"] = parsed_url._replace(
+                query="", fragment=""
+            ).geturl()
+
+    return event
+
+
+# Sentry is optional: without SENTRY_DSN the SDK remains disabled.
+# Request bodies, identity, headers, cookies and query parameters are excluded.
+sentry_sdk.init(
+    dsn=os.getenv("SENTRY_DSN") or None,
+    environment=os.getenv("SENTRY_ENVIRONMENT", "production"),
+    release=os.getenv("SENTRY_RELEASE") or None,
+    sample_rate=1.0,
+    traces_sample_rate=0.0,
+    before_send=_scrub_sentry_event,
+    data_collection={
+        "user_info": False,
+        "http_bodies": [],
+        "database_query_data": False,
+        "gen_ai": {"inputs": False, "outputs": False},
+        "mcp": {"inputs": False, "outputs": False},
+    },
+)
+
 # 1. Database & AI Client Initialization
 db = Prisma()
 groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
@@ -116,6 +154,12 @@ async def handle_unexpected_exception(request: Request, exc: Exception) -> JSONR
         request.url.path,
         exc_info=(type(exc), exc, exc.__traceback__),
     )
+    try:
+        sentry_sdk.capture_exception(exc)
+    except Exception:
+        # Monitoring must never prevent the API from returning its safe 500 response.
+        logger.warning("Unable to report an exception to Sentry", exc_info=True)
+
     return JSONResponse(
         status_code=500,
         content={"detail": "An unexpected server error occurred. Please try again later."},
