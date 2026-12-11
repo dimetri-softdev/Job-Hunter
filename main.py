@@ -121,6 +121,21 @@ async def handle_unexpected_exception(request: Request, exc: Exception) -> JSONR
         content={"detail": "An unexpected server error occurred. Please try again later."},
     )
 
+@app.get("/health", include_in_schema=False)
+async def health_check():
+    """Report readiness only when the backend can reach its database."""
+    try:
+        await db.query_raw("SELECT 1")
+    except Exception:
+        logger.exception("Backend readiness check failed: database unavailable")
+        return JSONResponse(
+            status_code=503,
+            content={"status": "unavailable"},
+        )
+
+    return {"status": "ok"}
+
+
 # 3. Middleware Configuration
 allowed_origins = [
     "http://localhost:3000",
