@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { Bot } from "lucide-react";
 import { usePathname } from "next/navigation";
 import {
@@ -11,12 +12,26 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { AssistantChat } from "@/components/assistant/assistant-chat";
 import { ASSISTANT_OPEN_EVENT } from "@/components/assistant/assistant-launcher";
+
+const AssistantChat = dynamic(
+  () =>
+    import("@/components/assistant/assistant-chat").then(
+      (module) => module.AssistantChat,
+    ),
+  {
+    loading: () => (
+      <div className="flex h-full min-h-40 items-center justify-center text-sm text-[var(--app-muted)]">
+        Loading assistant…
+      </div>
+    ),
+  },
+);
 
 export function AssistantWidget() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const [prompt, setPrompt] = useState("");
   const hidden =
     pathname === "/assistant" ||
@@ -28,6 +43,7 @@ export function AssistantWidget() {
     function handleOpen(event: Event) {
       const detail = (event as CustomEvent<{ prompt?: string }>).detail;
       setPrompt(detail?.prompt ?? "");
+      setHasOpened(true);
       setOpen(true);
     }
 
@@ -41,6 +57,7 @@ export function AssistantWidget() {
     <Dialog
       open={open}
       onOpenChange={(nextOpen) => {
+        if (nextOpen) setHasOpened(true);
         setOpen(nextOpen);
       }}
     >
@@ -63,12 +80,14 @@ export function AssistantWidget() {
             choose to share it.
           </DialogDescription>
         </DialogHeader>
-        <AssistantChat
-          key={prompt}
-          initialPrompt={prompt}
-          compact
-          className="h-full max-h-full min-h-0 border-0"
-        />
+        {hasOpened ? (
+          <AssistantChat
+            key={prompt}
+            initialPrompt={prompt}
+            compact
+            className="h-full max-h-full min-h-0 border-0"
+          />
+        ) : null}
       </DialogContent>
     </Dialog>
   );
