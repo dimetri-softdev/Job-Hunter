@@ -3248,7 +3248,7 @@ async def delete_application_generated_content(
     user_id: str = Depends(get_current_user),
 ):
     updated = await db.query_raw(
-        'UPDATE "Application" SET "jobSummary" = NULL, "fitAssessment" = NULL, '
+        'UPDATE "Application" SET "jobSummary" = NULL, "jobAnalysis" = NULL, "fitAssessment" = NULL, '
         '"updatedAt" = NOW() WHERE "id" = $1 AND "userId" = $2 RETURNING "id"',
         application_id,
         user_id,
