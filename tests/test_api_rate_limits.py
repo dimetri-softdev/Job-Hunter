@@ -31,6 +31,8 @@ class RateLimitDatabase:
     def assert_atomic_query(query):
         if "ON CONFLICT" not in query or "RETURNING" not in query:
             raise AssertionError("Rate limit must use one atomic PostgreSQL upsert.")
+        if "$4::TIMESTAMP(3)" not in query or "$5::TIMESTAMP(3)" not in query:
+            raise AssertionError("Rate-limit datetime parameters must be explicitly cast to PostgreSQL timestamps.")
 
 
 class FrozenDateTime(datetime):
