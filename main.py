@@ -527,7 +527,7 @@ async def enforce_api_rate_limit(
     rows = await db.query_raw(
         'INSERT INTO "ApiRateLimitBucket" '
         '("id", "scope", "keyHash", "windowStart", "requestCount", "expiresAt") '
-        'VALUES ($1, $2, $3, $4, 1, $5) '
+        'VALUES ($1, $2, $3, $4::TIMESTAMP(3), 1, $5::TIMESTAMP(3)) '
         'ON CONFLICT ("scope", "keyHash", "windowStart") DO UPDATE SET '
         '"requestCount" = "ApiRateLimitBucket"."requestCount" + 1 '
         'WHERE "ApiRateLimitBucket"."requestCount" < $6 '
