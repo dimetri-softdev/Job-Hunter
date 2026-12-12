@@ -170,6 +170,7 @@ model Application {
   jobUrl         String?
   jobDescription String?
   jobSummary     String?
+  jobAnalysis    Json?
   fitAssessment  Json?
   offerDetails   Json?
   nextAction     String?
