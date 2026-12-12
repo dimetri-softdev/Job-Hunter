@@ -144,6 +144,13 @@ export function JobPostingModal({
           jobUrl: jobUrl.trim() || null,
           jobDescription: description,
           jobSummary: analysis.summary,
+          jobAnalysis: {
+            location: analysis.location,
+            workArrangement: analysis.workArrangement,
+            employmentType: analysis.employmentType,
+            summary: analysis.summary,
+            keyRequirements: analysis.keyRequirements,
+          },
           nextAction: nextAction.trim() || null,
           followUpAt: followUpAt || null,
         }),
