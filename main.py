@@ -2874,7 +2874,7 @@ async def get_applications(user_id: str = Depends(get_current_user)):
     """Fetch all job applications for the logged in user."""
     return await db.query_raw(
         'SELECT a."id", a."company", a."position", a."status", a."notes", a."createdAt", '
-        'a."jobUrl", a."jobSummary", '
+        'a."jobUrl", a."jobSummary", a."jobDescription", a."jobAnalysis", '
         '(a."jobDescription" IS NOT NULL AND BTRIM(a."jobDescription") <> \'\') AS "hasJobDescription", '
         'a."fitAssessment", a."offerDetails", a."nextAction", a."followUpAt", '
         'a."contactName", a."contactEmail", a."source", '
@@ -3248,7 +3248,7 @@ async def delete_application_generated_content(
     user_id: str = Depends(get_current_user),
 ):
     updated = await db.query_raw(
-        'UPDATE "Application" SET "jobSummary" = NULL, "fitAssessment" = NULL, '
+        'UPDATE "Application" SET "jobSummary" = NULL, "jobAnalysis" = NULL, "fitAssessment" = NULL, '
         '"updatedAt" = NOW() WHERE "id" = $1 AND "userId" = $2 RETURNING "id"',
         application_id,
         user_id,
@@ -3290,8 +3290,8 @@ async def create_application(
             'UPDATE "Application" SET "jobUrl" = $1, "jobDescription" = $2, "jobSummary" = $3, '
             '"fitAssessment" = $4::jsonb, "offerDetails" = $5::jsonb, "nextAction" = $6, '
             '"followUpAt" = CAST($7 AS DATE), "contactName" = $8, "contactEmail" = $9, '
-            '"source" = $10 '
-            'WHERE "id" = $11 AND "userId" = $12',
+            '"source" = $10, "jobAnalysis" = $11::jsonb '
+            'WHERE "id" = $12 AND "userId" = $13',
             job_url,
             payload.jobDescription,
             payload.jobSummary,
@@ -3302,6 +3302,7 @@ async def create_application(
             payload.contactName.strip() if payload.contactName else None,
             payload.contactEmail.strip() if payload.contactEmail else None,
             payload.source,
+            json.dumps(payload.jobAnalysis.dict()) if payload.jobAnalysis else None,
             new_app.id,
             user_id,
         )
@@ -3315,7 +3316,7 @@ async def create_application(
         )
         applications = await transaction.query_raw(
             'SELECT "id", "company", "position", "status", "notes", "createdAt", "jobUrl", '
-            '"jobSummary", "fitAssessment", "offerDetails", "nextAction", "followUpAt", '
+            '"jobSummary", "jobDescription", "jobAnalysis", "fitAssessment", "offerDetails", "nextAction", "followUpAt", '
             '"contactName", "contactEmail", "source", '
             '("jobDescription" IS NOT NULL AND BTRIM("jobDescription") <> \'\') AS "hasJobDescription" '
             'FROM "Application" WHERE "id" = $1 AND "userId" = $2',
