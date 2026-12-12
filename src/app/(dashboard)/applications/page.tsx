@@ -962,14 +962,12 @@ export default function ApplicationsPage() {
                           )}
                           {(app.jobSummary || app.hasJobDescription) && (
                             <Dialog>
-                              <DialogTrigger asChild>
-                                <button
-                                  type="button"
-                                  className="mt-2 inline-flex min-h-8 items-center gap-1.5 rounded-md border border-blue-500/25 px-2.5 text-[10px] font-medium text-blue-300 transition hover:bg-blue-500/10"
-                                >
-                                  <ClipboardList className="size-3" aria-hidden="true" />
-                                  View job analysis
-                                </button>
+                              <DialogTrigger
+                                type="button"
+                                className="mt-2 inline-flex min-h-8 items-center gap-1.5 rounded-md border border-blue-500/25 px-2.5 text-[10px] font-medium text-blue-300 transition hover:bg-blue-500/10"
+                              >
+                                <ClipboardList className="size-3" aria-hidden="true" />
+                                View job analysis
                               </DialogTrigger>
                               <DialogContent className="max-h-[85dvh] overflow-y-auto border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-text)] sm:max-w-2xl">
                                 <DialogHeader>
