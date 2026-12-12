@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   Building2,
   CalendarDays,
+  ClipboardList,
   Download,
   Loader2,
   Pencil,
@@ -46,6 +47,14 @@ import type {
 } from "@/lib/application-types";
 import { APPLICATION_SOURCES } from "@/lib/application-types";
 
+interface SavedJobAnalysis {
+  location?: string | null;
+  workArrangement?: string | null;
+  employmentType?: string | null;
+  summary: string;
+  keyRequirements: string[];
+}
+
 interface Application {
   id: string;
   company: string;
@@ -57,6 +66,8 @@ interface Application {
   jobUrl?: string | null;
   hasJobDescription?: boolean;
   jobSummary?: string | null;
+  jobDescription?: string | null;
+  jobAnalysis?: SavedJobAnalysis | null;
   fitAssessment?: FitAssessment | null;
   offerDetails?: OfferDetails | null;
   roadmaps?: ApplicationRoadmap[];
@@ -947,6 +958,66 @@ export default function ApplicationsPage() {
                             <div className="mt-1 max-w-xl line-clamp-2 text-[11px] leading-4 text-[var(--app-muted)]">
                               {app.jobSummary}
                             </div>
+                          )}
+                          {(app.jobSummary || app.hasJobDescription) && (
+                            <Dialog>
+                              <DialogTrigger asChild>
+                                <button
+                                  type="button"
+                                  className="mt-2 inline-flex min-h-8 items-center gap-1.5 rounded-md border border-blue-500/25 px-2.5 text-[10px] font-medium text-blue-300 transition hover:bg-blue-500/10"
+                                >
+                                  <ClipboardList className="size-3" aria-hidden="true" />
+                                  View job analysis
+                                </button>
+                              </DialogTrigger>
+                              <DialogContent className="max-h-[85dvh] overflow-y-auto border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-text)] sm:max-w-2xl">
+                                <DialogHeader>
+                                  <DialogTitle>{app.position} · {app.company}</DialogTitle>
+                                  <DialogDescription>
+                                    Your saved job-post analysis and original posting.
+                                  </DialogDescription>
+                                </DialogHeader>
+                                <div className="space-y-5 text-sm">
+                                  <section className="space-y-2">
+                                    <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--app-muted)]">Role overview</h3>
+                                    <p className="whitespace-pre-wrap text-sm leading-6 text-[var(--app-text)]">
+                                      {app.jobAnalysis?.summary || app.jobSummary || "No summary was saved for this job."}
+                                    </p>
+                                    {(app.jobAnalysis?.location || app.jobAnalysis?.workArrangement || app.jobAnalysis?.employmentType) && (
+                                      <p className="text-xs text-[var(--app-muted)]">
+                                        {[app.jobAnalysis.location, app.jobAnalysis.workArrangement, app.jobAnalysis.employmentType].filter(Boolean).join(" · ")}
+                                      </p>
+                                    )}
+                                  </section>
+                                  {Boolean(app.jobAnalysis?.keyRequirements?.length) && (
+                                    <section className="space-y-2">
+                                      <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--app-muted)]">Key requirements</h3>
+                                      <ul className="list-disc space-y-2 pl-5 text-sm leading-5 text-[var(--app-text)]">
+                                        {app.jobAnalysis?.keyRequirements.map((requirement, index) => (
+                                          <li key={index}>{requirement}</li>
+                                        ))}
+                                      </ul>
+                                    </section>
+                                  )}
+                                  {app.jobDescription && (
+                                    <section className="space-y-2 border-t border-[var(--app-border)] pt-4">
+                                      <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--app-muted)]">Original job posting</h3>
+                                      <div className="max-h-72 overflow-y-auto whitespace-pre-wrap rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] p-3 text-xs leading-5 text-[var(--app-text)]">
+                                        {app.jobDescription}
+                                      </div>
+                                    </section>
+                                  )}
+                                  {app.jobUrl && (
+                                    <a href={app.jobUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-300 hover:text-blue-200">
+                                      Open original job listing <ExternalLink className="size-3" />
+                                    </a>
+                                  )}
+                                  {!app.jobAnalysis?.keyRequirements?.length && (
+                                    <p className="text-[11px] text-[var(--app-muted)]">This job was saved before detailed requirement storage was added. Its saved summary and original posting are shown where available.</p>
+                                  )}
+                                </div>
+                              </DialogContent>
+                            </Dialog>
                           )}
                           {app.fitAssessment && (
                             <details className="mt-2 max-w-xl">
