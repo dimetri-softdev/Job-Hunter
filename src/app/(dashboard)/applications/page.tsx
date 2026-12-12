@@ -272,6 +272,7 @@ export default function ApplicationsPage() {
       replaceApplication({
         ...app,
         jobSummary: null,
+        jobAnalysis: null,
         fitAssessment: null,
       });
     } catch (deleteError: unknown) {
