@@ -39,6 +39,14 @@ class OfferDetailsRequest(BaseModel):
     workLife: Optional[int] = Field(default=None, ge=1, le=5)
 
 
+class SavedJobAnalysis(BaseModel):
+    location: Optional[str] = Field(default=None, max_length=240)
+    workArrangement: Optional[str] = Field(default=None, max_length=120)
+    employmentType: Optional[str] = Field(default=None, max_length=120)
+    summary: str = Field(default="", max_length=1200)
+    keyRequirements: list[str] = Field(default_factory=list, max_length=20)
+
+
 class ApplicationCreate(BaseModel):
     company: str
     position: str
@@ -58,6 +66,7 @@ class ApplicationCreate(BaseModel):
     jobUrl: Optional[str] = None
     jobDescription: Optional[str] = None
     jobSummary: Optional[str] = None
+    jobAnalysis: Optional[SavedJobAnalysis] = None
     fitAssessment: Optional[SavedFitAssessment] = None
     offerDetails: Optional[OfferDetailsRequest] = None
     nextAction: Optional[str] = Field(default=None, max_length=280)

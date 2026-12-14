@@ -7,6 +7,7 @@ from api.schemas.applications import (
     ApplicationActivityCreate,
     ApplicationCreate,
     ApplicationImportRequest,
+    SavedJobAnalysis,
     ApplicationUpdate,
     OfferDetailsRequest,
 )
@@ -23,6 +24,24 @@ class ApplicationSchemaTests(unittest.TestCase):
         application = ApplicationCreate(company="Example", position="Engineer")
 
         self.assertEqual(application.status, "APPLIED")
+
+    def test_saved_job_analysis_preserves_extracted_requirements(self):
+        analysis = SavedJobAnalysis(
+            location="Remote",
+            workArrangement="Remote",
+            employmentType="Full-time",
+            summary="Build and maintain web applications.",
+            keyRequirements=["Python", "PostgreSQL"],
+        )
+        application = ApplicationCreate(
+            company="Example",
+            position="Software Developer",
+            status="SAVED",
+            jobAnalysis=analysis,
+        )
+
+        self.assertEqual(application.jobAnalysis.keyRequirements, ["Python", "PostgreSQL"])
+        self.assertEqual(application.jobAnalysis.location, "Remote")
 
     def test_application_import_requires_at_least_one_application(self):
         with self.assertRaises(ValidationError):
