@@ -105,9 +105,10 @@ export function JobGapRoadmap({
             />
             <span>
               Send this application&apos;s company and role, saved job-post
-              summary, key requirements, job description, fit verdict, gaps,
-              and open questions to Groq to generate this roadmap. Your resume
-              will not be sent again.
+              summary, location, work arrangement, employment type, key
+              requirements, job description, fit verdict, gaps, and open
+              questions to Groq to generate this roadmap. Your resume will not
+              be sent again.
             </span>
           </label>
           {error && (
