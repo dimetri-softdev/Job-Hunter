@@ -1018,6 +1018,15 @@ export default function ApplicationsPage() {
                               </DialogContent>
                             </Dialog>
                           )}
+                          {(app.hasJobDescription || app.jobAnalysis || app.jobSummary) && (
+                            <JobGapRoadmap
+                              applicationId={app.id}
+                              position={app.position}
+                              onRoadmapCreated={(roadmap) =>
+                                handleRoadmapCreated(app.id, roadmap)
+                              }
+                            />
+                          )}
                           {app.fitAssessment && (
                             <details className="mt-2 max-w-xl">
                               <summary className="cursor-pointer text-[11px] font-medium text-emerald-300">
@@ -1045,16 +1054,6 @@ export default function ApplicationsPage() {
                                   View roadmap · {roadmap.title}
                                 </Link>
                               ))}
-                              {(app.fitAssessment.gaps.length > 0 ||
-                                app.fitAssessment.questionsToConfirm.length > 0) && (
-                                <JobGapRoadmap
-                                  applicationId={app.id}
-                                  position={app.position}
-                                  onRoadmapCreated={(roadmap) =>
-                                    handleRoadmapCreated(app.id, roadmap)
-                                  }
-                                />
-                              )}
                               {app.fitAssessment.gaps.length > 0 && (
                                 <JobProofSprint
                                   applicationId={app.id}
