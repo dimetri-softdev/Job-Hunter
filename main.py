@@ -2283,9 +2283,10 @@ async def match_job_fit(
     saved_application = None
     description = job_description.strip()
     if application_id:
+        # Prisma Python's find_first does not support the Prisma JS-style
+        # select argument. Fetch the owned application and read its description.
         saved_application = await db.application.find_first(
             where={"id": application_id, "userId": user_id},
-            select={"id": True, "jobDescription": True},
         )
         if not saved_application:
             raise HTTPException(status_code=404, detail="Saved job not found.")
