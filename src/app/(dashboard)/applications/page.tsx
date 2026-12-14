@@ -960,7 +960,7 @@ export default function ApplicationsPage() {
                               {app.jobSummary}
                             </div>
                           )}
-                          {(app.jobSummary || app.hasJobDescription) && (
+                          {(app.jobSummary || app.hasJobDescription || app.jobAnalysis) && (
                             <Dialog>
                               <DialogTrigger
                                 type="button"
@@ -1018,14 +1018,16 @@ export default function ApplicationsPage() {
                               </DialogContent>
                             </Dialog>
                           )}
-                          {(app.hasJobDescription || app.jobAnalysis || app.jobSummary) && (
-                            <JobGapRoadmap
-                              applicationId={app.id}
-                              position={app.position}
-                              onRoadmapCreated={(roadmap) =>
-                                handleRoadmapCreated(app.id, roadmap)
-                              }
-                            />
+                          {(app.hasJobDescription || app.jobAnalysis || app.jobSummary || app.jobDescription) && (
+                            <div className="mt-2">
+                              <JobGapRoadmap
+                                applicationId={app.id}
+                                position={app.position}
+                                onRoadmapCreated={(roadmap) =>
+                                  handleRoadmapCreated(app.id, roadmap)
+                                }
+                              />
+                            </div>
                           )}
                           {app.fitAssessment && (
                             <details className="mt-2 max-w-xl">
