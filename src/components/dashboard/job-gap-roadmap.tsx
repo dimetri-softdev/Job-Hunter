@@ -76,8 +76,8 @@ export function JobGapRoadmap({
         <DialogHeader>
           <DialogTitle className="text-white">Build a focused roadmap</DialogTitle>
           <DialogDescription>
-            Create a learning plan for {position} from this application&apos;s
-            saved fit gaps and open questions.
+            Create a learning plan for {position} using this application&apos;s
+            saved job-post analysis, key requirements, and fit-assessment gaps.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
@@ -104,9 +104,10 @@ export function JobGapRoadmap({
               className="mt-1 size-4 shrink-0 accent-blue-500"
             />
             <span>
-              Send the job title, fit verdict, gaps, and open questions to Groq
-              to generate this roadmap. Your resume and the job-post text will
-              not be sent again.
+              Send this application&apos;s company and role, saved job-post
+              summary, key requirements, job description, fit verdict, gaps,
+              and open questions to Groq to generate this roadmap. Your resume
+              will not be sent again.
             </span>
           </label>
           {error && (
