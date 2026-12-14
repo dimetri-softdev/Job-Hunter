@@ -3401,7 +3401,7 @@ async def generate_roadmap_from_fit_gaps(
         raise HTTPException(status_code=400, detail="Consent is required to send fit gaps for roadmap generation.")
 
     applications = await db.query_raw(
-        'SELECT "company", "position", "status", "jobDescription", "jobSummary", '
+        'SELECT "company", "position", "jobDescription", "jobSummary", '
         '"jobAnalysis", "fitAssessment" FROM "Application" '
         'WHERE "id" = $1 AND "userId" = $2',
         application_id,
@@ -3434,7 +3434,6 @@ async def generate_roadmap_from_fit_gaps(
     job_context = {
         "company": application.get("company"),
         "role": role,
-        "applicationStatus": application.get("status"),
         "jobSummary": str(saved_analysis.get("summary") or application.get("jobSummary") or "")[:1200],
         "location": str(saved_analysis.get("location") or "")[:200],
         "workArrangement": str(saved_analysis.get("workArrangement") or "")[:100],
