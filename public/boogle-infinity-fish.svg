@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">BOOGLE infinity fish</title>
+  <desc id="desc">An electric-blue infinity symbol flowing into a friendly fish silhouette.</desc>
+  <defs>
+    <linearGradient id="ocean" x1="12" y1="14" x2="84" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"/><stop offset=".48" stop-color="#087BFA"/><stop offset="1" stop-color="#1648D8"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="20" y1="18" x2="70" y2="70" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9F2FF"/><stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <path d="M47.8 47.8C36.5 61.1 23.2 72 14.7 62.7 5.4 52.6 17.1 35.2 31 25.7c9.3-6.4 17.2-2.4 25.8 5.3l9.3 8.3c7.4 6.6 14.6 13.1 19.1 9.4 5.3-4.3 1.8-12.5-3.4-14.3-4.1-1.4-8.6.7-13.1 4.2" fill="none" stroke="url(#ocean)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M48.2 48.1C59.5 34.8 72.8 23.9 81.3 33.2c9.3 10.1-2.4 27.5-16.3 37-9.3 6.4-17.2 2.4-25.8-5.3l-9.3-8.3c-7.4-6.6-14.6-13.1-19.1-9.4-5.3 4.3-1.8 12.5 3.4 14.3 4.1 1.4 8.6-.7 13.1-4.2" fill="none" stroke="url(#ocean)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M69 20c7-8 15-10 20-9-2 7-6 13-14 16" fill="none" stroke="url(#shine)" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="78.5" cy="47.5" r="2.5" fill="#EAFBFF"/>
+</svg>
