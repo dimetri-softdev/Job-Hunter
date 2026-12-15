@@ -137,18 +137,18 @@ export function CareerMomentum({
               </p>
             </div>
           </div>
-          <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end"> 
-            <div className="flex shrink-0 items-center gap-2 rounded-full border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-1.5">
-            <Award className="size-4 text-amber-300" />
-            <span className="text-xs font-semibold text-[var(--app-text)]">
-              {earnedCount} of {milestones.length} milestones
-            </span>
+          <div className="flex w-full min-w-0 items-center justify-between gap-3 sm:w-auto sm:justify-end">
+            <div className="flex min-w-0 items-center gap-2 rounded-full border border-[var(--app-border)] bg-[var(--app-surface)] px-2.5 py-1.5 sm:px-3">
+              <Award className="size-4 shrink-0 text-amber-300" />
+              <span className="whitespace-nowrap text-[11px] font-semibold text-[var(--app-text)] sm:text-xs">
+                {earnedCount} of {milestones.length} milestones
+              </span>
             </div>
             <DashboardSectionToggle
-            collapsed={collapsed}
-            onToggle={onToggle}
-            sectionLabel="career momentum"
-            disabled={disabled}
+              collapsed={collapsed}
+              onToggle={onToggle}
+              sectionLabel="career momentum"
+              disabled={disabled}
             />
           </div>
         </div>
@@ -199,7 +199,7 @@ export function CareerMomentum({
                   </span>
                 )}
               </div>
-              <h3 className="mt-3 text-xs font-semibold text-[var(--app-text)]">
+              <h3 className="mt-3 break-words text-xs font-semibold text-[var(--app-text)]">
                 {milestone.title}
               </h3>
               <p className="mt-1 flex-1 text-[11px] leading-4 text-[var(--app-muted)]">
@@ -221,7 +221,7 @@ export function CareerMomentum({
       )}
 
       {!collapsed && nextMilestone ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--app-border)] px-5 py-3.5 sm:px-6">
+        <div className="flex flex-col items-start gap-2.5 border-t border-[var(--app-border)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3.5">
           <p className="text-xs text-[var(--app-muted)]">
             <span className="font-medium text-[var(--app-text)]">Up next:</span>{" "}
             {nextMilestone.title} — one step at a time.
@@ -235,7 +235,7 @@ export function CareerMomentum({
           </Link>
         </div>
       ) : !collapsed ? (
-        <p className="border-t border-[var(--app-border)] px-5 py-3.5 text-xs text-[var(--app-muted)] sm:px-6">
+        <p className="border-t border-[var(--app-border)] px-4 py-3 text-xs text-[var(--app-muted)] sm:px-6 sm:py-3.5">
           You’ve reached every milestone. Keep building at your own pace.
         </p>
       ) : null}
