@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 390" role="img" aria-labelledby="title desc">
+  <title id="title">BOOGLE blue fish mascot</title>
+  <desc id="desc">A friendly futuristic blue fish swimming through glowing bubbles and flowing water trails.</desc>
+  <defs>
+    <linearGradient id="body" x1="128" y1="75" x2="395" y2="305" gradientUnits="userSpaceOnUse"><stop stop-color="#7DEBFF"/><stop offset=".35" stop-color="#26A8FF"/><stop offset=".75" stop-color="#0875E8"/><stop offset="1" stop-color="#1748C8"/></linearGradient>
+    <linearGradient id="fin" x1="345" y1="160" x2="474" y2="256" gradientUnits="userSpaceOnUse"><stop stop-color="#5EDBFF"/><stop offset="1" stop-color="#1762E9"/></linearGradient>
+    <linearGradient id="belly" x1="176" y1="210" x2="350" y2="290" gradientUnits="userSpaceOnUse"><stop stop-color="#E7FCFF"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient>
+    <radialGradient id="shine" cx="0" cy="0" r="1" gradientTransform="matrix(95 0 0 72 207 119)" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <ellipse cx="273" cy="210" rx="178" ry="130" fill="#087BFA" opacity=".18" filter="url(#glow)"/>
+  <path d="M375 181c57-64 99-78 112-74-4 43-27 83-75 104 49 14 76 47 81 83-44-4-86-28-124-75" fill="url(#fin)" stroke="#70E4FF" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M235 90c12-34 42-52 65-54-4 28-20 53-50 68m-91 141c-28 26-38 54-35 76 31-10 55-31 69-63" fill="url(#fin)" stroke="#70E4FF" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M100 190c43-73 113-113 201-108 89 5 153 61 171 132-18 78-90 131-179 130-88-1-156-47-193-119-8-15-8-20 0-35Z" fill="url(#body)" stroke="#9BEAFF" stroke-width="5"/>
+  <path d="M115 207c42-42 102-66 166-61 65 5 117 39 153 84-35 61-94 96-163 96-71 0-127-34-156-92-4-9-4-18 0-27Z" fill="url(#belly)" opacity=".92"/>
+  <path d="M110 181c51-72 125-104 206-89 38 7 71 24 97 50-66-24-131-23-190 0-46 18-83 45-113 80-9-12-9-26 0-41Z" fill="url(#shine)"/>
+  <path d="M187 91c-10-28-2-50 12-65 16 24 21 47 15 70m64-1c8-29 28-45 50-49-2 28-15 51-42 67" fill="url(#fin)" stroke="#A3F1FF" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="334" cy="159" rx="42" ry="47" fill="#E9FCFF" stroke="#0B5ACB" stroke-width="5"/>
+  <ellipse cx="343" cy="164" rx="25" ry="30" fill="#102C66"/>
+  <ellipse cx="350" cy="151" rx="10" ry="12" fill="#fff"/>
+  <circle cx="325" cy="142" r="5" fill="#fff"/>
+  <path d="M389 228c-17 17-37 23-58 18" fill="none" stroke="#0754B8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M403 214c-12 10-23 13-34 10" fill="none" stroke="#E8FCFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M174 279c31 17 63 23 95 19" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="85" cy="100" r="11" fill="none" stroke="#65DFFF" stroke-width="3" opacity=".8"/><circle cx="445" cy="62" r="8" fill="none" stroke="#65DFFF" stroke-width="3" opacity=".8"/><circle cx="465" cy="318" r="13" fill="none" stroke="#65DFFF" stroke-width="3" opacity=".6"/><circle cx="57" cy="286" r="5" fill="#38BDF8"/><circle cx="408" cy="34" r="4" fill="#38BDF8"/>
+  <path d="M36 158c22-18 44-18 64-3m342 119c20 8 31 20 38 37" fill="none" stroke="#168BFF" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+</svg>
