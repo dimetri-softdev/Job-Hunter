@@ -53,7 +53,7 @@ export default function HomePage() {
                 Make your next move <span className="bg-gradient-to-r from-sky-300 via-blue-400 to-cyan-200 bg-clip-text text-transparent">count.</span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-blue-100/75 sm:text-lg sm:leading-8">
-                Your job search shouldn't feel like a maze. Bring opportunities, applications, skill-building and interview preparation into one focused space—with a clear next step at every stage.
+                Your job search shouldn&apos;t feel like a maze. Bring opportunities, applications, skill-building and interview preparation into one focused space—with a clear next step at every stage.
               </p>
               <p className="mt-5 text-xs font-bold uppercase leading-6 tracking-[.13em] text-sky-300 sm:text-sm">
                 Build Opportunities. Organise. Grow. Learn. Evolve.
