@@ -165,15 +165,15 @@ export function ApplicationReminderSettings() {
   }
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-[#252836] bg-[#12131a]">
-      <div className="border-b border-[#1f212d] px-5 py-5 sm:px-6">
+    <section className="overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-raised)]">
+      <div className="border-b border-[var(--app-border)] px-4 py-4 sm:px-6 sm:py-5">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-200">
+          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-500">
             <Bell className="size-4" />
           </span>
           <div>
-            <h2 className="text-sm font-semibold text-white">Follow-up reminders</h2>
-            <p className="mt-1 max-w-2xl text-xs leading-5 text-slate-400">
+            <h2 className="text-sm font-semibold text-[var(--app-text)]">Follow-up reminders</h2>
+            <p className="mt-1 max-w-2xl text-xs leading-5 text-[var(--app-muted)]">
               Get a nudge when an application follow-up date arrives. You can
               change either reminder option at any time.
             </p>
@@ -181,11 +181,11 @@ export function ApplicationReminderSettings() {
         </div>
       </div>
 
-      <div className="space-y-5 px-5 py-5 sm:px-6">
+      <div className="space-y-5 px-4 py-4 sm:px-6 sm:py-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-xl">
-            <p className="text-sm font-medium text-slate-200">Email reminders</p>
-            <p className="mt-1 text-xs leading-5 text-slate-400">
+            <p className="text-sm font-medium text-[var(--app-text)]">Email reminders</p>
+            <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
               Receive one email for each due application at your account email.
               {preferences?.emailAvailable
                 ? "Email reminders can arrive when you are away from JobHunter."
@@ -205,7 +205,7 @@ export function ApplicationReminderSettings() {
             className={`rounded-lg border px-3 py-2 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
               preferences?.emailEnabled
                 ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
-                : "border-[#303342] bg-[#0d0e14] text-slate-300"
+                : "border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-text)]"
             }`}
           >
             {saving
@@ -218,10 +218,10 @@ export function ApplicationReminderSettings() {
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#1f212d] pt-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--app-border)] pt-5">
           <div className="max-w-xl">
-            <p className="text-sm font-medium text-slate-200">Browser notifications</p>
-            <p className="mt-1 text-xs leading-5 text-slate-400">
+            <p className="text-sm font-medium text-[var(--app-text)]">Browser notifications</p>
+            <p className="mt-1 text-xs leading-5 text-[var(--app-muted)]">
               These alerts work only while JobHunter is open in this browser.
               Your browser may require permission and a secure connection.
             </p>
