@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 112" role="img" aria-labelledby="title desc">
+  <title id="title">BOOGLE — Your future, in motion.</title>
+  <desc id="desc">BOOGLE wordmark with an electric-blue infinity fish symbol.</desc>
+  <defs>
+    <linearGradient id="ocean" x1="12" y1="14" x2="84" y2="82" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset=".48" stop-color="#087BFA"/><stop offset="1" stop-color="#1648D8"/></linearGradient>
+  </defs>
+  <g transform="translate(0 5) scale(1.03)"><path d="M47.8 47.8C36.5 61.1 23.2 72 14.7 62.7 5.4 52.6 17.1 35.2 31 25.7c9.3-6.4 17.2-2.4 25.8 5.3l9.3 8.3c7.4 6.6 14.6 13.1 19.1 9.4 5.3-4.3 1.8-12.5-3.4-14.3-4.1-1.4-8.6.7-13.1 4.2" fill="none" stroke="url(#ocean)" stroke-width="9" stroke-linecap="round"/><path d="M48.2 48.1C59.5 34.8 72.8 23.9 81.3 33.2c9.3 10.1-2.4 27.5-16.3 37-9.3 6.4-17.2 2.4-25.8-5.3l-9.3-8.3c-7.4-6.6-14.6-13.1-19.1-9.4-5.3 4.3-1.8 12.5 3.4 14.3 4.1 1.4 8.6-.7 13.1-4.2" fill="none" stroke="url(#ocean)" stroke-width="9" stroke-linecap="round"/></g>
+  <text x="108" y="57" fill="#F8FAFC" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="43" font-weight="800" letter-spacing="-1.8">BOOGLE</text>
+  <text x="111" y="79" fill="#7DD3FC" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing=".2">Build Opportunities. Organise. Grow. Learn. Evolve.</text>
+  <text x="111" y="98" fill="#CBD5E1" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-style="italic">Your future, in motion.</text>
+</svg>
