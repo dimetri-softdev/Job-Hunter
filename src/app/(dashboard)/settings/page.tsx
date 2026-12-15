@@ -9,6 +9,7 @@ import {
   GraduationCap,
   Loader2,
   Sparkles,
+  ShieldCheck,
   Target,
   User,
 } from "lucide-react";
@@ -18,6 +19,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { fetcher } from "@/lib/api";
 import { DashboardPageHeader } from "@/components/dashboard/page-header";
 import { ApplicationReminderSettings } from "@/components/dashboard/application-reminders";
+import {
+  setAssistantContextConsent,
+  useAssistantContextConsent,
+} from "@/lib/assistant-consent";
 
 interface UserProfile {
   id: string;
@@ -118,6 +123,7 @@ const emptyApplicationProfile: ApplicationProfileRecord = {
 
 export default function SettingsPage() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
+  const assistantContextConsent = useAssistantContextConsent(profile?.id);
   const [careerProfile, setCareerProfile] = useState(emptyCareerProfile);
   const [applicationProfile, setApplicationProfile] =
     useState<ApplicationProfileRecord>(emptyApplicationProfile);
@@ -339,6 +345,34 @@ export default function SettingsPage() {
       ) : profile ? (
         <div className="space-y-6">
           <ApplicationReminderSettings />
+          <section className="overflow-hidden rounded-2xl border border-[#252836] bg-[var(--app-surface-raised)]">
+            <div className="flex items-start gap-3 border-b border-[var(--app-border)] px-5 py-5 sm:px-6">
+              <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-300">
+                <ShieldCheck className="size-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h2 className="text-sm font-semibold text-white">Boogly saved-data access</h2>
+                <p className="mt-1 max-w-2xl text-xs leading-5 text-[var(--app-muted)]">
+                  Choose whether Boogly can use your saved career profile to personalise career conversations. Your profile is only sent when you use Career mode. You can change this setting at any time.
+                </p>
+              </div>
+              <label className="inline-flex shrink-0 items-center gap-2 text-xs font-medium text-[var(--app-text)]">
+                <input
+                  type="checkbox"
+                  checked={assistantContextConsent}
+                  onChange={(event) =>
+                    setAssistantContextConsent(profile.id, event.target.checked)
+                  }
+                  className="size-4 accent-blue-500"
+                  aria-label="Allow Boogly to use my saved career profile"
+                />
+                {assistantContextConsent ? "On" : "Off"}
+              </label>
+            </div>
+            <p className="px-5 py-3 text-[11px] leading-5 text-[var(--app-muted)] sm:px-6">
+              This permission is stored on this device. Turning it off stops Boogly from including your saved career profile in new messages.
+            </p>
+          </section>
           <section className="overflow-hidden rounded-2xl border border-[#252836] bg-[var(--app-surface-raised)]">
             <div className="flex flex-wrap items-center gap-4 bg-gradient-to-r from-blue-500/[0.09] via-transparent to-violet-500/[0.06] p-5 sm:p-6">
               <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10 text-xl font-semibold text-blue-200">
