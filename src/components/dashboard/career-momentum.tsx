@@ -118,9 +118,9 @@ export function CareerMomentum({
       aria-labelledby="career-momentum-heading"
       className="overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-raised)]"
     >
-      <div className="border-b border-[var(--app-border)] bg-gradient-to-r from-blue-500/[0.08] via-transparent to-violet-500/[0.06] px-5 py-5 sm:px-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-3">
+      <div className="border-b border-[var(--app-border)] bg-gradient-to-r from-blue-500/[0.08] via-transparent to-violet-500/[0.06] px-4 py-4 sm:px-6 sm:py-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+          <div className="flex min-w-0 items-start gap-3">
             <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-300">
               <Sparkles className="size-5" />
             </span>
@@ -137,18 +137,20 @@ export function CareerMomentum({
               </p>
             </div>
           </div>
-          <div className="flex shrink-0 items-center gap-2 rounded-full border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-1.5">
+          <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end"> 
+            <div className="flex shrink-0 items-center gap-2 rounded-full border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-1.5">
             <Award className="size-4 text-amber-300" />
             <span className="text-xs font-semibold text-[var(--app-text)]">
               {earnedCount} of {milestones.length} milestones
             </span>
-          </div>
-          <DashboardSectionToggle
+            </div>
+            <DashboardSectionToggle
             collapsed={collapsed}
             onToggle={onToggle}
             sectionLabel="career momentum"
             disabled={disabled}
-          />
+            />
+          </div>
         </div>
         {!collapsed && (
           <div
@@ -168,13 +170,13 @@ export function CareerMomentum({
       </div>
 
       {!collapsed && (
-        <div className="grid gap-2.5 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-3 2xl:grid-cols-5">
+        <div className="grid gap-2 p-3 sm:grid-cols-2 sm:gap-2.5 sm:p-5 lg:grid-cols-3 2xl:grid-cols-5">
         {milestones.map((milestone) => {
           const Icon = milestone.icon;
           return (
             <div
               key={milestone.title}
-              className={`flex min-h-32 flex-col rounded-xl border p-3.5 transition-colors ${
+              className={`flex min-h-28 flex-col rounded-xl border p-3 transition-colors sm:min-h-32 sm:p-3.5 ${
                 milestone.earned
                   ? milestone.style.unlocked
                   : "border-[var(--app-border)] bg-[var(--app-surface)]"
