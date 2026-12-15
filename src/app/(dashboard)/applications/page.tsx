@@ -465,7 +465,10 @@ export default function ApplicationsPage() {
   useEffect(() => {
     if (loading || !window.location.hash) return;
     const applicationId = decodeURIComponent(window.location.hash.slice(1));
-    document.getElementById(applicationId)?.scrollIntoView({
+    const target = window.matchMedia("(min-width: 768px)").matches
+      ? document.getElementById(`application-table-${applicationId}`)
+      : document.getElementById(applicationId);
+    target?.scrollIntoView({
       behavior: "smooth",
       block: "center",
     });
@@ -884,9 +887,12 @@ export default function ApplicationsPage() {
         </section>
       )}
 
-      {applications.length > 0 && (
-        <div className="space-y-3 md:hidden" aria-label="Applications">
-          {filteredApplications.length === 0 ? (
+      <div className="space-y-3 md:hidden" aria-label="Applications">
+        {applications.length === 0 ? (
+          <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-8 text-center text-xs text-[var(--app-muted)]">
+            No applications recorded for this account.
+          </div>
+        ) : filteredApplications.length === 0 ? (
             <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-6 text-center text-xs text-[var(--app-muted)]">
               <p>No applications match these filters.</p>
               <button
@@ -1033,8 +1039,7 @@ export default function ApplicationsPage() {
               </article>
             );
           })}
-        </div>
-      )}
+      </div>
 
       <div className="hidden md:block bg-[var(--app-surface-raised)] border border-[var(--app-border)] rounded-2xl overflow-hidden">
         {applications.length === 0 ? (
@@ -1074,7 +1079,7 @@ export default function ApplicationsPage() {
                 ) : filteredApplications.map((app) => (
                   <tr
                     key={app.id}
-                    id={`application-${app.id}`}
+                    id={`application-table-${app.id}`}
                     className="scroll-mt-6 hover:bg-[#181a24] transition-colors"
                   >
                     <td className="p-4">
