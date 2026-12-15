@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, Award, Bot, BriefcaseBusiness, Check,
-  Compass, FileSearch, FileText, ListChecks, MessageSquareText, ShieldCheck,
+  Compass, FileText, MessageSquareText, ShieldCheck,
   Sparkles, Target, UserRound, Waves,
 } from "lucide-react";
 import { PublicSiteFooter } from "@/components/public-site-footer";
