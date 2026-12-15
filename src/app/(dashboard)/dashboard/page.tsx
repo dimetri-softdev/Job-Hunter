@@ -507,31 +507,31 @@ export default function DashboardPage() {
                     {upcomingFollowUps} due this week
                   </span>
                 </div>
-                <ul className="divide-y divide-[var(--app-border)]">
+                <ul className="space-y-2 sm:space-y-0 sm:divide-y sm:divide-[var(--app-border)]">
                   {dueFollowUps.slice(0, 5).map((application) => (
                     <li
                       key={application.id}
-                      className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+                      className="flex min-w-0 flex-col gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:py-3 sm:first:pt-0 sm:last:pb-0"
                     >
                       <Link
                         href={`/applications#application-${application.id}`}
-                        className="min-w-0 hover:text-blue-300"
+                        className="min-w-0 flex-1 hover:text-blue-300"
                       >
-                        <p className="truncate text-xs font-medium text-[var(--app-text)]">
+                        <p className="break-words text-xs font-semibold leading-5 text-[var(--app-text)]">
                           {application.company} · {application.position}
                         </p>
-                        <p className="mt-1 truncate text-[11px] text-[var(--app-muted)]">
+                        <p className="mt-1 break-words text-[11px] leading-4 text-[var(--app-muted)]">
                           {application.nextAction ||
                             "Follow up on this application"}
                         </p>
                       </Link>
                       <span
-                        className={`shrink-0 text-[11px] ${
+                        className={`inline-flex w-fit shrink-0 items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold ${
                           application.daysUntil < 0
-                            ? "text-rose-300"
+                            ? "border-rose-500/20 bg-rose-500/10 text-rose-300"
                             : application.daysUntil === 0
-                              ? "text-amber-200"
-                              : "text-[var(--app-muted)]"
+                              ? "border-amber-500/20 bg-amber-500/10 text-amber-200"
+                              : "border-[var(--app-border)] bg-[var(--app-surface-raised)] text-[var(--app-muted)]"
                         }`}
                       >
                         {getFollowUpLabel(application.daysUntil)}
