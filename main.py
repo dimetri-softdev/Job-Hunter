@@ -1791,7 +1791,7 @@ async def generate_signed_in_assistant_reply(
     daily_event_id = await reserve_assistant_daily_usage(user_id, request)
     system_prompt = (
         BOOGLY_CORE_PROMPT
-        + "\\n\\n"
+        + "\n\n"
         + "For website questions, explain the relevant page and give clear steps "
         "using only the verified product guide below. "
         "Help with navigation, feature use, and ordinary troubleshooting; ask one "
@@ -1849,7 +1849,7 @@ async def chat_with_public_assistant(
     answer = generate_assistant_reply(
         system_prompt=(
             BOOGLY_CORE_PROMPT
-            + "\\n\\n"
+            + "\n\n"
             + "You are currently in public visitor-help mode. Help visitors "
             "understand the public site, account flows, and what the product can do. "
             "For personal career guidance, explain that the user must sign in. Be "
