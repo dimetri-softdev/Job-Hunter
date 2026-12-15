@@ -196,16 +196,16 @@ export function ProjectCard({
         : "bg-purple-500/10 text-purple-400 border-purple-500/20";
 
   return (
-    <div className="bg-[var(--app-surface-raised)] border border-[var(--app-border)] rounded-2xl p-6 space-y-4">
-      <div className="flex justify-between items-start">
-        <div>
-          <h3 className="text-base font-semibold text-[var(--app-text)]">{title}</h3>
-          <p className="text-xs text-[var(--app-muted)] mt-1 leading-relaxed">
+    <div className="space-y-4 rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-4 sm:p-6">
+      <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <h3 className="break-words text-base font-semibold text-[var(--app-text)]">{title}</h3>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--app-muted)]">
             {description}
           </p>
         </div>
         <span
-          className={`text-[10px] px-2.5 py-1 border rounded-md font-medium uppercase tracking-wider ${levelColor}`}
+          className={`self-start rounded-md border px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider ${levelColor}`}
         >
           {level}
         </span>
@@ -220,14 +220,14 @@ export function ProjectCard({
         {tasks.map((task) => (
           <div
             key={task.id}
-            className="flex items-center gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-bg)] p-2.5 transition hover:border-blue-500/40"
+            className="flex min-w-0 items-start gap-2.5 rounded-xl border border-[var(--app-border)] bg-[var(--app-bg)] p-2.5 transition hover:border-blue-500/40 sm:items-center sm:gap-3 sm:p-3"
           >
             <button
               type="button"
               onClick={() => onToggleTask(task.id, task.completed)}
               aria-label={`${task.completed ? "Mark incomplete" : "Mark complete"}: ${task.label}`}
               aria-pressed={task.completed}
-              className="flex min-w-0 flex-1 items-center gap-3 text-left focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="flex min-w-0 flex-1 items-start gap-2.5 text-left focus:outline-none focus:ring-1 focus:ring-blue-500 sm:items-center sm:gap-3"
             >
               <span
                 className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[10px] transition ${
@@ -239,7 +239,7 @@ export function ProjectCard({
                 {task.completed && "✓"}
               </span>
               <span
-                className={`text-xs ${
+                className={`min-w-0 break-words text-xs leading-relaxed ${
                   task.completed
                     ? "line-through text-[var(--app-muted)]"
                     : "text-[var(--app-text)]"
