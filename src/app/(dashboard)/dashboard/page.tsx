@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BriefcaseBusiness, CalendarClock, CheckCircle2, Eye, EyeOff, GraduationCap, Loader2 } from "lucide-react";
 import { DashboardSectionToggle } from "@/components/dashboard/dashboard-section-toggle";
 import { FirstSteps } from "@/components/dashboard/first-steps";
+import { TodaysPriorities, type DashboardPriority } from "@/components/dashboard/todays-priorities";
 import { ProjectCard } from "@/components/dashboard/project-card";
 import { SavedRoadmaps } from "@/components/dashboard/saved-roadmaps";
 import { GeneratorModal } from "@/components/dashboard/generator-modal";
@@ -271,6 +272,43 @@ export default function DashboardPage() {
   const upcomingFollowUps = dueFollowUps.filter(
     (application) => application.daysUntil >= 0,
   ).length;
+  const nextLearningTask = activeRoadmap?.projects
+    .flatMap((project) =>
+      project.tasks
+        .filter((task) => !task.completed)
+        .map((task) => ({ ...task, projectTitle: project.title })),
+    )[0];
+
+  const todaysPriorities: DashboardPriority[] = [
+    ...dueFollowUps.slice(0, 2).map((application) => ({
+      id: "follow-up-" + application.id,
+      title: application.company + " · " + application.position,
+      description:
+        application.nextAction || "Review this application and complete your planned follow-up.",
+      href: "/applications#application-" + application.id,
+      label: getFollowUpLabel(application.daysUntil),
+      tone: (application.daysUntil < 0 ? "urgent" : "soon") as "urgent" | "soon",
+    })),
+    ...(nextLearningTask
+      ? [{
+          id: "task-" + nextLearningTask.id,
+          title: nextLearningTask.label,
+          description: "Continue " + nextLearningTask.projectTitle + " in your active learning roadmap.",
+          href: "/dashboard#active-roadmap",
+          label: "Learning next step",
+          tone: "next" as const,
+        }]
+      : roadmaps.length === 0
+        ? [{
+            id: "create-learning-plan",
+            title: "Create your first learning roadmap",
+            description: "Turn a target role into practical projects and tasks.",
+            href: "/roadmaps",
+            label: "Get started",
+            tone: "next" as const,
+          }]
+        : []),
+  ];
   const handleRoadmapGenerated = (newRoadmap: GeneratedRoadmap) => {
     setRoadmaps((currentRoadmaps) => [
       newRoadmap,
@@ -362,6 +400,12 @@ export default function DashboardPage() {
           );
         })}
       </section>
+
+      <TodaysPriorities
+        priorities={todaysPriorities}
+        loading={followUpsLoading || roadmapsLoading}
+        error={Boolean(followUpsError || roadmapsError)}
+      />
 
       <section
         aria-label="Dashboard visibility controls"
