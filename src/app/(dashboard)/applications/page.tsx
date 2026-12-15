@@ -884,7 +884,159 @@ export default function ApplicationsPage() {
         </section>
       )}
 
-      <div className="bg-[var(--app-surface-raised)] border border-[var(--app-border)] rounded-2xl overflow-hidden">
+      {applications.length > 0 && (
+        <div className="space-y-3 md:hidden" aria-label="Applications">
+          {filteredApplications.length === 0 ? (
+            <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-6 text-center text-xs text-[var(--app-muted)]">
+              <p>No applications match these filters.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setStatusFilter("ALL");
+                  setReminderFilter("ALL");
+                }}
+                className="mt-2 min-h-9 px-3 font-medium text-blue-400 hover:text-blue-300"
+              >
+                Clear filters
+              </button>
+            </div>
+          ) : filteredApplications.map((app) => {
+            const reminder = getReminderStatus(app.followUpAt);
+            const statusLabel = STATUSES.find((status) => status.value === app.status)?.label ?? app.status;
+            return (
+              <article
+                key={app.id}
+                id={`application-${app.id}`}
+                className="min-w-0 space-y-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-4 shadow-sm"
+              >
+                <div className="flex min-w-0 items-start gap-3">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-300">
+                    <Building2 className="size-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="break-words text-sm font-semibold leading-5 text-[var(--app-text)]">{app.position}</h3>
+                    <p className="mt-0.5 break-words text-xs text-[var(--app-muted)]">{app.company}</p>
+                    <p className="mt-1 text-[10px] text-[var(--app-muted)]">
+                      Added {new Date(app.createdAt).toLocaleDateString()}
+                    </p>
+                  </div>
+                  <span className="max-w-[42%] shrink-0 rounded-full border border-[var(--app-border)] bg-[var(--app-bg)] px-2.5 py-1 text-[10px] font-medium text-[var(--app-muted)]">
+                    {statusLabel}
+                  </span>
+                </div>
+
+                <div className="grid gap-3 rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)]/60 p-3">
+                  <label className="space-y-1.5">
+                    <span className="text-[10px] font-medium uppercase tracking-wide text-[var(--app-muted)]">Application status</span>
+                    <select
+                      aria-label={`Status for ${app.position} at ${app.company}`}
+                      value={app.status}
+                      onChange={(event) => handleStatusChange(app, event.target.value)}
+                      className="h-10 w-full rounded-lg border border-blue-500/20 bg-blue-500/10 px-3 text-xs font-medium text-blue-300 outline-none focus-visible:ring-2 focus-visible:ring-blue-400/30"
+                    >
+                      {STATUSES.map((status) => (
+                        <option key={status.value} value={status.value} className="bg-[var(--app-surface)]">
+                          {status.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  {(app.nextAction || app.followUpAt) && (
+                    <div className="min-w-0 border-t border-[var(--app-border)] pt-3">
+                      <p className="text-[10px] font-medium uppercase tracking-wide text-[var(--app-muted)]">Next step</p>
+                      {app.nextAction && <p className="mt-1 break-words text-xs text-[var(--app-text)]">{app.nextAction}</p>}
+                      {app.followUpAt && (
+                        <p className={`mt-1.5 text-xs font-medium ${reminder?.className ?? "text-[var(--app-muted)]"}`}>
+                          <CalendarDays className="mr-1 inline size-3.5" aria-hidden="true" />
+                          {new Date(`${app.followUpAt.slice(0, 10)}T00:00:00`).toLocaleDateString()} · {reminder?.label ?? "Reminder scheduled"}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {(app.contactName || app.contactEmail || app.source) && (
+                  <div className="space-y-1 text-xs">
+                    {app.contactName && <p className="break-words text-[var(--app-text)]">{app.contactName}</p>}
+                    {app.contactEmail && <a href={`mailto:${app.contactEmail}`} className="block break-all text-blue-300 hover:text-blue-200">{app.contactEmail}</a>}
+                    {app.source && <p className="text-[10px] text-[var(--app-muted)]">Found via {app.source}</p>}
+                  </div>
+                )}
+
+                {app.jobSummary && <p className="line-clamp-3 break-words text-xs leading-5 text-[var(--app-muted)]">{app.jobSummary}</p>}
+                {app.jobUrl && (
+                  <a href={app.jobUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-blue-300 hover:text-blue-200">
+                    View job posting <ExternalLink className="size-3.5" />
+                  </a>
+                )}
+
+                <div className="flex flex-wrap items-center gap-2 border-t border-[var(--app-border)] pt-3">
+                  {app.jobUrl && (
+                    <ApplicationAssistant
+                      applicationId={app.id}
+                      company={app.company}
+                      position={app.position}
+                      hasJobDetails={Boolean(app.hasJobDescription || app.jobSummary)}
+                    />
+                  )}
+                  <InterviewPrep
+                    applicationId={app.id}
+                    company={app.company}
+                    position={app.position}
+                    strengths={app.fitAssessment?.strengths}
+                    gaps={app.fitAssessment?.gaps}
+                    questionsToConfirm={app.fitAssessment?.questionsToConfirm}
+                  />
+                  <ApplicationFollowUp
+                    applicationId={app.id}
+                    company={app.company}
+                    position={app.position}
+                    status={app.status}
+                    contactEmail={app.contactEmail}
+                  />
+                  {app.hasJobDescription && (
+                    <JobFitModal
+                      onApplicationSaved={handleApplicationCreated}
+                      savedApplication={app}
+                      onSavedJobFitUpdated={handleSavedJobFitUpdated}
+                      onRoadmapCreated={handleRoadmapCreated}
+                    />
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--app-border)] pt-3">
+                  <ApplicationActivity key={`${app.id}-${app.status}-mobile`} applicationId={app.id} />
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      aria-label={`Edit ${app.position} at ${app.company}`}
+                      className="min-h-9 border-[var(--app-border)] text-[var(--app-text)]"
+                      onClick={() => { setEditError(null); setEditing(app); }}
+                    >
+                      <Pencil className="size-3.5" /> Edit
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      aria-label={`Delete ${app.position} at ${app.company}`}
+                      className="min-h-9 border-rose-500/30 text-rose-300 hover:bg-rose-500/10"
+                      onClick={() => { setDeleteError(null); setDeleting(app); }}
+                    >
+                      <Trash2 className="size-3.5" /> Delete
+                    </Button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="hidden md:block bg-[var(--app-surface-raised)] border border-[var(--app-border)] rounded-2xl overflow-hidden">
         {applications.length === 0 ? (
           <div className="p-8 text-center text-[var(--app-muted)] text-xs">
             No applications recorded for this account.
