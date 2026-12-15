@@ -99,7 +99,7 @@ function ProjectProofEditor({ projectId }: { projectId: string }) {
         type="button"
         variant="ghost"
         onClick={() => void toggleEditor()}
-        className="h-8 px-2 text-[11px] text-blue-300 hover:bg-[#1f212d] hover:text-blue-200"
+        className="h-8 px-2 text-[11px] text-blue-300 hover:bg-blue-500/10 hover:text-blue-600 dark:hover:bg-[#1f212d] dark:hover:text-blue-200"
       >
         {saved ? "Edit portfolio proof" : "Record portfolio proof"}
       </Button>
@@ -137,7 +137,7 @@ function ProjectProofEditor({ projectId }: { projectId: string }) {
                     value={proofUrl}
                     onChange={(event) => setProofUrl(event.target.value)}
                     placeholder="https://..."
-                    className="h-9 border-[#2b2e3b] bg-[var(--app-bg)] text-xs text-white placeholder:text-[var(--app-muted)]"
+                    className="h-9 border-[var(--app-border)] bg-[var(--app-bg)] text-xs text-[var(--app-text)] placeholder:text-[var(--app-muted)]"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -154,7 +154,7 @@ function ProjectProofEditor({ projectId }: { projectId: string }) {
                     value={proofNotes}
                     onChange={(event) => setProofNotes(event.target.value)}
                     placeholder="Add a short note about what you built or learned"
-                    className="resize-y border-[#2b2e3b] bg-[var(--app-bg)] text-xs text-white placeholder:text-[var(--app-muted)]"
+                    className="resize-y border-[var(--app-border)] bg-[var(--app-bg)] text-xs text-[var(--app-text)] placeholder:text-[var(--app-muted)]"
                   />
                 </div>
                 {error && (
@@ -199,7 +199,7 @@ export function ProjectCard({
     <div className="bg-[var(--app-surface-raised)] border border-[var(--app-border)] rounded-2xl p-6 space-y-4">
       <div className="flex justify-between items-start">
         <div>
-          <h3 className="text-base font-semibold text-white">{title}</h3>
+          <h3 className="text-base font-semibold text-[var(--app-text)]">{title}</h3>
           <p className="text-xs text-[var(--app-muted)] mt-1 leading-relaxed">
             {description}
           </p>
@@ -220,7 +220,7 @@ export function ProjectCard({
         {tasks.map((task) => (
           <div
             key={task.id}
-            className="flex items-center gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-bg)] p-2.5 transition hover:border-slate-700"
+            className="flex items-center gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-bg)] p-2.5 transition hover:border-blue-500/40"
           >
             <button
               type="button"
@@ -233,7 +233,7 @@ export function ProjectCard({
                 className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[10px] transition ${
                   task.completed
                     ? "border-blue-600 bg-blue-600 text-white"
-                    : "border-slate-700 bg-transparent"
+                    : "border-[var(--app-border)] bg-transparent"
                 }`}
               >
                 {task.completed && "✓"}

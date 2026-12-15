@@ -391,7 +391,7 @@ export default function DashboardPage() {
                 (section) => !dashboardVisibility[section],
               )
             }
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#303342] px-3 text-xs font-medium text-[var(--app-text)] transition hover:border-slate-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--app-border)] px-3 text-xs font-medium text-[var(--app-text)] transition hover:border-blue-500/40 hover:text-blue-500 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <EyeOff className="size-3.5" aria-hidden="true" />
             Hide all
@@ -468,7 +468,7 @@ export default function DashboardPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/applications"
-              className="text-xs font-medium text-blue-300 hover:text-blue-200"
+              className="text-xs font-medium text-blue-500 hover:text-blue-600 dark:text-blue-300 dark:hover:text-blue-200"
             >
               Manage applications
             </Link>
@@ -553,7 +553,7 @@ export default function DashboardPage() {
           <div>
             <h2
               id="learning-workspace-heading"
-              className="text-sm font-semibold text-white"
+              className="text-sm font-semibold text-[var(--app-text)]"
             >
               Learning workspace
             </h2>
