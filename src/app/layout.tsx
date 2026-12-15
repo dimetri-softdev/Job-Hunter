@@ -14,13 +14,13 @@ const cloudflareAnalyticsToken =
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
-    default: "JobHunter | Make your next career move with clarity",
-    template: "%s | JobHunter",
+    default: "BOOGLE | Your future, in motion.",
+    template: "%s | BOOGLE",
   },
   description:
-    "Organize your job search, assess role fit, prepare application drafts, track progress, and plan your next career steps with JobHunter.",
-  applicationName: "JobHunter",
-  icons: { icon: "/job-hunter-lynx-mark.svg" },
+    "Build opportunities, organise your job search, grow your skills, prepare for interviews, and move your career forward with BOOGLE.",
+  applicationName: "BOOGLE",
+  icons: { icon: "/boogle-infinity-fish.svg", shortcut: "/boogle-infinity-fish.svg", apple: "/boogle-infinity-fish.svg" },
   ...(process.env.GOOGLE_SITE_VERIFICATION
     ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
     : {}),
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
     : {}),
   openGraph: {
     type: "website",
-    siteName: "JobHunter",
-    title: "JobHunter | Make your next career move with clarity",
+    siteName: "BOOGLE",
+    title: "BOOGLE | Your future, in motion.",
     description:
       "Organize your job search, assess role fit, prepare application drafts, track progress, and plan your next career steps with JobHunter.",
     url: siteUrl,

@@ -17,7 +17,7 @@ export function Header() {
         <div className="flex min-w-0 items-center gap-2">
           <BrandLogo compact className="size-9 md:hidden" />
           <BrandLogo className="hidden h-12 w-[252px] md:block" />
-          <span className="text-sm font-bold md:hidden">JobHunter</span>
+          <span className="text-sm font-extrabold tracking-tight text-blue-500 md:hidden">BOOGLE</span>
         </div>
 
         <div className="flex min-w-0 items-center gap-2 text-xs sm:gap-4">
