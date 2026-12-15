@@ -19,9 +19,11 @@ const toneStyles = {
 export function TodaysPriorities({
   priorities,
   loading,
+  error,
 }: {
   priorities: DashboardPriority[];
   loading: boolean;
+  error?: boolean;
 }) {
   return (
     <section
@@ -52,6 +54,8 @@ export function TodaysPriorities({
       <div className="p-3 sm:p-4">
         {loading ? (
           <p className="py-3 text-xs text-[var(--app-muted)]">Finding your next steps...</p>
+        ) : error ? (
+          <p role="status" className="py-3 text-xs text-[var(--app-muted)]">Priorities are unavailable right now. Your applications and learning plans are still accessible below.</p>
         ) : priorities.length > 0 ? (
           <ol className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {priorities.map((priority, index) => (
