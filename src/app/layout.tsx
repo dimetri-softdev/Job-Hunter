@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: "BOOGLE",
     title: "BOOGLE | Your future, in motion.",
     description:
-      "Organize your job search, assess role fit, prepare application drafts, track progress, and plan your next career steps with JobHunter.",
+      "Build opportunities, organise your job search, grow your skills, prepare with confidence, and keep your career moving with BOOGLE.",
     url: siteUrl,
   },
 };
