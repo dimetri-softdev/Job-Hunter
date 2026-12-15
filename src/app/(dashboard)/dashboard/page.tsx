@@ -89,6 +89,17 @@ function getFollowUpLabel(daysUntil: number) {
   return `Due in ${daysUntil} days`;
 }
 
+function formatFollowUpDate(followUpAt?: string | null) {
+  if (!followUpAt) return null;
+  const date = new Date(`${followUpAt.slice(0, 10)}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return null;
+  return new Intl.DateTimeFormat(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
+
 export default function DashboardPage() {
   const [roadmaps, setRoadmaps] = useState<GeneratedRoadmap[]>([]);
   const [activeRoadmapId, setActiveRoadmapId] = useState<string | null>(null);
@@ -451,9 +462,9 @@ export default function DashboardPage() {
 
       <section
         aria-labelledby="follow-ups-heading"
-        className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-5"
+        className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-4 sm:p-5"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <h2
               id="follow-ups-heading"
@@ -465,7 +476,7 @@ export default function DashboardPage() {
               Overdue and due within the next 7 days
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex w-full flex-wrap items-center justify-between gap-3 sm:w-auto sm:justify-end">
             <Link
               href="/applications"
               className="text-xs font-medium text-blue-500 hover:text-blue-600 dark:text-blue-300 dark:hover:text-blue-200"
@@ -482,7 +493,7 @@ export default function DashboardPage() {
         </div>
 
         {dashboardVisibility.followUps && (
-          <div className="mt-4 space-y-4">
+          <div className="mt-4 space-y-3 sm:space-y-4">
             {followUpsLoading ? (
               <div className="flex items-center gap-2 py-3 text-xs text-[var(--app-muted)]">
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -511,7 +522,7 @@ export default function DashboardPage() {
                   {dueFollowUps.slice(0, 5).map((application) => (
                     <li
                       key={application.id}
-                      className="flex min-w-0 flex-col gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:py-3 sm:first:pt-0 sm:last:pb-0"
+                      className={`flex min-w-0 flex-col gap-3 rounded-xl border p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:py-3 sm:first:pt-0 sm:last:pb-0 ${application.daysUntil < 0 ? "border-rose-500/30 bg-rose-500/[0.045] sm:border-0 sm:bg-transparent" : application.daysUntil === 0 ? "border-amber-500/30 bg-amber-500/[0.045] sm:border-0 sm:bg-transparent" : "border-[var(--app-border)] bg-[var(--app-surface)]"}`}
                     >
                       <Link
                         href={`/applications#application-${application.id}`}
@@ -525,17 +536,24 @@ export default function DashboardPage() {
                             "Follow up on this application"}
                         </p>
                       </Link>
-                      <span
-                        className={`inline-flex w-fit shrink-0 items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold ${
-                          application.daysUntil < 0
-                            ? "border-rose-500/20 bg-rose-500/10 text-rose-300"
-                            : application.daysUntil === 0
-                              ? "border-amber-500/20 bg-amber-500/10 text-amber-200"
-                              : "border-[var(--app-border)] bg-[var(--app-surface-raised)] text-[var(--app-muted)]"
-                        }`}
-                      >
-                        {getFollowUpLabel(application.daysUntil)}
-                      </span>
+                      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 sm:flex-col sm:items-end sm:justify-center">
+                        <span
+                          className={`inline-flex w-fit items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold ${
+                            application.daysUntil < 0
+                              ? "border-rose-500/25 bg-rose-500/10 text-rose-500 dark:text-rose-300"
+                              : application.daysUntil === 0
+                                ? "border-amber-500/25 bg-amber-500/10 text-amber-600 dark:text-amber-200"
+                                : "border-[var(--app-border)] bg-[var(--app-surface-raised)] text-[var(--app-muted)]"
+                          }`}
+                        >
+                          {getFollowUpLabel(application.daysUntil)}
+                        </span>
+                        {formatFollowUpDate(application.followUpAt) && (
+                          <span className="text-[10px] text-[var(--app-muted)]">
+                            {formatFollowUpDate(application.followUpAt)}
+                          </span>
+                        )}
+                      </div>
                     </li>
                   ))}
                 </ul>
