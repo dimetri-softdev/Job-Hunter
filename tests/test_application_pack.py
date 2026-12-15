@@ -103,5 +103,130 @@ class ApplicationPackRouteTests(unittest.TestCase):
         self.assertEqual(result["supportedKeywords"], ["Python"])
 
 
+    def test_retries_once_when_groq_returns_malformed_json(self):
+        class Database:
+            async def query_raw(self, query, *values):
+                if 'FROM "Application"' in query:
+                    return [{
+                        "company": "Example Co",
+                        "position": "Engineer",
+                        "jobUrl": "",
+                        "jobDescription": "Build software.",
+                        "jobSummary": "",
+                    }]
+                return [{
+                    "careerSummary": "Software engineer",
+                    "skills": "Python",
+                    "workHistory": None,
+                    "education": None,
+                    "accomplishments": None,
+                    "experienceLevel": None,
+                    "targetRoles": None,
+                }]
+
+        calls = []
+        result_payload = {
+            "coverLetter": "A concise draft.",
+            "roleSummary": "Engineering role.",
+            "evidenceToEmphasize": ["Python"],
+            "resumeSummary": "Software engineer.",
+            "resumeBullets": ["Built software."],
+            "supportedKeywords": ["Python"],
+            "verifyBeforeUsing": [],
+        }
+
+        def create_completion(**kwargs):
+            calls.append(kwargs)
+            content = "{\"coverLetter\": \"truncated"
+            if len(calls) == 2:
+                content = json.dumps(result_payload)
+            return SimpleNamespace(
+                choices=[SimpleNamespace(
+                    finish_reason="stop",
+                    message=SimpleNamespace(content=content),
+                )]
+            )
+
+        groq_client = SimpleNamespace(
+            chat=SimpleNamespace(
+                completions=SimpleNamespace(create=create_completion)
+            )
+        )
+        with (
+            patch.object(main, "db", Database()),
+            patch.object(main, "groq_client", groq_client),
+            patch.object(main, "reserve_billing_usage", new=AsyncMock()),
+        ):
+            result = asyncio.run(
+                main.prepare_application_pack(
+                    request=object(),
+                    application_id="application-123",
+                    payload=ApplicationPackRequest(aiProcessingConsent=True),
+                    user_id="user-123",
+                )
+            )
+
+        self.assertEqual(len(calls), 2)
+        self.assertIn("corrected, complete JSON object", calls[1]["messages"][-1]["content"])
+        self.assertEqual(result["coverLetter"], "A concise draft.")
+        self.assertEqual(result["resumeBullets"], ["Built software."])
+
+    def test_rejects_truncated_response_after_recovery_attempt(self):
+        class Database:
+            async def query_raw(self, query, *values):
+                if 'FROM "Application"' in query:
+                    return [{
+                        "company": "Example Co",
+                        "position": "Engineer",
+                        "jobUrl": "",
+                        "jobDescription": "Build software.",
+                        "jobSummary": "",
+                    }]
+                return [{
+                    "careerSummary": "Software engineer",
+                    "skills": "Python",
+                    "workHistory": None,
+                    "education": None,
+                    "accomplishments": None,
+                    "experienceLevel": None,
+                    "targetRoles": None,
+                }]
+
+        calls = []
+
+        def create_completion(**kwargs):
+            calls.append(kwargs)
+            return SimpleNamespace(
+                choices=[SimpleNamespace(
+                    finish_reason="length",
+                    message=SimpleNamespace(content='{"coverLetter":'),
+                )]
+            )
+
+        groq_client = SimpleNamespace(
+            chat=SimpleNamespace(
+                completions=SimpleNamespace(create=create_completion)
+            )
+        )
+        with (
+            patch.object(main, "db", Database()),
+            patch.object(main, "groq_client", groq_client),
+            patch.object(main, "reserve_billing_usage", new=AsyncMock()),
+        ):
+            with self.assertRaises(HTTPException) as raised:
+                asyncio.run(
+                    main.prepare_application_pack(
+                        request=object(),
+                        application_id="application-123",
+                        payload=ApplicationPackRequest(aiProcessingConsent=True),
+                        user_id="user-123",
+                    )
+                )
+
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(raised.exception.status_code, 502)
+        self.assertIn("complete application draft", raised.exception.detail)
+
+
 if __name__ == "__main__":
     unittest.main()
