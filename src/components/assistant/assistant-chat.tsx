@@ -202,7 +202,6 @@ export function AssistantChat({
     setAttachedFile(null);
     setFileError(null);
     setConfirmDocument(false);
-    setPendingContextPermission(null);
     setError(null);
   }
 
