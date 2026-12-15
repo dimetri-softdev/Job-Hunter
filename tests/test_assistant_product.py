@@ -2,7 +2,8 @@ import unittest
 
 from api.schemas.assistant import AssistantChatRequest, PublicAssistantRequest
 from api.services.assistant_product import (
-    ASSISTANT_PRODUCT_GUIDE,\n    BOOGLY_CORE_PROMPT,
+    ASSISTANT_PRODUCT_GUIDE,
+    BOOGLY_CORE_PROMPT,
     assistant_page_context,
 )
 
