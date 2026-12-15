@@ -47,15 +47,16 @@ export default function HomePage() {
           <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-[1.02fr_.98fr] lg:gap-4 lg:px-16 lg:py-24">
             <div className="relative z-10">
               <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/[0.08] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[.16em] text-sky-500">
-                <Waves className="size-3.5" /> Your career journey starts here
+                <Waves className="size-3.5" /> A smarter way to move your career forward
               </div>
               <h1 className="mt-7 max-w-2xl text-[2.7rem] font-extrabold leading-[1.04] tracking-[-.055em] text-[var(--app-text)] sm:text-6xl lg:text-[4.35rem]">
-                Your next opportunity is <span className="bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 bg-clip-text text-transparent">in motion.</span>
+                Turn your next career move into a <span className="bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 bg-clip-text text-transparent">clear plan.</span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-[var(--app-muted)] sm:text-lg sm:leading-8">
-                A smarter space to organise your job search, build real skills, prepare with confidence and take control of what comes next.
+                Bring your job search, skills development and interview preparation together. BOOGLE helps you understand your next step, make a plan and keep moving—with you in control.
               </p>
               <p className="mt-4 text-sm font-semibold tracking-wide text-sky-500">Build Opportunities. Organise. Grow. Learn. Evolve.</p>
+              <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-[var(--app-muted)]"><span className="rounded-full border border-[var(--app-border)] bg-[var(--app-surface)]/70 px-3 py-1.5">Discover opportunities</span><span className="rounded-full border border-[var(--app-border)] bg-[var(--app-surface)]/70 px-3 py-1.5">Prepare with purpose</span><span className="rounded-full border border-[var(--app-border)] bg-[var(--app-surface)]/70 px-3 py-1.5">Show your progress</span></div>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link href="/signup" className="inline-flex h-12 items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition hover:-translate-y-0.5 hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400">
                   Start your journey <ArrowRight className="size-4" />
