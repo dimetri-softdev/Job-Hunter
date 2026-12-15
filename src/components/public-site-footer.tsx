@@ -8,10 +8,10 @@ export function PublicSiteFooter() {
         <div>
           <Link
             href="/"
-            aria-label="JobHunter home"
+            aria-label="BOOGLE home"
             className="inline-flex items-center"
           >
-            <BrandLogo className="h-14 w-[252px]" alt="" />
+            <BrandLogo className="h-14 w-[252px]" alt="BOOGLE" />
           </Link>
           <p className="mt-2 max-w-sm text-xs leading-5 text-[var(--app-muted)]">
             A focused workspace for making your next career move with more
