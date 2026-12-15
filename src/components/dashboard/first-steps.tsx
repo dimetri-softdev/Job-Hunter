@@ -70,7 +70,7 @@ export function FirstSteps({
             <div>
               <h2
                 id="first-steps-heading"
-                className="text-sm font-semibold text-white"
+                className="text-sm font-semibold text-[var(--app-text)]"
               >
                 Your first steps
               </h2>
@@ -80,7 +80,7 @@ export function FirstSteps({
               </p>
             </div>
           </div>
-          <span className="rounded-full border border-[#303342] bg-[var(--app-surface)]/80 px-3 py-1.5 text-xs font-medium text-[var(--app-text)]">
+          <span className="rounded-full border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-1.5 text-xs font-medium text-[var(--app-text)]">
             {completedCount} of {steps.length} complete
           </span>
           <DashboardSectionToggle
@@ -92,7 +92,7 @@ export function FirstSteps({
         </div>
         {!collapsed && (
           <div
-            className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#252836]"
+            className="mt-4 h-1.5 overflow-hidden rounded-full bg-[var(--app-border)]"
             role="progressbar"
             aria-label="First steps progress"
             aria-valuemin={0}
@@ -122,7 +122,7 @@ export function FirstSteps({
                     ? "border-blue-500/30 bg-blue-500/[0.05]"
                     : isComplete
                       ? "border-emerald-500/20 bg-emerald-500/[0.035]"
-                      : "border-[#252836] bg-[var(--app-surface)]"
+                      : "border-[var(--app-border)] bg-[var(--app-surface)]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -130,7 +130,7 @@ export function FirstSteps({
                     className={`flex size-8 items-center justify-center rounded-lg border ${
                       isComplete
                         ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-300"
-                        : "border-[#303342] bg-[#151720] text-[var(--app-muted)]"
+                        : "border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-muted)]"
                     }`}
                   >
                     {isComplete ? (
@@ -155,7 +155,7 @@ export function FirstSteps({
                         : `Step ${index + 1}`}
                   </span>
                 </div>
-                <h3 className="mt-3 text-xs font-semibold text-slate-100">
+                <h3 className="mt-3 text-xs font-semibold text-[var(--app-text)]">
                   {step.title}
                 </h3>
                 <p className="mt-1 flex-1 text-[11px] leading-4 text-[var(--app-muted)]">
@@ -167,7 +167,7 @@ export function FirstSteps({
                     className={`mt-3 inline-flex w-fit items-center gap-1 text-[11px] font-semibold ${
                       isNext
                         ? "text-blue-300 hover:text-blue-200"
-                        : "text-[var(--app-muted)] hover:text-slate-200"
+                        : "text-[var(--app-muted)] hover:text-[var(--app-text)]"
                     }`}
                   >
                     {step.action}
