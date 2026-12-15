@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import {
-  Bot,
   BriefcaseBusiness,
   CircleHelp,
   FileText,
@@ -95,14 +95,15 @@ export function AssistantChat({
   const starterPrompts =
     activeMode === "career"
       ? [
-          "How can I make my experience stand out?",
-          "Help me plan my next career step",
-          "How should I prepare for an interview?",
+          "Improve my CV for the roles I want",
+          "Check how well I fit a job",
+          "Practise an interview with me",
+          "Help me build a skills plan",
         ]
       : [
-          "I’m stuck on this page. What should I do?",
-          "How do I use JobHunter for my job search?",
-          "I’m having trouble with my account. Where do I start?",
+          "I’m new to BOOGLE. Show me where to start.",
+          "How do I track a job application?",
+          "I’m having trouble with a BOOGLE feature.",
         ];
 
   useEffect(() => {
@@ -314,7 +315,7 @@ export function AssistantChat({
       setError(
         sendError instanceof Error
           ? sendError.message
-          : "The assistant could not reply. Please try again.",
+          : "Boogly could not reply just now. Please try again.",
       );
     } finally {
       setSending(false);
@@ -344,7 +345,7 @@ export function AssistantChat({
 
   return (
     <section
-      aria-label="JobHunter AI assistant"
+      aria-label="Boogly career co-pilot"
       className={`assistant-chat relative isolate flex min-h-0 flex-col overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-xl ring-1 ring-black/[0.04] ${className}`}
     >
       <div
@@ -354,12 +355,12 @@ export function AssistantChat({
       <header className="assistant-chat__header relative shrink-0 border-b border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-3 sm:px-5 sm:py-4">
         <div className="flex items-center gap-3">
           <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-blue-200/30 bg-gradient-to-br from-blue-400/30 to-indigo-500/20 text-blue-100 shadow-lg shadow-blue-950/40">
-            <Bot className="size-5" aria-hidden="true" />
+            <Image src="/boogle-fish-mascot.svg" alt="" width={42} height={42} className="size-10 object-contain" />
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <h2 className="font-semibold tracking-tight text-white">
-                JobHunter assistant
+                Boogly
               </h2>
               <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-200">
                 <span className="size-1.5 rounded-full bg-emerald-300" />
@@ -368,8 +369,8 @@ export function AssistantChat({
             </div>
             <p className="mt-0.5 text-xs text-[var(--app-text)]">
               {activeMode === "career"
-                ? "Career guidance and help using JobHunter"
-                : "Friendly help using JobHunter"}
+                ? "Your BOOGLE career co-pilot"
+                : "Your guide to using BOOGLE"}
             </p>
           </div>
           <button
@@ -456,8 +457,8 @@ export function AssistantChat({
               </p>
               <p className="mt-1.5 text-xs leading-5 text-[var(--app-text)]">
                 {activeMode === "career"
-                  ? "Ask about JobHunter or your career, or choose a prompt to get started."
-                  : "Get help navigating the website, using a feature, or troubleshooting a problem."}
+                  ? "I’m Boogly. I can help you move your career forward, one practical step at a time."
+                  : "I can show you around BOOGLE, explain a feature, or help troubleshoot a problem."}
               </p>
               {!user && (
                 <p className="mt-3 text-xs text-[var(--app-text)]">
@@ -776,7 +777,7 @@ export function AssistantChat({
           </div>
         )}
         <p className="text-[11px] leading-4 text-[var(--app-muted)]">
-          Your message, recent chat history, and the JobHunter page you’re on are
+          Your message, recent chat history, and the BOOGLE page you’re on are
           processed by our AI provider. Don’t include passwords, verification
           codes, or financial account details.{" "}
           <Link
