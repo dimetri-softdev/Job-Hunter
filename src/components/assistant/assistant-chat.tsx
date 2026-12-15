@@ -21,10 +21,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
 import { fetcher } from "@/lib/api";
-import {
-  setAssistantContextConsent,
-  useAssistantContextConsent,
-} from "@/lib/assistant-consent";
+import { useAssistantContextConsent } from "@/lib/assistant-consent";
 
 type AssistantMode = "product" | "career";
 type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -39,18 +36,6 @@ interface CareerProfileContext {
   targetRoles?: string | null;
   preferredLocation?: string | null;
   workArrangement?: string | null;
-}
-
-interface ApplicationContext {
-  id: string;
-  company: string;
-  position: string;
-  status: string;
-  notes?: string | null;
-  jobSummary?: string | null;
-  fitAssessment?: unknown;
-  nextAction?: string | null;
-  followUpAt?: string | null;
 }
 
 interface AssistantChatProps {
@@ -70,20 +55,7 @@ export function AssistantChat({
   const [mode, setMode] = useState<AssistantMode>("career");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState(initialPrompt);
-  const [typedContext, setTypedContext] = useState("");
-  const [includeProfile, setIncludeProfile] = useState(false);
-  const [includeApplication, setIncludeApplication] = useState(false);
-  const [selectedApplicationId, setSelectedApplicationId] = useState("");
-  const [applications, setApplications] = useState<ApplicationContext[] | null>(
-    null,
-  );
-  const [applicationsError, setApplicationsError] = useState<string | null>(
-    null,
-  );
   const savedContextConsent = useAssistantContextConsent(user?.id);
-  const [pendingContextPermission, setPendingContextPermission] = useState<
-    "profile" | "application" | null
-  >(null);
   const [attachedFile, setAttachedFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [confirmDocument, setConfirmDocument] = useState(false);
@@ -109,74 +81,6 @@ export function AssistantChat({
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, sending]);
-
-  useEffect(() => {
-    if (
-      !user ||
-      !savedContextConsent ||
-      !includeApplication ||
-      applications !== null
-    ) {
-      return;
-    }
-    let active = true;
-    fetcher<ApplicationContext[]>("/applications")
-      .then((result) => {
-        if (active) setApplications(result);
-      })
-      .catch((loadError: unknown) => {
-        if (active) {
-          setApplicationsError(
-            loadError instanceof Error
-              ? loadError.message
-              : "Could not load your saved applications.",
-          );
-        }
-      });
-    return () => {
-      active = false;
-    };
-  }, [applications, includeApplication, savedContextConsent, user]);
-
-  function requestSavedContextPermission(
-    kind: "profile" | "application",
-    enabled: boolean,
-  ) {
-    if (!enabled) {
-      if (kind === "profile") setIncludeProfile(false);
-      else {
-        setIncludeApplication(false);
-        setApplications(null);
-        setApplicationsError(null);
-        setSelectedApplicationId("");
-      }
-      return;
-    }
-    if (!savedContextConsent) {
-      setPendingContextPermission(kind);
-      return;
-    }
-    if (kind === "profile") setIncludeProfile(true);
-    else setIncludeApplication(true);
-  }
-
-  function allowSavedContext() {
-    if (!user || !pendingContextPermission) return;
-    setAssistantContextConsent(user.id, true);
-    if (pendingContextPermission === "profile") setIncludeProfile(true);
-    else setIncludeApplication(true);
-    setPendingContextPermission(null);
-  }
-
-  function revokeSavedContextConsent() {
-    setAssistantContextConsent(user?.id, false);
-    setIncludeProfile(false);
-    setIncludeApplication(false);
-    setApplications(null);
-    setApplicationsError(null);
-    setSelectedApplicationId("");
-    setPendingContextPermission(null);
-  }
 
   function selectDocument(file: File | undefined) {
     setFileError(null);
@@ -228,38 +132,11 @@ export function AssistantChat({
 
     try {
       const savedContextParts: string[] = [];
-      if (activeMode === "career" && user && includeProfile) {
+      if (activeMode === "career" && user && savedContextConsent) {
         const profile = await fetcher<CareerProfileContext>("/career-profile");
-        savedContextParts.push(`Selected career profile:\n${JSON.stringify(profile)}`);
+        savedContextParts.push(`Saved career profile:\n${JSON.stringify(profile)}`);
       }
-      if (
-        activeMode === "career" &&
-        user &&
-        includeApplication &&
-        selectedApplicationId
-      ) {
-        const savedApplications =
-          applications ?? (await fetcher<ApplicationContext[]>("/applications"));
-        const application = savedApplications.find(
-          (item) => item.id === selectedApplicationId,
-        );
-        if (application) {
-          savedContextParts.push(
-            `Selected application:\n${JSON.stringify({
-              company: application.company,
-              position: application.position,
-              status: application.status,
-              notes: application.notes,
-              jobSummary: application.jobSummary,
-              fitAssessment: application.fitAssessment,
-              nextAction: application.nextAction,
-              followUpAt: application.followUpAt,
-            })}`,
-          );
-        }
-      }
-      const context =
-        activeMode === "career" ? typedContext.trim() || null : null;
+      const context = null;
       const savedContext = savedContextParts.length
         ? savedContextParts.join("\n\n").slice(0, 15000)
         : null;
@@ -271,7 +148,6 @@ export function AssistantChat({
         formData.append("mode", activeMode);
         formData.append("page", pathname);
         formData.append("documentProcessingConsent", "true");
-        if (context) formData.append("context", context);
         if (savedContext) {
           formData.append("savedContext", savedContext);
           formData.append("savedContextConsent", "true");
@@ -289,7 +165,7 @@ export function AssistantChat({
             history,
             mode: activeMode,
             page: pathname,
-            context,
+            context: null,
             savedContext,
             savedContextConsent: Boolean(savedContext),
           }),
@@ -301,14 +177,8 @@ export function AssistantChat({
         });
       }
       setMessages([...submittedMessages, { role: "assistant", content: result.reply }]);
-      setTypedContext("");
       setAttachedFile(null);
       setConfirmDocument(false);
-      setIncludeProfile(false);
-      setIncludeApplication(false);
-      setSelectedApplicationId("");
-      setApplications(null);
-      setApplicationsError(null);
     } catch (sendError: unknown) {
       setMessages(messages);
       setInput(input);
@@ -330,12 +200,6 @@ export function AssistantChat({
   function clearConversation() {
     setMessages([]);
     setInput("");
-    setTypedContext("");
-    setIncludeProfile(false);
-    setIncludeApplication(false);
-    setSelectedApplicationId("");
-    setApplications(null);
-    setApplicationsError(null);
     setAttachedFile(null);
     setFileError(null);
     setConfirmDocument(false);
@@ -522,131 +386,6 @@ export function AssistantChat({
           compact ? "max-h-[55%] overflow-y-auto" : ""
         }`}
       >
-        {activeMode === "career" && (
-          <div className="space-y-2 rounded-xl border border-white/10 bg-slate-900/75 p-3 shadow-inner shadow-white/[0.03]">
-            {user && (
-              <>
-                <label className="flex items-center gap-2 text-xs text-[var(--app-text)]">
-                  <input
-                    type="checkbox"
-                    checked={includeProfile}
-                    onChange={(event) =>
-                      requestSavedContextPermission("profile", event.target.checked)
-                    }
-                    className="accent-blue-500"
-                  />
-                  Include my saved career profile in this message
-                </label>
-                <label className="flex items-center gap-2 text-xs text-[var(--app-text)]">
-                  <input
-                    type="checkbox"
-                    checked={includeApplication}
-                    onChange={(event) =>
-                      requestSavedContextPermission(
-                        "application",
-                        event.target.checked,
-                      )
-                    }
-                    className="accent-blue-500"
-                  />
-                  Include one saved application
-                </label>
-                {pendingContextPermission && (
-                  <div className="rounded-lg border border-amber-200/20 bg-amber-300/[0.06] p-3 text-xs leading-5 text-[var(--app-text)]">
-                    <p className="font-semibold text-amber-100">
-                      Allow saved information for the assistant?
-                    </p>
-                    <p className="mt-1">
-                      {pendingContextPermission === "profile"
-                        ? "Your saved career profile"
-                        : "The application you select"}{" "}
-                      will be read only when you choose it and sent with your
-                      message to our AI provider. We’ll remember this choice on
-                      this device until you turn it off.
-                    </p>
-                    <div className="mt-2 flex gap-2">
-                      <button
-                        type="button"
-                        onClick={allowSavedContext}
-                        className="rounded-lg bg-blue-500 px-3 py-1.5 font-semibold text-white hover:bg-blue-400"
-                      >
-                        Allow and continue
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setPendingContextPermission(null)}
-                        className="rounded-lg border border-white/15 px-3 py-1.5 text-[var(--app-text)] hover:bg-white/[0.06]"
-                      >
-                        Not now
-                      </button>
-                    </div>
-                  </div>
-                )}
-                {savedContextConsent && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] leading-4 text-emerald-200">
-                    <span>Saved-data sharing is enabled on this device.</span>
-                    <button
-                      type="button"
-                      onClick={revokeSavedContextConsent}
-                      className="underline underline-offset-2 hover:text-[var(--app-text)]"
-                    >
-                      Turn off
-                    </button>
-                  </div>
-                )}
-                {includeApplication && (
-                  <div className="space-y-1">
-                    <label
-                      htmlFor="assistant-application"
-                      className="text-xs text-[var(--app-muted)]"
-                    >
-                      Choose application
-                    </label>
-                    <select
-                      id="assistant-application"
-                      value={selectedApplicationId}
-                      onChange={(event) => setSelectedApplicationId(event.target.value)}
-                      className="w-full rounded-lg border border-white/15 bg-slate-950/65 px-2 py-2 text-xs text-slate-100 backdrop-blur-xl"
-                    >
-                      <option value="">Select an application</option>
-                      {(applications ?? []).map((application) => (
-                        <option key={application.id} value={application.id}>
-                          {application.position} at {application.company}
-                        </option>
-                      ))}
-                    </select>
-                    {applicationsError && (
-                      <p role="alert" className="text-xs text-rose-300">
-                        {applicationsError}
-                      </p>
-                    )}
-                  </div>
-                )}
-              </>
-            )}
-            <label
-              htmlFor="assistant-context"
-              className="block text-xs text-[var(--app-muted)]"
-            >
-              Optional context for this message (not saved by JobHunter)
-            </label>
-            <textarea
-              id="assistant-context"
-              value={typedContext}
-              onChange={(event) => setTypedContext(event.target.value)}
-              maxLength={6000}
-              rows={compact ? 2 : 3}
-              placeholder="You can paste relevant experience or a resume excerpt here."
-              className="w-full resize-y rounded-xl border border-white/15 bg-slate-950/80 px-3 py-2.5 text-xs text-white outline-none placeholder:text-[var(--app-muted)] focus-visible:border-blue-300/60 focus-visible:ring-2 focus-visible:ring-blue-400/20"
-            />
-            {!user && (
-              <p className="text-[11px] leading-4 text-[var(--app-muted)]">
-                Public chats can use text you provide here, but can’t access saved account data.
-              </p>
-            )}
-          </div>
-        )}
-
         <div className="rounded-2xl border border-white/15 bg-slate-950/85 p-2 shadow-inner shadow-black/30 transition focus-within:border-blue-300/40 focus-within:ring-2 focus-within:ring-blue-400/10">
           {user && (
             <input
