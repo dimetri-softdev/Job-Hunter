@@ -178,7 +178,7 @@ export function Sidebar() {
                       aria-current={isActive ? "page" : undefined}
                       className={`group relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-2 text-center text-[9px] font-semibold leading-tight transition-all duration-200 md:min-h-0 md:flex-row md:gap-3 md:px-3 md:py-2.5 md:text-left md:text-sm ${
                         isActive
-                          ? "border-blue-500/25 bg-blue-500/10 text-blue-600 shadow-sm dark:text-blue-300"
+                          ? "border-blue-500/30 bg-gradient-to-r from-blue-500/15 to-sky-400/5 text-blue-700 shadow-sm shadow-blue-950/5 dark:text-blue-200"
                           : "border-transparent text-[var(--app-muted)] hover:border-[var(--app-border)] hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-text)]"
                       }`}
                     >
@@ -201,10 +201,18 @@ export function Sidebar() {
               );
             })}
           </nav>
-          <div className="hidden border-t border-[var(--app-border)] px-5 py-3 md:block">
-            <p className="text-[10px] leading-5 text-[var(--app-muted)]">
-              Small steps. Better opportunities.
-            </p>
+          <div className="hidden border-t border-[var(--app-border)] bg-[var(--app-surface-raised)]/60 px-4 py-4 md:block">
+            <div className="flex items-center gap-2.5">
+              <BrandLogo compact className="size-8 shrink-0" />
+              <div className="min-w-0">
+                <p className="text-xs font-bold tracking-wide text-[var(--app-text)]">
+                  Your future, in motion.
+                </p>
+                <p className="mt-0.5 text-[10px] text-[var(--app-muted)]">
+                  Build. Grow. Evolve.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </aside>
