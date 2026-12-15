@@ -9,7 +9,7 @@ export function PublicSiteHeader() {
       <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-10 lg:px-16">
         <Link href="/" className="inline-flex items-center gap-3">
           <BrandLogo className="hidden sm:block" alt="BOOGLE" />
-          <BrandLogo compact className="sm:hidden" alt="JobHunter" />
+          <BrandLogo compact className="sm:hidden" alt="BOOGLE" />
           <span className="text-base font-extrabold tracking-tight text-[var(--app-text)] sm:text-lg">BOOGLE</span>
         </Link>
         <div className="flex items-center gap-2 text-xs sm:gap-4 sm:text-sm">
