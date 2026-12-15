@@ -139,12 +139,12 @@ export default function RoadmapsPage() {
         />
       </DashboardPageHeader>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {["all", "active", "completed"].map((tab) => (
           <button
             key={tab}
             onClick={() => setFilter(tab)}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium capitalize transition-all ${
+            className={`min-h-10 px-3.5 py-2 rounded-lg text-xs font-medium capitalize transition-all ${
               filter === tab
                 ? "bg-blue-600/20 text-blue-400 border border-blue-500/30"
                 : "text-[var(--app-muted)] hover:bg-[var(--app-surface-raised)]"
@@ -178,11 +178,11 @@ export default function RoadmapsPage() {
               <div
                 key={item.id}
                 id={`roadmap-${item.id}`}
-                className="scroll-mt-6 bg-[var(--app-surface-raised)] border border-[var(--app-border)] rounded-2xl p-5 space-y-4 flex flex-col justify-between"
+                className="min-w-0 scroll-mt-6 bg-[var(--app-surface-raised)] border border-[var(--app-border)] rounded-2xl p-4 sm:p-5 space-y-4 flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#1f212d] text-[var(--app-muted)]">
+                    <span className="max-w-full break-words text-[10px] font-mono px-2 py-1 rounded-full border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-muted)]">
                       {item.title.startsWith("Proof Sprint:")
                         ? "Proof sprint · not scored"
                         : `Score ${item.readinessScore}`}
@@ -190,7 +190,7 @@ export default function RoadmapsPage() {
                   </div>
 
                   <div>
-                    <h3 className="font-semibold text-white text-sm">
+                    <h3 className="break-words font-semibold text-[var(--app-text)] text-sm">
                       {item.title}
                     </h3>
                     <p className="text-[11px] text-[var(--app-muted)] font-mono mt-1">
@@ -209,7 +209,7 @@ export default function RoadmapsPage() {
                     </span>
                   </div>
 
-                  <div className="w-full bg-[#1f212d] h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-[var(--app-border)] h-1.5 rounded-full overflow-hidden">
                     <div
                       className="bg-blue-500 h-full rounded-full"
                       style={{ width: `${progress}%` }}
