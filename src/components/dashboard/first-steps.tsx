@@ -64,7 +64,7 @@ export function FirstSteps({
       <div className="border-b border-[var(--app-border)] bg-gradient-to-r from-blue-500/[0.08] via-transparent to-violet-500/[0.05] px-4 py-4 sm:px-6 sm:py-5">
         <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:gap-4">
           <div className="flex items-start gap-3">
-            <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-300">
+            <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-600 dark:text-blue-300">
               <Sparkles className="size-5" aria-hidden="true" />
             </span>
             <div>
@@ -146,7 +146,7 @@ export function FirstSteps({
                       isComplete
                         ? "text-emerald-300"
                         : isNext
-                          ? "text-blue-300"
+                          ? "text-blue-600 dark:text-blue-300"
                           : "text-[var(--app-muted)]"
                     }`}
                   >

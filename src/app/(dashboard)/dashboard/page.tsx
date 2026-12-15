@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { BriefcaseBusiness, CalendarClock, CheckCircle2, Eye, EyeOff, GraduationCap, Loader2 } from "lucide-react";
-import { CareerMomentum } from "@/components/dashboard/career-momentum";
 import { DashboardSectionToggle } from "@/components/dashboard/dashboard-section-toggle";
 import { FirstSteps } from "@/components/dashboard/first-steps";
 import { ProjectCard } from "@/components/dashboard/project-card";
@@ -38,7 +37,6 @@ const DASHBOARD_VISIBILITY_KEY = "jobhunter:dashboard-visibility:v1";
 
 const DASHBOARD_SECTIONS = [
   "firstSteps",
-  "careerMomentum",
   "followUps",
   "learningWorkspace",
 ] as const;
@@ -48,7 +46,6 @@ type DashboardVisibility = Record<DashboardSection, boolean>;
 
 const DEFAULT_DASHBOARD_VISIBILITY: DashboardVisibility = {
   firstSteps: true,
-  careerMomentum: true,
   followUps: true,
   learningWorkspace: true,
 };
@@ -332,8 +329,8 @@ export default function DashboardPage() {
   return (
     <div className="w-full space-y-6">
       <DashboardPageHeader
-        title="Career Dashboard"
-        description="Track your active skills roadmap, learning tracks, and project tasks."
+        title="Your career dashboard"
+        description="A clear view of your job search, next steps, and skill-building progress."
       >
         <GeneratorModal
           buttonLabel="Create learning roadmap"
@@ -368,11 +365,11 @@ export default function DashboardPage() {
 
       <section
         aria-label="Dashboard visibility controls"
-        className="flex flex-col items-start justify-between gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] px-3 py-3 sm:flex-row sm:items-center sm:px-4"
+        className="flex flex-col items-start justify-between gap-3 border-b border-[var(--app-border)] pb-4 sm:flex-row sm:items-center"
       >
         <div>
           <h2 className="text-xs font-semibold text-[var(--app-text)]">
-            Dashboard sections
+            Customize your dashboard
           </h2>
           <p className="mt-1 text-[11px] text-[var(--app-muted)]">
             Show or hide sections. Your choices are saved on this device.
@@ -443,19 +440,6 @@ export default function DashboardPage() {
             ]}
             collapsed={!dashboardVisibility.firstSteps}
             onToggle={() => toggleDashboardSection("firstSteps")}
-            disabled={!visibilityLoaded}
-          />
-        )}
-
-      {!roadmapsLoading &&
-        !followUpsLoading &&
-        !roadmapsError &&
-        !followUpsError && (
-          <CareerMomentum
-            applications={followUpApplications}
-            roadmaps={roadmaps}
-            collapsed={!dashboardVisibility.careerMomentum}
-            onToggle={() => toggleDashboardSection("careerMomentum")}
             disabled={!visibilityLoaded}
           />
         )}
@@ -588,7 +572,7 @@ export default function DashboardPage() {
         </div>
 
         {dashboardVisibility.learningWorkspace && (
-          <div className="grid grid-cols-12 items-start gap-6 p-5">
+          <div className="grid grid-cols-12 items-start gap-4 p-3 sm:gap-6 sm:p-5">
             <div
               id="active-roadmap"
               className="col-span-12 space-y-6 xl:col-span-8"
