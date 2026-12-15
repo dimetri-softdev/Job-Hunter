@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { BriefcaseBusiness, CalendarClock, CheckCircle2, Eye, EyeOff, GraduationCap, Loader2 } from "lucide-react";
 import { CareerMomentum } from "@/components/dashboard/career-momentum";
 import { DashboardSectionToggle } from "@/components/dashboard/dashboard-section-toggle";
 import { FirstSteps } from "@/components/dashboard/first-steps";
@@ -334,12 +334,33 @@ export default function DashboardPage() {
         />
       </DashboardPageHeader>
 
+      <section aria-label="Your career at a glance" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {[
+          { label: "Applications tracked", value: followUpsLoading ? "--" : followUpApplications.length, detail: "Roles in your pipeline", icon: BriefcaseBusiness, href: "/applications" },
+          { label: "Learning plans", value: roadmapsLoading ? "--" : roadmaps.length, detail: "Roadmaps created", icon: GraduationCap, href: "/roadmaps" },
+          { label: "Tasks completed", value: roadmapsLoading ? "--" : roadmaps.reduce((count, roadmap) => count + roadmap.projects.reduce((projectCount, project) => projectCount + project.tasks.filter((task) => task.completed).length, 0), 0), detail: "Small steps add up", icon: CheckCircle2, href: "/dashboard#active-roadmap" },
+          { label: "Follow-ups due", value: followUpsLoading ? "--" : dueFollowUps.length, detail: "Within the next 7 days", icon: CalendarClock, href: "/applications" },
+        ].map((metric) => {
+          const Icon = metric.icon;
+          return (
+            <Link key={metric.label} href={metric.href} className="group rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] p-4 transition hover:border-blue-500/40 hover:bg-blue-500/[0.035]">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs font-medium text-[var(--app-muted)]">{metric.label}</span>
+                <span className="flex size-9 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-400"><Icon className="size-4" aria-hidden="true" /></span>
+              </div>
+              <p className="mt-3 text-2xl font-bold tracking-tight text-[var(--app-text)]">{metric.value}</p>
+              <p className="mt-1 text-[11px] text-[var(--app-muted)]">{metric.detail}</p>
+            </Link>
+          );
+        })}
+      </section>
+
       <section
         aria-label="Dashboard visibility controls"
         className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-raised)] px-4 py-3"
       >
         <div>
-          <h2 className="text-xs font-semibold text-slate-200">
+          <h2 className="text-xs font-semibold text-[var(--app-text)]">
             Dashboard sections
           </h2>
           <p className="mt-1 text-[11px] text-[var(--app-muted)]">
@@ -356,7 +377,7 @@ export default function DashboardPage() {
                 (section) => dashboardVisibility[section],
               )
             }
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#303342] px-3 text-xs font-medium text-[var(--app-text)] transition hover:border-slate-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--app-border)] px-3 text-xs font-medium text-[var(--app-text)] transition hover:border-blue-500/40 hover:text-blue-500 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Eye className="size-3.5" aria-hidden="true" />
             Show all
@@ -436,7 +457,7 @@ export default function DashboardPage() {
           <div>
             <h2
               id="follow-ups-heading"
-              className="text-sm font-semibold text-white"
+              className="text-sm font-semibold text-[var(--app-text)]"
             >
               Application follow-ups
             </h2>
@@ -486,7 +507,7 @@ export default function DashboardPage() {
                     {upcomingFollowUps} due this week
                   </span>
                 </div>
-                <ul className="divide-y divide-[#1f212d]">
+                <ul className="divide-y divide-[var(--app-border)]">
                   {dueFollowUps.slice(0, 5).map((application) => (
                     <li
                       key={application.id}
@@ -496,7 +517,7 @@ export default function DashboardPage() {
                         href={`/applications#application-${application.id}`}
                         className="min-w-0 hover:text-blue-300"
                       >
-                        <p className="truncate text-xs font-medium text-slate-200">
+                        <p className="truncate text-xs font-medium text-[var(--app-text)]">
                           {application.company} · {application.position}
                         </p>
                         <p className="mt-1 truncate text-[11px] text-[var(--app-muted)]">
@@ -560,7 +581,7 @@ export default function DashboardPage() {
                     Overall Progress
                   </span>
                   <div className="mt-2 flex items-baseline gap-2">
-                    <span className="text-3xl font-bold text-white">
+                    <span className="text-3xl font-bold text-[var(--app-text)]">
                       {activeRoadmap ? `${progressPercentage}%` : "--"}
                     </span>
                     <span className="font-mono text-xs text-[var(--app-muted)]">
@@ -569,7 +590,7 @@ export default function DashboardPage() {
                         : "No roadmap selected"}
                     </span>
                   </div>
-                  <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#1f212d]">
+                  <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[var(--app-border)]">
                     <div
                       className="h-full bg-blue-500 transition-all duration-300"
                       style={{ width: `${progressPercentage}%` }}

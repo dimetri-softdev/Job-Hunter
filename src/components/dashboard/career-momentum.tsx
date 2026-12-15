@@ -116,7 +116,7 @@ export function CareerMomentum({
   return (
     <section
       aria-labelledby="career-momentum-heading"
-      className="overflow-hidden rounded-2xl border border-[#252836] bg-[var(--app-surface-raised)]"
+      className="overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-raised)]"
     >
       <div className="border-b border-[var(--app-border)] bg-gradient-to-r from-blue-500/[0.08] via-transparent to-violet-500/[0.06] px-5 py-5 sm:px-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -127,7 +127,7 @@ export function CareerMomentum({
             <div>
               <h2
                 id="career-momentum-heading"
-                className="text-sm font-semibold text-white"
+                className="text-sm font-semibold text-[var(--app-text)]"
               >
                 Career momentum
               </h2>
@@ -137,9 +137,9 @@ export function CareerMomentum({
               </p>
             </div>
           </div>
-          <div className="flex shrink-0 items-center gap-2 rounded-full border border-[#303342] bg-[var(--app-surface)]/80 px-3 py-1.5">
+          <div className="flex shrink-0 items-center gap-2 rounded-full border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-1.5">
             <Award className="size-4 text-amber-300" />
-            <span className="text-xs font-semibold text-slate-200">
+            <span className="text-xs font-semibold text-[var(--app-text)]">
               {earnedCount} of {milestones.length} milestones
             </span>
           </div>
@@ -152,7 +152,7 @@ export function CareerMomentum({
         </div>
         {!collapsed && (
           <div
-            className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#252836]"
+            className="mt-4 h-1.5 overflow-hidden rounded-full bg-[var(--app-border)]"
             role="progressbar"
             aria-label="Career milestones"
             aria-valuemin={0}
@@ -177,7 +177,7 @@ export function CareerMomentum({
               className={`flex min-h-32 flex-col rounded-xl border p-3.5 transition-colors ${
                 milestone.earned
                   ? milestone.style.unlocked
-                  : "border-[#252836] bg-[var(--app-surface)]"
+                  : "border-[var(--app-border)] bg-[var(--app-surface)]"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -197,7 +197,7 @@ export function CareerMomentum({
                   </span>
                 )}
               </div>
-              <h3 className="mt-3 text-xs font-semibold text-slate-100">
+              <h3 className="mt-3 text-xs font-semibold text-[var(--app-text)]">
                 {milestone.title}
               </h3>
               <p className="mt-1 flex-1 text-[11px] leading-4 text-[var(--app-muted)]">
@@ -221,7 +221,7 @@ export function CareerMomentum({
       {!collapsed && nextMilestone ? (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--app-border)] px-5 py-3.5 sm:px-6">
           <p className="text-xs text-[var(--app-muted)]">
-            <span className="font-medium text-slate-200">Up next:</span>{" "}
+            <span className="font-medium text-[var(--app-text)]">Up next:</span>{" "}
             {nextMilestone.title} — one step at a time.
           </p>
           <Link
