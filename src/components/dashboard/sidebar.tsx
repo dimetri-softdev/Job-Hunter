@@ -11,6 +11,7 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   MessageSquareText,
   FileText,
   CreditCard,
@@ -98,6 +99,13 @@ const navItems = [
     href: "/feedback",
     icon: MessageSquareText,
   },
+];
+
+const mobilePrimaryHrefs = [
+  "/dashboard",
+  "/applications",
+  "/roadmaps",
+  "/interview-practice",
 ];
 
 function isItemActive(pathname: string, href: string) {
@@ -239,33 +247,101 @@ export function Sidebar() {
 
 export function MobileNavigation() {
   const pathname = usePathname();
+  const [moreOpen, setMoreOpen] = useState(false);
+  const primaryItems = navItems.filter((item) =>
+    mobilePrimaryHrefs.includes(item.href),
+  );
+  const moreItems = navItems.filter(
+    (item) => !mobilePrimaryHrefs.includes(item.href),
+  );
+  const moreIsActive = moreItems.some((item) =>
+    isItemActive(pathname, item.href),
+  );
 
   return (
     <nav
-      className="flex w-full shrink-0 items-center gap-2 overflow-x-auto border-b border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2.5 md:hidden"
+      className="w-full shrink-0 border-b border-[var(--app-border)] bg-[var(--app-surface)] px-2 py-2 md:hidden"
       aria-label="Dashboard navigation"
     >
-      {navItems.map((item) => {
-        const isActive = isItemActive(pathname, item.href);
-        const Icon = item.icon;
+      <div className="grid grid-cols-5 gap-1">
+        {primaryItems.map((item) => {
+          const isActive = isItemActive(pathname, item.href);
+          const Icon = item.icon;
 
-        return (
-          <Link
-            key={item.name}
-            href={item.href}
-            title={item.description}
-            aria-current={isActive ? "page" : undefined}
-            className={`flex min-h-10 shrink-0 items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold transition-all ${
-              isActive
-                ? "border-blue-600 bg-blue-600 text-white shadow-sm shadow-blue-900/15"
-                : "border-[var(--app-border)] bg-[var(--app-surface-raised)] text-[var(--app-muted)] hover:text-[var(--app-text)]"
-            }`}
-          >
-            <Icon className="size-4 shrink-0" aria-hidden="true" />
-            {item.name}
-          </Link>
-        );
-      })}
+          return (
+            <Link
+              key={item.name}
+              href={item.href}
+              title={item.description}
+              aria-current={isActive ? "page" : undefined}
+              className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-1.5 text-center text-[10px] font-semibold leading-tight transition-colors ${
+                isActive
+                  ? "border-blue-600 bg-blue-600 text-white shadow-sm shadow-blue-900/15"
+                  : "border-transparent text-[var(--app-muted)] hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-text)]"
+              }`}
+            >
+              <Icon className="size-4 shrink-0" aria-hidden="true" />
+              <span className="w-full truncate">
+                {item.href === "/dashboard"
+                  ? "Home"
+                  : item.href === "/applications"
+                    ? "Applications"
+                    : item.href === "/roadmaps"
+                      ? "Learning"
+                      : "Interviews"}
+              </span>
+            </Link>
+          );
+        })}
+
+        <button
+          type="button"
+          onClick={() => setMoreOpen((open) => !open)}
+          aria-expanded={moreOpen}
+          aria-controls="mobile-more-navigation"
+          className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-1.5 text-[10px] font-semibold transition-colors ${
+            moreIsActive || moreOpen
+              ? "border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-200"
+              : "border-transparent text-[var(--app-muted)] hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-text)]"
+          }`}
+        >
+          <ChevronDown
+            className={`size-4 transition-transform ${moreOpen ? "rotate-180" : ""}`}
+            aria-hidden="true"
+          />
+          More
+        </button>
+      </div>
+
+      {moreOpen ? (
+        <div
+          id="mobile-more-navigation"
+          className="mt-2 grid grid-cols-2 gap-2 border-t border-[var(--app-border)] pt-2"
+        >
+          {moreItems.map((item) => {
+            const isActive = isItemActive(pathname, item.href);
+            const Icon = item.icon;
+
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                title={item.description}
+                aria-current={isActive ? "page" : undefined}
+                onClick={() => setMoreOpen(false)}
+                className={`flex min-h-11 min-w-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${
+                  isActive
+                    ? "border-blue-600 bg-blue-600 text-white"
+                    : "border-[var(--app-border)] bg-[var(--app-surface-raised)] text-[var(--app-muted)] hover:text-[var(--app-text)]"
+                }`}
+              >
+                <Icon className="size-4 shrink-0" aria-hidden="true" />
+                <span className="truncate">{item.name}</span>
+              </Link>
+            );
+          })}
+        </div>
+      ) : null}
     </nav>
   );
 }
