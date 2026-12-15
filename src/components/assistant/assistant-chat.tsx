@@ -136,7 +136,6 @@ export function AssistantChat({
         const profile = await fetcher<CareerProfileContext>("/career-profile");
         savedContextParts.push(`Saved career profile:\n${JSON.stringify(profile)}`);
       }
-      const context = null;
       const savedContext = savedContextParts.length
         ? savedContextParts.join("\n\n").slice(0, 15000)
         : null;
@@ -460,11 +459,7 @@ export function AssistantChat({
               disabled={
                 (!input.trim() && !attachedFile) ||
                 sending ||
-                authLoading ||
-                (activeMode === "career" &&
-                  user !== null &&
-                  includeApplication &&
-                  !selectedApplicationId)
+                authLoading
               }
               className="inline-flex h-9 shrink-0 items-center gap-2 rounded-xl bg-blue-500 px-4 text-xs font-semibold text-white shadow-md shadow-blue-950/40 transition hover:bg-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-[var(--app-muted)] disabled:shadow-none"
             >
