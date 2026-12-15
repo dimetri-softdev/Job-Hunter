@@ -8,18 +8,18 @@ export function PublicSiteHeader() {
     <header className="app-header border-b">
       <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-10 lg:px-16">
         <Link href="/" className="inline-flex items-center gap-3">
-          <BrandLogo className="hidden sm:block" alt="JobHunter" />
+          <BrandLogo className="hidden sm:block" alt="BOOGLE" />
           <BrandLogo compact className="sm:hidden" alt="JobHunter" />
-          <span className="text-base font-bold sm:text-lg">JobHunter</span>
+          <span className="text-base font-extrabold tracking-tight text-[var(--app-text)] sm:text-lg">BOOGLE</span>
         </Link>
         <div className="flex items-center gap-2 text-xs sm:gap-4 sm:text-sm">
-          <ActionHint label="See key features" className="hidden md:inline">
+          <ActionHint label="See BOOGLE features" className="hidden md:inline">
             <Link href="/#features" className="transition-colors hover:text-blue-500">Features</Link>
           </ActionHint>
           <ActionHint label="Read the guide" className="inline-flex">
             <Link href="/guide" className="transition-colors hover:text-blue-500">Guide</Link>
           </ActionHint>
-          <ActionHint label="Learn more about JobHunter" className="hidden md:inline">
+          <ActionHint label="Learn more about BOOGLE" className="hidden md:inline">
             <Link href="/about" className="transition-colors hover:text-blue-500">About</Link>
           </ActionHint>
           <ThemeToggle />
