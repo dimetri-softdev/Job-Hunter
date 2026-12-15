@@ -3,6 +3,7 @@ import unittest
 from api.schemas.assistant import AssistantChatRequest, PublicAssistantRequest
 from api.services.assistant_product import (
     ASSISTANT_PRODUCT_GUIDE,
+    BOOGLY_CORE_PROMPT,
     assistant_page_context,
 )
 
@@ -33,6 +34,13 @@ class AssistantProductTests(unittest.TestCase):
         for path in (None, "/unlisted", "/applications/../admin", "/settings?tab=billing"):
             with self.subTest(path=path):
                 self.assertIsNone(assistant_page_context(path))
+
+    def test_boogly_personality_prioritizes_specific_honest_career_guidance(self):
+        self.assertIn("You are Boogly, BOOGLE's AI career co-pilot", BOOGLY_CORE_PROMPT)
+        self.assertIn("Never invent qualifications, experience, achievements", BOOGLY_CORE_PROMPT)
+        self.assertIn("Ask at most one focused follow-up question", BOOGLY_CORE_PROMPT)
+        self.assertIn("user-selected context explicitly attached", BOOGLY_CORE_PROMPT)
+        self.assertIn("The user remains in control", BOOGLY_CORE_PROMPT)
 
     def test_product_guide_covers_billing_without_claiming_private_account_access(self):
         self.assertIn("Live checkout creates real payments", ASSISTANT_PRODUCT_GUIDE)

@@ -1790,9 +1790,10 @@ async def generate_signed_in_assistant_reply(
         await reserve_billing_usage(request, user_id, "assistant_chat")
     daily_event_id = await reserve_assistant_daily_usage(user_id, request)
     system_prompt = (
-        "You are JobHunter's helpful website and career assistant. Be practical, "
-        "supportive, and concise. For website questions, explain the relevant "
-        "page and give clear steps using only the verified product guide below. "
+        BOOGLY_CORE_PROMPT
+        + "\n\n"
+        + "For website questions, explain the relevant page and give clear steps "
+        "using only the verified product guide below. "
         "Help with navigation, feature use, and ordinary troubleshooting; ask one "
         "focused follow-up when useful. Do not claim you can operate the site, "
         "change account settings, submit applications, send messages, or process "
@@ -1847,7 +1848,9 @@ async def chat_with_public_assistant(
         raise HTTPException(status_code=400, detail="Enter a message for the assistant.")
     answer = generate_assistant_reply(
         system_prompt=(
-            "You are the public JobHunter website help assistant. Help visitors "
+            BOOGLY_CORE_PROMPT
+            + "\n\n"
+            + "You are currently in public visitor-help mode. Help visitors "
             "understand the public site, account flows, and what the product can do. "
             "For personal career guidance, explain that the user must sign in. Be "
             "concise, friendly, and give concrete navigation steps. Do not claim "
