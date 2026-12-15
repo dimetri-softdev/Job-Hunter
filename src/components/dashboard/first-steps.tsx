@@ -61,8 +61,8 @@ export function FirstSteps({
       aria-labelledby="first-steps-heading"
       className="overflow-hidden rounded-2xl border border-blue-500/20 bg-[var(--app-surface-raised)]"
     >
-      <div className="border-b border-[var(--app-border)] bg-gradient-to-r from-blue-500/[0.08] via-transparent to-violet-500/[0.05] px-5 py-5 sm:px-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="border-b border-[var(--app-border)] bg-gradient-to-r from-blue-500/[0.08] via-transparent to-violet-500/[0.05] px-4 py-4 sm:px-6 sm:py-5">
+        <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:gap-4">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-300">
               <Sparkles className="size-5" aria-hidden="true" />
@@ -80,15 +80,17 @@ export function FirstSteps({
               </p>
             </div>
           </div>
-          <span className="rounded-full border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-1.5 text-xs font-medium text-[var(--app-text)]">
-            {completedCount} of {steps.length} complete
-          </span>
-          <DashboardSectionToggle
-            collapsed={collapsed}
-            onToggle={onToggle}
-            sectionLabel="first steps"
-            disabled={disabled}
-          />
+          <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
+            <span className="rounded-full border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-1.5 text-xs font-medium text-[var(--app-text)]">
+              {completedCount} of {steps.length} complete
+            </span>
+            <DashboardSectionToggle
+              collapsed={collapsed}
+              onToggle={onToggle}
+              sectionLabel="first steps"
+              disabled={disabled}
+            />
+          </div>
         </div>
         {!collapsed && (
           <div
@@ -108,7 +110,7 @@ export function FirstSteps({
       </div>
 
       {!collapsed && (
-        <ol className="grid gap-2 p-4 sm:grid-cols-2 sm:p-5 xl:grid-cols-4">
+        <ol className="grid gap-2 p-3 sm:grid-cols-2 sm:gap-2.5 sm:p-5 xl:grid-cols-4">
           {steps.map((step, index) => {
             const Icon = step.icon;
             const isComplete = completed[index];
@@ -117,7 +119,7 @@ export function FirstSteps({
             return (
               <li
                 key={step.title}
-                className={`flex min-h-36 flex-col rounded-xl border p-3.5 ${
+                className={`flex min-w-0 min-h-36 flex-col rounded-xl border p-3 sm:p-3.5 ${
                   isNext
                     ? "border-blue-500/30 bg-blue-500/[0.05]"
                     : isComplete
