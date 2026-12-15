@@ -3724,35 +3724,98 @@ async def prepare_application_pack(
             },
             {"role": "user", "content": prompt},
         ]
+        required_fields = {
+            "coverLetter": str,
+            "roleSummary": str,
+            "evidenceToEmphasize": list,
+            "resumeSummary": str,
+            "resumeBullets": list,
+            "supportedKeywords": list,
+            "verifyBeforeUsing": list,
+        }
+
+        def request_application_completion(request_messages: list[dict[str, str]]):
+            """Request a bounded JSON response, preserving Groq's compatibility fallback."""
+            try:
+                return groq_client.chat.completions.create(
+                    messages=request_messages,
+                    model=GROQ_MODEL,
+                    response_format={"type": "json_object"},
+                    max_tokens=3000,
+                )
+            except BadRequestError as exc:
+                error = exc.body.get("error") if isinstance(exc.body, dict) else None
+                if not isinstance(error, dict) or error.get("code") != "json_validate_failed":
+                    raise
+                logger.warning(
+                    "Groq rejected constrained JSON for application drafts; retrying without response_format"
+                )
+                return groq_client.chat.completions.create(
+                    messages=request_messages,
+                    model=GROQ_MODEL,
+                    max_tokens=3000,
+                )
+
+        def parse_application_completion(completion: Any) -> dict[str, Any]:
+            choices = getattr(completion, "choices", None) or []
+            if not choices:
+                raise ValueError("The AI returned no completion choices.")
+            choice = choices[0]
+            if getattr(choice, "finish_reason", None) == "length":
+                raise ValueError("The AI response was truncated at the output-token limit.")
+            raw = getattr(getattr(choice, "message", None), "content", None)
+            if not isinstance(raw, str) or not raw.strip():
+                raise ValueError("The AI returned an empty application draft.")
+            parsed = json.loads(raw)
+            if not isinstance(parsed, dict):
+                raise ValueError("The AI response must be a JSON object.")
+            for field, expected_type in required_fields.items():
+                if not isinstance(parsed.get(field), expected_type):
+                    raise ValueError(f"The AI response has an invalid {field} field.")
+            return parsed
+
+        completion = request_application_completion(messages)
         try:
-            completion = groq_client.chat.completions.create(
-                messages=messages,
-                model=GROQ_MODEL,
-                response_format={"type": "json_object"},
-            )
-        except BadRequestError as exc:
-            error = exc.body.get("error") if isinstance(exc.body, dict) else None
-            if not isinstance(error, dict) or error.get("code") != "json_validate_failed":
-                raise
+            result = parse_application_completion(completion)
+        except (json.JSONDecodeError, ValueError) as first_error:
             logger.warning(
-                "Groq rejected constrained JSON for application drafts; retrying without response_format"
+                "Application pack response was invalid; requesting one compact JSON correction (%s)",
+                type(first_error).__name__,
             )
-            completion = groq_client.chat.completions.create(
-                messages=messages,
-                model=GROQ_MODEL,
-            )
-        raw_content = completion.choices[0].message.content
-        if not raw_content:
-            raise HTTPException(status_code=502, detail="The AI returned an empty application draft.")
-        result = json.loads(raw_content)
+            first_content = getattr(
+                getattr(completion.choices[0], "message", None), "content", ""
+            ) if getattr(completion, "choices", None) else ""
+            repair_messages = messages + [
+                {"role": "assistant", "content": str(first_content or "")[:12000]},
+                {
+                    "role": "user",
+                    "content": (
+                        "Your previous response was invalid or incomplete. Return a corrected, "
+                        "complete JSON object only, with all seven required fields and the exact "
+                        "types specified in the original request. Keep every field concise and "
+                        "within its requested item limits. Do not add markdown or commentary."
+                    ),
+                },
+            ]
+            repair_completion = request_application_completion(repair_messages)
+            try:
+                result = parse_application_completion(repair_completion)
+            except (json.JSONDecodeError, ValueError) as repair_error:
+                logger.warning(
+                    "Application pack JSON recovery failed after one correction attempt (%s)",
+                    type(repair_error).__name__,
+                )
+                raise HTTPException(
+                    status_code=502,
+                    detail="The AI could not produce a complete application draft. Please try again.",
+                ) from repair_error
+
         highlights = result.get("evidenceToEmphasize")
         resume_bullets = result.get("resumeBullets")
         supported_keywords = result.get("supportedKeywords")
         verify_before_using = result.get("verifyBeforeUsing")
 
         def clean_strings(items: Any, limit: int, max_length: int) -> list[str]:
-            if not isinstance(items, list):
-                return []
             return [
                 item.strip()[:max_length]
                 for item in items
