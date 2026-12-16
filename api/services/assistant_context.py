@@ -106,7 +106,7 @@ async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
     )
 
     safe_applications = []
-    for application in applications[:8]:
+    for application in applications[:6]:
         item = {
             "company": str(application.get("company") or "")[:160],
             "position": str(application.get("position") or "")[:160],
@@ -123,6 +123,8 @@ async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
         safe_applications.append(item)
 
     roadmaps: dict[str, dict[str, Any]] = {}
+    total_projects = 0
+    total_tasks = 0
     for row in roadmap_rows:
         roadmap_id = str(row.get("roadmapId") or "")
         if not roadmap_id:
@@ -140,22 +142,24 @@ async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
         if not isinstance(project_title, str) or not project_title.strip():
             continue
         projects = roadmap["projects"]
-        if project_title not in projects and len(projects) < 4:
+        if project_title not in projects and len(projects) < 4 and total_projects < 8:
             projects[project_title] = {
                 "title": project_title[:180],
                 "description": str(row.get("projectDescription") or "")[:240],
                 "level": str(row.get("projectLevel") or "")[:60],
                 "tasks": [],
             }
+            total_projects += 1
         project = projects.get(project_title)
         task_label = row.get("taskLabel")
         if project is not None and isinstance(task_label, str) and task_label.strip():
             tasks = project["tasks"]
-            if len(tasks) < 6:
+            if len(tasks) < 6 and total_tasks < 24:
                 tasks.append({
                     "label": task_label.strip()[:160],
                     "completed": bool(row.get("taskCompleted")),
                 })
+                total_tasks += 1
 
     safe_roadmaps = []
     for roadmap in roadmaps.values():
