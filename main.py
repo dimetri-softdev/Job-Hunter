@@ -79,6 +79,7 @@ from api.services.assistant_product import (
     BOOGLY_CORE_PROMPT,
     INTERVIEW_FEEDBACK_COACHING_GUIDE,
     LEARNING_COACHING_GUIDE,
+    JOB_SEARCH_STRATEGY_GUIDE,
     assistant_page_context,
 )
 from api.schemas.roadmaps import ProjectProofUpdate, TaskUpdate
