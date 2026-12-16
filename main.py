@@ -77,7 +77,8 @@ from api.services.assistant_context import load_boogly_context_for_mode
 from api.services.assistant_product import (
     ASSISTANT_PRODUCT_GUIDE,
     BOOGLY_CORE_PROMPT,
-    INTERVIEW_FEEDBACK_COACHING_GUIDE,\n    LEARNING_COACHING_GUIDE,
+    INTERVIEW_FEEDBACK_COACHING_GUIDE,
+    LEARNING_COACHING_GUIDE,
     assistant_page_context,
 )
 from api.schemas.roadmaps import ProjectProofUpdate, TaskUpdate
@@ -1799,6 +1800,8 @@ async def generate_signed_in_assistant_reply(
     daily_event_id = await reserve_assistant_daily_usage(user_id, request)
     system_prompt = (
         BOOGLY_CORE_PROMPT
+        + "\n\n"
+        + LEARNING_COACHING_GUIDE
         + "\n\n"
         + "For website questions, explain the relevant page and give clear steps "
         "using only the verified product guide below. "
