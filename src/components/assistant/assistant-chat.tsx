@@ -21,22 +21,10 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
 import { fetcher } from "@/lib/api";
-import { useAssistantContextConsent } from "@/lib/assistant-consent";
 
 type AssistantMode = "product" | "career";
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
-interface CareerProfileContext {
-  careerSummary?: string | null;
-  skills?: string | null;
-  workHistory?: string | null;
-  education?: string | null;
-  accomplishments?: string | null;
-  experienceLevel?: string | null;
-  targetRoles?: string | null;
-  preferredLocation?: string | null;
-  workArrangement?: string | null;
-}
 
 interface AssistantChatProps {
   initialPrompt?: string;
@@ -55,7 +43,6 @@ export function AssistantChat({
   const [mode, setMode] = useState<AssistantMode>("career");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState(initialPrompt);
-  const savedContextConsent = useAssistantContextConsent(user?.id);
   const [attachedFile, setAttachedFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [confirmDocument, setConfirmDocument] = useState(false);
@@ -131,14 +118,6 @@ export function AssistantChat({
     setSending(true);
 
     try {
-      const savedContextParts: string[] = [];
-      if (activeMode === "career" && user && savedContextConsent) {
-        const profile = await fetcher<CareerProfileContext>("/career-profile");
-        savedContextParts.push(`Saved career profile:\n${JSON.stringify(profile)}`);
-      }
-      const savedContext = savedContextParts.length
-        ? savedContextParts.join("\n\n").slice(0, 15000)
-        : null;
       let result: { reply: string };
       if (attachedFile && user) {
         const formData = new FormData();
@@ -147,10 +126,6 @@ export function AssistantChat({
         formData.append("mode", activeMode);
         formData.append("page", pathname);
         formData.append("documentProcessingConsent", "true");
-        if (savedContext) {
-          formData.append("savedContext", savedContext);
-          formData.append("savedContextConsent", "true");
-        }
         formData.append("file", attachedFile);
         result = await fetcher<{ reply: string }>("/assistant/chat/document", {
           method: "POST",
@@ -165,8 +140,6 @@ export function AssistantChat({
             mode: activeMode,
             page: pathname,
             context: null,
-            savedContext,
-            savedContextConsent: Boolean(savedContext),
           }),
         });
       } else {
