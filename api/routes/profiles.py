@@ -48,6 +48,31 @@ def create_profiles_router(
             raise HTTPException(status_code=404, detail="Career profile not found.")
         return profiles[0]
 
+    @router.get("/api/v1/assistant-workspace-context-consent")
+    async def get_assistant_workspace_context_consent(user_id: str = Depends(get_current_user)):
+        rows = await db.query_raw(
+            'SELECT "booglyWorkspaceContextConsent" FROM "User" WHERE "id" = $1',
+            user_id,
+        )
+        if not rows:
+            raise HTTPException(status_code=404, detail="User not found.")
+        return {"enabled": bool(rows[0].get("booglyWorkspaceContextConsent", False))}
+
+    @router.put("/api/v1/assistant-workspace-context-consent")
+    async def update_assistant_workspace_context_consent(
+        payload: AssistantContextConsentUpdate,
+        user_id: str = Depends(get_current_user),
+    ):
+        rows = await db.query_raw(
+            'UPDATE "User" SET "booglyWorkspaceContextConsent" = $1 WHERE "id" = $2 '
+            'RETURNING "booglyWorkspaceContextConsent"',
+            payload.enabled,
+            user_id,
+        )
+        if not rows:
+            raise HTTPException(status_code=404, detail="User not found.")
+        return {"enabled": bool(rows[0].get("booglyWorkspaceContextConsent", False))}
+
     @router.get("/api/v1/career-profile")
     async def get_career_profile(user_id: str = Depends(get_current_user)):
         return await load_career_profile(user_id)
