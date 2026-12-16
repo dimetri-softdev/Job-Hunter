@@ -77,6 +77,7 @@ from api.services.assistant_context import load_boogly_context_for_mode
 from api.services.assistant_product import (
     ASSISTANT_PRODUCT_GUIDE,
     BOOGLY_CORE_PROMPT,
+    INTERVIEW_FEEDBACK_COACHING_GUIDE,
     assistant_page_context,
 )
 from api.schemas.roadmaps import ProjectProofUpdate, TaskUpdate
@@ -4201,6 +4202,8 @@ async def _generate_interview_practice(
     5 = especially clear and well-supported for this question
     Scores are practice feedback, not hiring ratings. Do not reward answer
     length, invented metrics, or claims unsupported by the candidate's words.
+
+    {INTERVIEW_FEEDBACK_COACHING_GUIDE}
     """
     if is_exercise_feedback:
         prompt += """
