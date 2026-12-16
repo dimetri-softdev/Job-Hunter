@@ -80,7 +80,7 @@ class AssistantProductTests(unittest.TestCase):
         self.assertIn("Clarity: judge whether the explanation is understandable", INTERVIEW_FEEDBACK_COACHING_GUIDE)
         self.assertIn("Problem-solving: judge the reasoning", INTERVIEW_FEEDBACK_COACHING_GUIDE)
         self.assertIn("Specificity: judge whether the answer includes relevant, concrete details", INTERVIEW_FEEDBACK_COACHING_GUIDE)
-        self.assertIn("A score of 5 means especially strong performance", INTERVIEW_FEEDBACK_COACHING_GUIDE)
+        self.assertIn("A score of 5 means especially strong", INTERVIEW_FEEDBACK_COACHING_GUIDE)
         self.assertIn("A score of 3 is a genuine middle rating", INTERVIEW_FEEDBACK_COACHING_GUIDE)
         self.assertIn("Keep strengths, improvements, and rubric scores consistent", INTERVIEW_FEEDBACK_COACHING_GUIDE)
 
