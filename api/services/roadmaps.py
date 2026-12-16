@@ -25,13 +25,24 @@ def _build_projects(data: dict[str, Any], error_prefix: str) -> list[dict[str, A
     return projects_to_create
 
 
-def build_roadmap_data(data: dict[str, Any], user_id: str) -> dict[str, Any]:
-    readiness_score = int(data["readinessScore"])
+def build_roadmap_data(
+    data: dict[str, Any], user_id: str, default_title: str | None = None
+) -> dict[str, Any]:
+    title = data.get("title")
+    if not isinstance(title, str) or not title.strip():
+        title = default_title
+    if not isinstance(title, str) or not title.strip():
+        raise ValueError("The generated roadmap must include a title.")
+
+    try:
+        readiness_score = int(data["readinessScore"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError("The generated roadmap must include a valid readiness score.") from exc
     if not 0 <= readiness_score <= 100:
         raise ValueError("The generated readiness score must be between 0 and 100.")
 
     return {
-        "title": str(data["title"]),
+        "title": title.strip(),
         "readinessScore": readiness_score,
         "userId": user_id,
         "projects": {"create": _build_projects(data, "The generated roadmap")},
