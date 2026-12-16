@@ -72,15 +72,19 @@ def _date_text(value: Any) -> Optional[str]:
 
 
 async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
-    """Load the minimum useful career workspace data under account-level consent."""
-    consent_rows = await db.query_raw(
-        'SELECT "booglyContextConsent" AS enabled FROM "User" WHERE "id" = $1',
+    """Load workspace records only after the separate workspace-consent check."""
+    workspace_consent = await db.query_raw(
+        'SELECT "booglyWorkspaceContextConsent" AS enabled FROM "User" WHERE "id" = $1',
         user_id,
     )
-    if not consent_rows or not consent_rows[0].get("enabled"):
-        return None
+    workspace_enabled = bool(
+        workspace_consent and workspace_consent[0].get("enabled")
+    )
 
+    # Career-profile consent remains independent and retains its original scope.
     career_context = await load_boogly_career_context(db, user_id)
+    if not workspace_enabled:
+        return career_context
 
     applications = await db.query_raw(
         'SELECT "company", "position", "status", "createdAt", "followUpAt", '
