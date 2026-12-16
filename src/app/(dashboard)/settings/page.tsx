@@ -372,7 +372,7 @@ export default function SettingsPage() {
               <div className="min-w-0 flex-1">
                 <h2 className="text-sm font-semibold text-white">Boogly saved-data access</h2>
                 <p className="mt-1 max-w-2xl text-xs leading-5 text-[var(--app-muted)]">
-                  Choose whether Boogly can use your saved career profile to personalise career conversations. Your profile is only sent when you use Career mode. You can change this setting at any time.
+                  Choose whether Boogly can use your saved career profile, job applications, job-fit assessments, and learning roadmap progress to personalise Career mode conversations. You can change this setting at any time.
                 </p>
               </div>
               <label className="inline-flex shrink-0 items-center gap-2 text-xs font-medium text-[var(--app-text)]">
@@ -383,13 +383,13 @@ export default function SettingsPage() {
                     void handleAssistantContextConsentChange(event.target.checked)
                   }
                   className="size-4 accent-blue-500"
-                  aria-label="Allow Boogly to use my saved career profile"
+                  aria-label="Allow Boogly to use my saved career and workspace data"
                 />
                 {assistantContextConsent ? "On" : "Off"}
               </label>
             </div>
             <p className="px-5 py-3 text-[11px] leading-5 text-[var(--app-muted)] sm:px-6">
-              This permission is saved to your account. When enabled, Boogly can use your saved career profile in new Career mode messages. Turning it off takes effect on the next message.
+              This permission is saved to your account. When enabled, Boogly can use selected career and workspace details in new Career mode messages. Private notes, contact details, and full job descriptions are not shared. Turning it off takes effect on the next message.
             </p>
             {assistantConsentError ? (
               <p role="alert" className="px-5 pb-3 text-xs text-rose-400 sm:px-6">
