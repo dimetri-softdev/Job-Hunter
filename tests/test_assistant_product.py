@@ -9,6 +9,29 @@ from api.services.assistant_product import (
 
 
 class AssistantProductTests(unittest.TestCase):
+    def test_chat_history_accepts_complete_assistant_replies_over_input_limit(self):
+        long_reply = "Boogly response " * 200
+        self.assertGreater(len(long_reply), 2000)
+        signed_in = AssistantChatRequest(
+            message="Check my job fit",
+            history=[{"role": "assistant", "content": long_reply}],
+        )
+        public = PublicAssistantRequest(
+            message="Can you explain that?",
+            history=[{"role": "assistant", "content": long_reply}],
+        )
+
+        self.assertEqual(signed_in.history[0].content, long_reply)
+        self.assertEqual(public.history[0].content, long_reply)
+
+    def test_chat_history_rejects_extremely_large_messages(self):
+        oversized_reply = "x" * 6001
+        with self.assertRaises(ValueError):
+            AssistantChatRequest(
+                message="Continue",
+                history=[{"role": "assistant", "content": oversized_reply}],
+            )
+
     def test_signed_in_and_public_requests_accept_current_page(self):
         signed_in = AssistantChatRequest(
             message="How do I use this?",
