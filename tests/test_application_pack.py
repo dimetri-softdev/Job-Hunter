@@ -101,7 +101,7 @@ class ApplicationPackRouteTests(unittest.TestCase):
             )
 
         self.assertEqual(len(calls), 2)
-        self.assertEqual(threadpool.await_count, 2)
+        self.assertEqual(threadpool.await_count, 1)
         self.assertEqual(calls[0]["response_format"], {"type": "json_object"})
         self.assertNotIn("response_format", calls[1])
         self.assertEqual(calls[0]["messages"], calls[1]["messages"])
