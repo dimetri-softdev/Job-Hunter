@@ -79,6 +79,7 @@ from api.services.assistant_product import (
     BOOGLY_CORE_PROMPT,
     INTERVIEW_FEEDBACK_COACHING_GUIDE,
     LEARNING_COACHING_GUIDE,
+    JOB_SEARCH_STRATEGY_GUIDE,
     assistant_page_context,
 )
 from api.schemas.roadmaps import ProjectProofUpdate, TaskUpdate
@@ -1802,6 +1803,8 @@ async def generate_signed_in_assistant_reply(
         BOOGLY_CORE_PROMPT
         + "\n\n"
         + (LEARNING_COACHING_GUIDE if mode == "career" else "")
+        + "\n\n"
+        + (JOB_SEARCH_STRATEGY_GUIDE if mode == "career" else "")
         + "\n\n"
         + "For website questions, explain the relevant page and give clear steps "
         "using only the verified product guide below. "

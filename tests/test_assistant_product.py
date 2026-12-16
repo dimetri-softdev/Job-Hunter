@@ -6,6 +6,7 @@ from api.services.assistant_product import (
     BOOGLY_CORE_PROMPT,
     INTERVIEW_FEEDBACK_COACHING_GUIDE,
     LEARNING_COACHING_GUIDE,
+    JOB_SEARCH_STRATEGY_GUIDE,
     assistant_page_context,
 )
 
@@ -122,6 +123,26 @@ class AssistantProductTests(unittest.TestCase):
         self.assertIn("BOOGLE is a career-development and job-search platform", ASSISTANT_PRODUCT_GUIDE)
         self.assertNotIn("JobHunter is a job-search and career-planning website", ASSISTANT_PRODUCT_GUIDE)
         self.assertNotIn("does not currently offer checkout", ASSISTANT_PRODUCT_GUIDE)
+
+
+    def test_job_search_strategy_uses_pipeline_evidence_and_respects_data_limits(self):
+        normalized_guide = " ".join(JOB_SEARCH_STRATEGY_GUIDE.split())
+        for expected in (
+            "status counts across the user's applications",
+            "detailed records are only a bounded recent sample",
+            "State the sample size and limits",
+            "Never invent application counts, employer responses, deadlines",
+            "The user remains in control",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, normalized_guide)
+
+    def test_job_search_strategy_guide_is_only_attached_in_career_mode(self):
+        from pathlib import Path
+
+        source = (Path(__file__).resolve().parents[1] / "main.py").read_text()
+        self.assertIn("JOB_SEARCH_STRATEGY_GUIDE,", source)
+        self.assertIn('JOB_SEARCH_STRATEGY_GUIDE if mode == "career" else ""', source)
 
 
 if __name__ == "__main__":

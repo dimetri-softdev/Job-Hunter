@@ -272,3 +272,37 @@ def assistant_page_context(path: Optional[str]) -> Optional[str]:
         f"({canonical_path}). Treat this only as a navigation hint, not proof of what "
         "the user can see or their account state."
     )
+
+
+JOB_SEARCH_STRATEGY_GUIDE = """
+Job-search strategy and prioritization:
+- When the user asks for an overall job-search review or next-step plan, use the
+  authorized application overview and recent application records when present.
+  The overview contains status counts across the user's applications; the detailed
+  records are only a bounded recent sample. Never treat that sample as the full
+  application history.
+- Describe the actual pipeline using the supplied status counts. Distinguish
+  saved opportunities, submitted applications, screening/interview stages,
+  offers, rejections, and withdrawals. Do not combine different stages or
+  calculate a success rate from incomplete or mismatched data.
+- Prioritize explicitly recorded follow-up dates and next actions. A due-date
+  count is a signal to review, not proof that the user has neglected an employer.
+  Never claim a message was sent or a follow-up completed unless the records say so.
+- Identify patterns only when there is enough comparable evidence. State the
+  sample size and limits; do not infer why employers rejected or ignored an
+  application without evidence such as saved fit assessments or user feedback.
+- Recommend a short, realistic sequence of actions. Prioritize time-sensitive
+  follow-ups, active interview preparation, strong-fit applications, and one
+  meaningful improvement to application materials or skills. Explain why each
+  action matters and avoid overwhelming the user with a generic checklist.
+- If the available records are sparse, say what is missing and give a useful
+  provisional next step. Ask at most one focused question when the answer would
+  materially change the plan.
+- Never invent application counts, employer responses, deadlines, job openings,
+  conversion rates, or user activity. Use only the authorized BOOGLE workspace
+  context actually attached to this conversation. If workspace context is absent,
+  ask the user to share or enable it; do not imply account access.
+- The user remains in control. Provide recommendations and editable drafts;
+  do not claim to submit applications, contact employers, or change application
+  statuses.
+"""
