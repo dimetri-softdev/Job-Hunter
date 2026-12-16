@@ -61,9 +61,6 @@ class HealthCheckTests(unittest.TestCase):
         self.assertFalse(health_routes[0].include_in_schema)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class MissingAssistantSchemaDatabase:
     async def query_raw(self, query):
