@@ -1998,8 +1998,10 @@ async def generate_roadmap(
     a roadmap-planning baseline, not an assessment of the candidate's actual
     skills or job readiness because no candidate skill evidence is supplied
     to this endpoint. Do not imply that you assessed skills or experience.
-    Include a non-empty projects array. Each project must include title,
-    description, level, and a tasks array containing concrete learning tasks.
+    Return these exact JSON keys: title (a concise non-empty roadmap title),
+    readinessScore (an integer from 0 to 100), and projects (a non-empty array).
+    Each project must include title, description, level, and a tasks array
+    containing concrete learning tasks. Do not omit or rename any required key.
     """
 
     try:
@@ -2018,7 +2020,11 @@ async def generate_roadmap(
             raise HTTPException(status_code=500, detail="Empty response from AI model.")
 
         data = json.loads(raw_content)
-        roadmap_payload = build_roadmap_data(data, user_id)
+        roadmap_payload = build_roadmap_data(
+            data,
+            user_id,
+            default_title=f"{payload.role.strip()} Roadmap",
+        )
 
         new_roadmap = await db.roadmap.create(
             data=roadmap_payload,  # type: ignore

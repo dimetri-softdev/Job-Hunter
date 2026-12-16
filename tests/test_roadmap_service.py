@@ -32,6 +32,49 @@ class BuildRoadmapDataTests(unittest.TestCase):
             ],
         )
 
+    def test_uses_request_derived_title_when_ai_omits_title(self):
+        result = build_roadmap_data(
+            {
+                "readinessScore": 45,
+                "projects": [
+                    {
+                        "title": "Build a REST API",
+                        "description": "Create a small API.",
+                        "level": "Beginner",
+                        "tasks": ["Create the project"],
+                    }
+                ],
+            },
+            user_id="user-123",
+            default_title="Junior .NET Developer Roadmap",
+        )
+
+        self.assertEqual(result["title"], "Junior .NET Developer Roadmap")
+
+    def test_rejects_missing_title_without_safe_fallback(self):
+        with self.assertRaisesRegex(ValueError, "must include a title"):
+            build_roadmap_data(
+                {
+                    "readinessScore": 45,
+                    "projects": [
+                        {
+                            "title": "Build a REST API",
+                            "description": "Create a small API.",
+                            "level": "Beginner",
+                            "tasks": ["Create the project"],
+                        }
+                    ],
+                },
+                user_id="user-123",
+            )
+
+    def test_rejects_invalid_readiness_score_with_clear_error(self):
+        with self.assertRaisesRegex(ValueError, "valid readiness score"):
+            build_roadmap_data(
+                {"title": "Roadmap", "readinessScore": None, "projects": []},
+                user_id="user-123",
+            )
+
     def test_rejects_roadmaps_without_projects(self):
         with self.assertRaisesRegex(ValueError, "must contain projects"):
             build_roadmap_data(
