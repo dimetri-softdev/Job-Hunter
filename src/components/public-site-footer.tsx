@@ -20,10 +20,16 @@ export function PublicSiteFooter() {
         </div>
         <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
           <Link
+            href="/demo"
+            className="text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
+          >
+            Product tour
+          </Link>
+          <Link
             href="/guide"
             className="text-[var(--app-muted)] transition-colors hover:text-[var(--app-text)]"
           >
-            How it works
+            Step-by-step guide
           </Link>
           <Link
             href="/resources/job-search-planner"
