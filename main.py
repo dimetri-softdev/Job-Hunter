@@ -3766,8 +3766,16 @@ async def prepare_application_pack(
             if not isinstance(parsed, dict):
                 raise ValueError("The AI response must be a JSON object.")
             for field, expected_type in required_fields.items():
-                if not isinstance(parsed.get(field), expected_type):
+                value = parsed.get(field)
+                if not isinstance(value, expected_type):
                     raise ValueError(f"The AI response has an invalid {field} field.")
+                if expected_type is str and not value.strip():
+                    raise ValueError(f"The AI response has an empty {field} field.")
+                if expected_type is list and any(
+                    not isinstance(item, str) or not item.strip()
+                    for item in value
+                ):
+                    raise ValueError(f"The AI response has invalid items in {field}.")
             return parsed
 
         completion = request_application_completion(messages)
