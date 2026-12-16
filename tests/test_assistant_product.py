@@ -109,6 +109,10 @@ class AssistantProductTests(unittest.TestCase):
         self.assertIn("LEARNING_COACHING_GUIDE,", source)
         self.assertIn("observable completion check", source)
         self.assertIn("Do not invent candidate experience", source)
+        self.assertIn("LEARNING_COACHING_GUIDE if mode == \"career\" else \"\"", source)
+        self.assertIn("not an assessment of the candidate's actual", source)
+        self.assertIn("no candidate skill evidence is supplied", source)
+        self.assertNotIn(String.raw`valid JSON.\\n\\n" + LEARNING_COACHING_GUIDE`, source)
 
     def test_product_guide_covers_billing_without_claiming_private_account_access(self):
         self.assertIn("Live checkout creates real payments", ASSISTANT_PRODUCT_GUIDE)
