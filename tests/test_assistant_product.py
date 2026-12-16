@@ -76,13 +76,14 @@ class AssistantProductTests(unittest.TestCase):
         self.assertIn("For technical or learning questions", BOOGLY_CORE_PROMPT)
 
     def test_interview_feedback_guide_calibrates_each_rubric_dimension(self):
-        self.assertIn("Relevance: judge whether the answer addresses the actual question", INTERVIEW_FEEDBACK_COACHING_GUIDE)
-        self.assertIn("Clarity: judge whether the explanation is understandable", INTERVIEW_FEEDBACK_COACHING_GUIDE)
-        self.assertIn("Problem-solving: judge the reasoning", INTERVIEW_FEEDBACK_COACHING_GUIDE)
-        self.assertIn("Specificity: judge whether the answer includes relevant, concrete details", INTERVIEW_FEEDBACK_COACHING_GUIDE)
-        self.assertIn("A score of 5 means especially strong", INTERVIEW_FEEDBACK_COACHING_GUIDE)
-        self.assertIn("A score of 3 is a genuine middle rating", INTERVIEW_FEEDBACK_COACHING_GUIDE)
-        self.assertIn("Keep strengths, improvements, and rubric scores consistent", INTERVIEW_FEEDBACK_COACHING_GUIDE)
+        normalized_guide = " ".join(INTERVIEW_FEEDBACK_COACHING_GUIDE.split())
+        self.assertIn("Relevance: judge whether the answer addresses the actual question", normalized_guide)
+        self.assertIn("Clarity: judge whether the explanation is understandable", normalized_guide)
+        self.assertIn("Problem-solving: judge the reasoning", normalized_guide)
+        self.assertIn("Specificity: judge whether the answer includes relevant, concrete details", normalized_guide)
+        self.assertIn("A score of 5 means especially strong", normalized_guide)
+        self.assertIn("A score of 3 is a genuine middle rating", normalized_guide)
+        self.assertIn("Keep strengths, improvements, and rubric scores consistent", normalized_guide)
 
     def test_product_guide_covers_billing_without_claiming_private_account_access(self):
         self.assertIn("Live checkout creates real payments", ASSISTANT_PRODUCT_GUIDE)
