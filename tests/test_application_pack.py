@@ -171,6 +171,78 @@ class ApplicationPackRouteTests(unittest.TestCase):
         self.assertEqual(result["coverLetter"], "A concise draft.")
         self.assertEqual(result["resumeBullets"], ["Built software."])
 
+    def test_retries_when_required_draft_content_is_empty_or_malformed(self):
+        class Database:
+            async def query_raw(self, query, *values):
+                if 'FROM "Application"' in query:
+                    return [{
+                        "company": "Example Co",
+                        "position": "Engineer",
+                        "jobUrl": "",
+                        "jobDescription": "Build software.",
+                        "jobSummary": "",
+                    }]
+                return [{
+                    "careerSummary": "Software engineer",
+                    "skills": "Python",
+                    "workHistory": None,
+                    "education": None,
+                    "accomplishments": None,
+                    "experienceLevel": None,
+                    "targetRoles": None,
+                }]
+
+        calls = []
+        invalid_payload = {
+            "coverLetter": "   ",
+            "roleSummary": "Engineering role.",
+            "evidenceToEmphasize": ["Python", 42],
+            "resumeSummary": "Software engineer.",
+            "resumeBullets": ["Built software."],
+            "supportedKeywords": ["Python"],
+            "verifyBeforeUsing": [],
+        }
+        valid_payload = {
+            **invalid_payload,
+            "coverLetter": "A concise, evidence-based draft.",
+            "evidenceToEmphasize": ["Python"],
+        }
+
+        def create_completion(**kwargs):
+            calls.append(kwargs)
+            payload = invalid_payload if len(calls) == 1 else valid_payload
+            return SimpleNamespace(
+                choices=[SimpleNamespace(
+                    finish_reason="stop",
+                    message=SimpleNamespace(content=json.dumps(payload)),
+                )]
+            )
+
+        groq_client = SimpleNamespace(
+            chat=SimpleNamespace(
+                completions=SimpleNamespace(create=create_completion)
+            )
+        )
+        with (
+            patch.object(main, "db", Database()),
+            patch.object(main, "groq_client", groq_client),
+            patch.object(main, "reserve_billing_usage", new=AsyncMock()),
+        ):
+            result = asyncio.run(
+                main.prepare_application_pack(
+                    request=object(),
+                    application_id="application-123",
+                    payload=ApplicationPackRequest(aiProcessingConsent=True),
+                    user_id="user-123",
+                )
+            )
+
+        self.assertEqual(len(calls), 2)
+        self.assertIn("corrected, complete JSON object", calls[1]["messages"][-1]["content"])
+        self.assertEqual(result["coverLetter"], "A concise, evidence-based draft.")
+        self.assertEqual(result["evidenceToEmphasize"], ["Python"])
+
+
     def test_rejects_truncated_response_after_recovery_attempt(self):
         class Database:
             async def query_raw(self, query, *values):
