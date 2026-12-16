@@ -3,6 +3,10 @@ from typing import Any, Dict, Optional
 from pydantic import BaseModel, Field
 
 
+class AssistantContextConsentUpdate(BaseModel):
+    enabled: bool
+
+
 class CareerProfileUpdate(BaseModel):
     careerSummary: str = Field(default="", max_length=2500)
     skills: str = Field(default="", max_length=2500)
