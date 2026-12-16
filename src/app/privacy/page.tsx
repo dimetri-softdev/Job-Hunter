@@ -6,7 +6,8 @@ import { SupportContactLink } from "@/components/support-contact-link";
 export const metadata = {
   title: "Privacy",
   description:
-    "How JobHunter handles account information, applications, documents, and AI features.",
+    "How BOOGLE handles account information, job applications, documents, AI features and your privacy choices.",
+  alternates: { canonical: "/privacy" },
 };
 
 const dataWeStore = [

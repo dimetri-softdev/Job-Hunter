@@ -5,7 +5,8 @@ import { SupportContactLink } from "@/components/support-contact-link";
 export const metadata = {
   title: "Terms of Service",
   description:
-    "Terms for using JobHunter, including subscriptions, cancellation, and account use.",
+    "Terms for using BOOGLE, including subscriptions, cancellation and account use.",
+  alternates: { canonical: "/terms" },
 };
 
 const sections = [

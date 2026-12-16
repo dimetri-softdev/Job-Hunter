@@ -4,7 +4,8 @@ import { SupportContactLink } from "@/components/support-contact-link";
 export const metadata = {
   title: "Refunds and Cancellation",
   description:
-    "How to cancel a JobHunter subscription and request help with a payment or refund.",
+    "How to cancel a BOOGLE subscription and request help with a payment or refund.",
+  alternates: { canonical: "/refunds" },
 };
 
 const sections = [
