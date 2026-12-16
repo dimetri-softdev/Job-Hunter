@@ -21,6 +21,9 @@ class UnavailableDatabase:
 
 
 class HealthCheckTests(unittest.TestCase):
+    def test_boogly_core_prompt_is_imported_for_signed_in_chat(self):
+        self.assertIn("You are Boogly, BOOGLE's AI career co-pilot", main.BOOGLY_CORE_PROMPT)
+
     def test_reports_ready_when_database_query_succeeds(self):
         database = HealthyDatabase()
 
