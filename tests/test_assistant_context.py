@@ -1,6 +1,9 @@
 import unittest
 
-from api.services.assistant_context import load_boogly_career_context
+from api.services.assistant_context import (
+    load_boogly_career_context,
+    load_boogly_context_for_mode,
+)
 
 
 class FakeDatabase:
@@ -47,6 +50,22 @@ class AssistantContextTests(unittest.IsolatedAsyncioTestCase):
         context = await load_boogly_career_context(database, "user-123")
 
         self.assertIsNone(context)
+        self.assertIn('"booglyContextConsent" = TRUE', database.query)
+
+    async def test_product_mode_never_queries_saved_career_profile(self):
+        database = FakeDatabase([])
+
+        context = await load_boogly_context_for_mode(database, "user-123", "product")
+
+        self.assertIsNone(context)
+        self.assertIsNone(database.query)
+
+    async def test_career_mode_loads_saved_profile(self):
+        database = FakeDatabase([{"skills": "C#, SQL"}])
+
+        context = await load_boogly_context_for_mode(database, "user-123", "career")
+
+        self.assertIn("C#, SQL", context)
         self.assertIn('"booglyContextConsent" = TRUE', database.query)
 
     async def test_empty_saved_profile_returns_no_context(self):
