@@ -81,9 +81,10 @@ class ApplicationPackRouteTests(unittest.TestCase):
                 completions=SimpleNamespace(create=create_completion)
             )
         )
-        threadpool = AsyncMock(
-            side_effect=lambda function, *args: asyncio.to_thread(function, *args)
-        )
+        async def run_in_threadpool_spy(function, *args):
+            return await asyncio.to_thread(function, *args)
+
+        threadpool = AsyncMock(side_effect=run_in_threadpool_spy)
         with (
             patch.object(main, "db", Database()),
             patch.object(main, "groq_client", groq_client),
