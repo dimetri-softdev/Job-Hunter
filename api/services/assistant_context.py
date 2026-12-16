@@ -160,7 +160,7 @@ async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
         if project_title not in projects and len(projects) < 4 and total_projects < 6:
             projects[project_title] = {
                 "title": project_title[:180],
-                "description": str(row.get("projectDescription") or "")[:240],
+                "description": str(row.get("projectDescription") or "")[:200],
                 "level": str(row.get("projectLevel") or "")[:60],
                 "tasks": [],
             }
