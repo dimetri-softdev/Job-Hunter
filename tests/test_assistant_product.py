@@ -5,6 +5,7 @@ from api.services.assistant_product import (
     ASSISTANT_PRODUCT_GUIDE,
     BOOGLY_CORE_PROMPT,
     INTERVIEW_FEEDBACK_COACHING_GUIDE,
+    LEARNING_COACHING_GUIDE,
     assistant_page_context,
 )
 
@@ -84,6 +85,30 @@ class AssistantProductTests(unittest.TestCase):
         self.assertIn("A score of 5 means especially strong", normalized_guide)
         self.assertIn("A score of 3 is a genuine middle rating", normalized_guide)
         self.assertIn("Keep strengths, improvements, and rubric scores consistent", normalized_guide)
+
+
+    def test_learning_coach_guides_evidence_based_teaching_and_practical_progress(self):
+        normalized_guide = " ".join(LEARNING_COACHING_GUIDE.split())
+        for expected in (
+            "Separate demonstrated skills, partially demonstrated skills, and unknowns",
+            "Treat unknowns as questions to verify, not confirmed weaknesses",
+            "Prioritize learning by relevance to the user's stated target",
+            "For beginners, define the concept, explain prerequisites",
+            "Each task should have a concrete deliverable and a simple completion check",
+            "diagnose the immediate blocker first",
+            "Do not invent assessment results, skill levels, learning history",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, normalized_guide)
+
+    def test_learning_coach_guide_is_used_by_chat_and_roadmap_generators(self):
+        from pathlib import Path
+
+        source = (Path(__file__).resolve().parents[1] / "main.py").read_text()
+        self.assertIn("+ LEARNING_COACHING_GUIDE", source)
+        self.assertIn("LEARNING_COACHING_GUIDE,", source)
+        self.assertIn("observable completion check", source)
+        self.assertIn("Do not invent candidate experience", source)
 
     def test_product_guide_covers_billing_without_claiming_private_account_access(self):
         self.assertIn("Live checkout creates real payments", ASSISTANT_PRODUCT_GUIDE)
