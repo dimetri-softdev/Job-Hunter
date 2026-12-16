@@ -1508,7 +1508,8 @@ async def recommend_job_roles(
     """
 
     try:
-        completion = groq_client.chat.completions.create(
+        completion = await run_in_threadpool(
+            groq_client.chat.completions.create,
             messages=[
                 {"role": "system", "content": "You provide cautious, evidence-based job-title recommendations. Always return valid JSON."},
                 {"role": "user", "content": prompt},
@@ -1983,7 +1984,8 @@ async def generate_roadmap(
     """
 
     try:
-        chat_completion = groq_client.chat.completions.create(
+        chat_completion = await run_in_threadpool(
+            groq_client.chat.completions.create,
             messages=[
                 {"role": "system", "content": "You are a software engineering career planner. Always respond in valid JSON."},
                 {"role": "user", "content": prompt}
@@ -2065,7 +2067,8 @@ async def continue_roadmap(
     """
 
     try:
-        completion = groq_client.chat.completions.create(
+        completion = await run_in_threadpool(
+            groq_client.chat.completions.create,
             messages=[
                 {
                     "role": "system",
@@ -2132,7 +2135,8 @@ async def generate_roadmap_from_cv(
                 scores or example project data.
         """
 
-        chat_completion = groq_client.chat.completions.create(
+        chat_completion = await run_in_threadpool(
+            groq_client.chat.completions.create,
             messages=[
                 {"role": "system", "content": "You are a senior tech recruiter and software career coach. Always respond in valid JSON."},
                 {"role": "user", "content": prompt}
@@ -2225,7 +2229,8 @@ async def analyze_job_posting_text(
     """
 
     try:
-        completion = groq_client.chat.completions.create(
+        completion = await run_in_threadpool(
+            groq_client.chat.completions.create,
             messages=[
                 {"role": "system", "content": "You extract structured facts from job postings. Always respond in valid JSON."},
                 {"role": "user", "content": prompt},
@@ -3466,7 +3471,8 @@ async def generate_roadmap_from_fit_gaps(
     """
 
     try:
-        completion = groq_client.chat.completions.create(
+        completion = await run_in_threadpool(
+            groq_client.chat.completions.create,
             messages=[
                 {"role": "system", "content": "You create cautious, practical career learning roadmaps. Always return valid JSON."},
                 {"role": "user", "content": prompt},
@@ -3547,7 +3553,8 @@ async def generate_proof_sprint(
     """
 
     try:
-        completion = groq_client.chat.completions.create(
+        completion = await run_in_threadpool(
+            groq_client.chat.completions.create,
             messages=[
                 {"role": "system", "content": "You create small, demonstrable portfolio projects. Return valid JSON only."},
                 {"role": "user", "content": prompt},
@@ -3995,7 +4002,8 @@ async def _generate_interview_practice(
         - studyPlan: 3-6 objects, each with activity and minutes (1-120)
         """
         try:
-            completion = groq_client.chat.completions.create(
+            completion = await run_in_threadpool(
+                groq_client.chat.completions.create,
                 messages=[
                     {
                         "role": "system",
@@ -4061,7 +4069,8 @@ async def _generate_interview_practice(
         - debriefQuestions (2-4 concise questions)
         """
         try:
-            completion = groq_client.chat.completions.create(
+            completion = await run_in_threadpool(
+                groq_client.chat.completions.create,
                 messages=[
                     {
                         "role": "system",
@@ -4118,7 +4127,8 @@ async def _generate_interview_practice(
         - focus: what the interviewer is trying to understand
         """
         try:
-            completion = groq_client.chat.completions.create(
+            completion = await run_in_threadpool(
+                groq_client.chat.completions.create,
                 messages=[
                     {
                         "role": "system",
@@ -4203,7 +4213,8 @@ async def _generate_interview_practice(
     next checks without pretending there is one canonical answer.
     """
     try:
-        completion = groq_client.chat.completions.create(
+        completion = await run_in_threadpool(
+            groq_client.chat.completions.create,
             messages=[
                 {
                     "role": "system",
@@ -4287,7 +4298,8 @@ async def generate_follow_up_sequence(
     - body: complete editable plain-text email
     """
     try:
-        completion = groq_client.chat.completions.create(
+        completion = await run_in_threadpool(
+            groq_client.chat.completions.create,
             messages=[
                 {
                     "role": "system",
