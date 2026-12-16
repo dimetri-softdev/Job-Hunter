@@ -18,6 +18,8 @@ class ProfileRouteTests(unittest.TestCase):
             [
                 ("/api/v1/assistant-context-consent", {"GET"}),
                 ("/api/v1/assistant-context-consent", {"PUT"}),
+                ("/api/v1/assistant-workspace-context-consent", {"GET"}),
+                ("/api/v1/assistant-workspace-context-consent", {"PUT"}),
                 ("/api/v1/career-profile", {"GET"}),
                 ("/api/v1/career-profile", {"PUT"}),
             ],
