@@ -3,7 +3,7 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from api.schemas.profiles import CareerProfileUpdate
+from api.schemas.profiles import AssistantContextConsentUpdate, CareerProfileUpdate
 
 
 def create_profiles_router(
@@ -11,6 +11,31 @@ def create_profiles_router(
     get_current_user: Callable[..., Awaitable[str]],
 ) -> APIRouter:
     router = APIRouter()
+
+    @router.get("/api/v1/assistant-context-consent")
+    async def get_assistant_context_consent(user_id: str = Depends(get_current_user)):
+        rows = await db.query_raw(
+            'SELECT "booglyContextConsent" FROM "User" WHERE "id" = $1',
+            user_id,
+        )
+        if not rows:
+            raise HTTPException(status_code=404, detail="User not found.")
+        return {"enabled": bool(rows[0].get("booglyContextConsent", False))}
+
+    @router.put("/api/v1/assistant-context-consent")
+    async def update_assistant_context_consent(
+        payload: AssistantContextConsentUpdate,
+        user_id: str = Depends(get_current_user),
+    ):
+        rows = await db.query_raw(
+            'UPDATE "User" SET "booglyContextConsent" = $1 WHERE "id" = $2 '
+            'RETURNING "booglyContextConsent"',
+            payload.enabled,
+            user_id,
+        )
+        if not rows:
+            raise HTTPException(status_code=404, detail="User not found.")
+        return {"enabled": bool(rows[0].get("booglyContextConsent", False))}
 
     async def load_career_profile(user_id: str):
         profiles = await db.query_raw(
