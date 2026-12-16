@@ -111,6 +111,13 @@ class FakeWorkspaceDatabase:
                 "phoneScreen": 0, "interviewing": 0, "offered": 0,
                 "rejected": 0, "withdrawn": 0, "followUpsDue": 0,
             }]
+        if 'COUNT(*) FILTER' in query:
+            return self.application_summary or [{
+                "totalApplications": len(self.applications),
+                "saved": 0, "applied": len(self.applications),
+                "phoneScreen": 0, "interviewing": 0, "offered": 0,
+                "rejected": 0, "withdrawn": 0, "followUpsDue": 0,
+            }]
         if 'FROM "Application"' in query:
             return self.applications
         if 'FROM "Roadmap" roadmap' in query:
