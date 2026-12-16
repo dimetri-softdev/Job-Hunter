@@ -73,7 +73,7 @@ from api.routes.payfast import PayFastSettings, create_payfast_router
 from api.services.dates import utc_datetime as _utc_datetime
 from api.routes.profiles import create_profiles_router
 from api.routes.roadmaps import create_roadmaps_router
-from api.services.assistant_context import load_boogly_context_for_mode, load_boogly_workspace_context
+from api.services.assistant_context import load_boogly_context_for_mode
 from api.services.assistant_product import (
     ASSISTANT_PRODUCT_GUIDE,
     assistant_page_context,
@@ -1813,7 +1813,7 @@ async def generate_signed_in_assistant_reply(
             "\nFor career questions, distinguish evidence from assumptions, ask "
             "clarifying questions when needed, and offer concrete next steps. "
             "Do not claim to have reviewed saved information unless it appears in "
-            "the user-selected context attached to this message."
+            "the authorized context attached to this message."
         )
 
     try:
