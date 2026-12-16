@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight, Check, CheckCircle2, ClipboardList, FileText,
+  ArrowRight, Check, CheckCircle2, ClipboardList,
   GraduationCap, Search, Sparkles, Target, TrendingUp,
 } from "lucide-react";
 
