@@ -77,7 +77,7 @@ from api.services.assistant_context import load_boogly_context_for_mode
 from api.services.assistant_product import (
     ASSISTANT_PRODUCT_GUIDE,
     BOOGLY_CORE_PROMPT,
-    INTERVIEW_FEEDBACK_COACHING_GUIDE,
+    INTERVIEW_FEEDBACK_COACHING_GUIDE,\n    LEARNING_COACHING_GUIDE,
     assistant_page_context,
 )
 from api.schemas.roadmaps import ProjectProofUpdate, TaskUpdate
@@ -1977,18 +1977,27 @@ async def generate_roadmap(
 ):
     await reserve_billing_usage(request, user_id, "roadmap_generation")
     prompt = f"""
-    Create a detailed learning roadmap for a {payload.targetLevel} {payload.role}.
-    Return one valid JSON object with a title, a readinessScore from 0 to 100
-    based on the requested role and level, and a non-empty projects array.
-    Each project must include a title, description, level, and a tasks array
-    containing concrete learning tasks. Do not copy example or placeholder data.
+    Create a practical, sequenced learning roadmap for a {payload.targetLevel}
+    learner targeting {payload.role}. Treat the target level as the intended
+    destination, not proof of the learner's current proficiency.
+    Organize the roadmap around role-relevant foundations and prerequisites,
+    then progressively harder applied work. Every project must teach a distinct
+    capability and produce a demonstrable deliverable. Tasks must be specific,
+    ordered, achievable actions with an observable completion check. Include
+    setup and prerequisite tasks where needed; avoid vague tasks, unrelated
+    technology lists, duplicate work, and unrealistic scope.
+    Do not invent candidate experience or claim unknown skills are confirmed gaps.
+    Return one valid JSON object with a title, a cautious readinessScore from
+    0 to 100 based only on evidence supplied for the learner, and a non-empty
+    projects array. Each project must include title, description, level, and
+    a tasks array containing concrete learning tasks.
     """
 
     try:
         chat_completion = await run_in_threadpool(
             groq_client.chat.completions.create,
             messages=[
-                {"role": "system", "content": "You are a software engineering career planner. Always respond in valid JSON."},
+                {"role": "system", "content": "You are a careful learning designer and software engineering career coach. Build sequenced, achievable learning plans with measurable outcomes. Always respond in valid JSON.\n\n" + LEARNING_COACHING_GUIDE},
                 {"role": "user", "content": prompt}
             ],
             model=GROQ_MODEL,
@@ -2139,7 +2148,7 @@ async def generate_roadmap_from_cv(
         chat_completion = await run_in_threadpool(
             groq_client.chat.completions.create,
             messages=[
-                {"role": "system", "content": "You are a senior tech recruiter and software career coach. Always respond in valid JSON."},
+                {"role": "system", "content": "You are a careful learning designer and software career coach. Build sequenced, achievable learning plans with measurable outcomes. Always respond in valid JSON.\n\n" + LEARNING_COACHING_GUIDE},
                 {"role": "user", "content": prompt}
             ],
             model=GROQ_MODEL,
