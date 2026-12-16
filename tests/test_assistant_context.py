@@ -16,6 +16,10 @@ class FakeDatabase:
     async def query_raw(self, query, *params):
         self.query = query
         self.params = params
+        if '"booglyContextConsent" AS enabled' in query:
+            return [{"enabled": True}]
+        if 'FROM "Application"' in query or 'FROM "Roadmap" roadmap' in query:
+            return []
         return self.rows
 
 
