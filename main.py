@@ -1905,8 +1905,6 @@ async def chat_with_signed_in_assistant_document(
     history: str = Form("[]", max_length=30000),
     mode: Literal["product", "career"] = Form("career"),
     context: Optional[str] = Form(None, max_length=6000),
-    saved_context: Optional[str] = Form(None, alias="savedContext", max_length=15000),
-    saved_context_consent: bool = Form(False, alias="savedContextConsent"),
     page: Optional[str] = Form(None, max_length=200),
     document_processing_consent: bool = Form(..., alias="documentProcessingConsent"),
     file: UploadFile = File(...),
@@ -1931,8 +1929,6 @@ async def chat_with_signed_in_assistant_document(
                 "history": parsed_history,
                 "mode": mode,
                 "context": context,
-                "savedContext": saved_context,
-                "savedContextConsent": saved_context_consent,
                 "page": page,
             }
         )
