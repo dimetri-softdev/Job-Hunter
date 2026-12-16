@@ -62,8 +62,8 @@ export default function HomePage() {
                 <Link href="/signup" className="inline-flex h-12 items-center gap-2 rounded-xl bg-sky-400 px-5 text-sm font-extrabold text-[#06152F] shadow-lg shadow-sky-500/20 transition hover:-translate-y-0.5 hover:bg-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                   Start your journey <ArrowRight className="size-4" />
                 </Link>
-                <Link href="/guide" className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-5 text-sm font-semibold text-white transition hover:border-sky-300/50 hover:bg-white/[0.1]">
-                  Explore BOOGLE <ArrowUpRight className="size-4" />
+                <Link href="/demo" className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-5 text-sm font-semibold text-white transition hover:border-sky-300/50 hover:bg-white/[0.1]">
+                  Watch product tour <ArrowUpRight className="size-4" />
                 </Link>
                 <AssistantLauncher label="Ask BOOGLE AI" prompt="What can BOOGLE help me with?" className="h-12 border-white/20 bg-white/[0.06] text-white hover:bg-white/[0.1]" />
               </div>
