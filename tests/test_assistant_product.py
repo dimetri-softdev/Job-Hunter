@@ -65,6 +65,15 @@ class AssistantProductTests(unittest.TestCase):
         self.assertIn("user-selected context explicitly attached", BOOGLY_CORE_PROMPT)
         self.assertIn("The user remains in control", BOOGLY_CORE_PROMPT)
 
+    def test_boogly_response_standards_prioritize_direct_specific_and_evidence_based_help(self):
+        self.assertIn("Answer the user's actual question or complete the requested task first", BOOGLY_CORE_PROMPT)
+        self.assertIn("Separate confirmed facts, reasonable interpretations, and unknown information", BOOGLY_CORE_PROMPT)
+        self.assertIn("Prefer the most recent explicit user correction", BOOGLY_CORE_PROMPT)
+        self.assertIn("Do not force headings, bullet lists, feature recommendations", BOOGLY_CORE_PROMPT)
+        self.assertIn("For application drafts", BOOGLY_CORE_PROMPT)
+        self.assertIn("For interview coaching", BOOGLY_CORE_PROMPT)
+        self.assertIn("For technical or learning questions", BOOGLY_CORE_PROMPT)
+
     def test_product_guide_covers_billing_without_claiming_private_account_access(self):
         self.assertIn("Live checkout creates real payments", ASSISTANT_PRODUCT_GUIDE)
         self.assertIn("both permissions are off by default", ASSISTANT_PRODUCT_GUIDE.lower())
