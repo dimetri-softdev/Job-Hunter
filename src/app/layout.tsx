@@ -37,6 +37,39 @@ export const metadata: Metadata = {
   },
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": new URL("/#organization", siteUrl).toString(),
+      name: "BOOGLE",
+      url: siteUrl.toString(),
+      logo: new URL("/boogle-infinity-fish.svg", siteUrl).toString(),
+      description:
+        "A career development and job-search workspace for students, graduates and job seekers.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": new URL("/#website", siteUrl).toString(),
+      name: "BOOGLE",
+      url: siteUrl.toString(),
+      inLanguage: "en-ZA",
+      publisher: { "@id": new URL("/#organization", siteUrl).toString() },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "BOOGLE",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      url: siteUrl.toString(),
+      description:
+        "Organise job applications, explore job fit, build practical learning roadmaps and prepare for interviews.",
+      publisher: { "@id": new URL("/#organization", siteUrl).toString() },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -51,6 +84,12 @@ export default function RootLayout({
             <AssistantWidget />
           </AuthProvider>
         </ThemeProvider>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         {process.env.NODE_ENV === "production" && cloudflareAnalyticsToken ? (
           <Script
             id="cloudflare-web-analytics"
