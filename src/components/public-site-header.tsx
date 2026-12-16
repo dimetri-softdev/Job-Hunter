@@ -16,7 +16,10 @@ export function PublicSiteHeader() {
           <ActionHint label="See BOOGLE features" className="hidden md:inline">
             <Link href="/#features" className="transition-colors hover:text-blue-500">Features</Link>
           </ActionHint>
-          <ActionHint label="Read the guide" className="inline-flex">
+          <ActionHint label="Watch the BOOGLE product tour" className="inline-flex">
+            <Link href="/demo" className="transition-colors hover:text-blue-500">Product tour</Link>
+          </ActionHint>
+          <ActionHint label="Read the step-by-step guide" className="hidden md:inline">
             <Link href="/guide" className="transition-colors hover:text-blue-500">Guide</Link>
           </ActionHint>
           <ActionHint label="Learn more about BOOGLE" className="hidden md:inline">
