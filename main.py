@@ -3778,7 +3778,7 @@ async def prepare_application_pack(
                     raise ValueError(f"The AI response has invalid items in {field}.")
             return parsed
 
-        completion = request_application_completion(messages)
+        completion = await run_in_threadpool(request_application_completion, messages)
         try:
             result = parse_application_completion(completion)
         except (json.JSONDecodeError, ValueError) as first_error:
@@ -3801,7 +3801,7 @@ async def prepare_application_pack(
                     ),
                 },
             ]
-            repair_completion = request_application_completion(repair_messages)
+            repair_completion = await run_in_threadpool(request_application_completion, repair_messages)
             try:
                 result = parse_application_completion(repair_completion)
             except (json.JSONDecodeError, ValueError) as repair_error:

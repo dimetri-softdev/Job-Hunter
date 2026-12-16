@@ -81,10 +81,15 @@ class ApplicationPackRouteTests(unittest.TestCase):
                 completions=SimpleNamespace(create=create_completion)
             )
         )
+        async def run_in_threadpool_spy(function, *args):
+            return await asyncio.to_thread(function, *args)
+
+        threadpool = AsyncMock(side_effect=run_in_threadpool_spy)
         with (
             patch.object(main, "db", Database()),
             patch.object(main, "groq_client", groq_client),
             patch.object(main, "reserve_billing_usage", new=AsyncMock()),
+            patch.object(main, "run_in_threadpool", threadpool),
         ):
             result = asyncio.run(
                 main.prepare_application_pack(
@@ -96,6 +101,7 @@ class ApplicationPackRouteTests(unittest.TestCase):
             )
 
         self.assertEqual(len(calls), 2)
+        self.assertEqual(threadpool.await_count, 1)
         self.assertEqual(calls[0]["response_format"], {"type": "json_object"})
         self.assertNotIn("response_format", calls[1])
         self.assertEqual(calls[0]["messages"], calls[1]["messages"])
