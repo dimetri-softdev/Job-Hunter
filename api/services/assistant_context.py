@@ -56,8 +56,8 @@ def _safe_fit_assessment(value: Any) -> Optional[dict[str, Any]]:
         items = value.get(key)
         if isinstance(items, list):
             safe[key] = [
-                item.strip()[:120]
-                for item in items[:3]
+                item.strip()[:100]
+                for item in items[:2]
                 if isinstance(item, str) and item.strip()
             ]
     return safe or None
@@ -129,7 +129,7 @@ async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
         roadmap_id = str(row.get("roadmapId") or "")
         if not roadmap_id:
             continue
-        if roadmap_id not in roadmaps and len(roadmaps) < 4:
+        if roadmap_id not in roadmaps and len(roadmaps) < 3:
             roadmaps[roadmap_id] = {
                 "title": str(row.get("roadmapTitle") or "")[:180],
                 "readinessScore": row.get("readinessScore"),
@@ -142,7 +142,7 @@ async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
         if not isinstance(project_title, str) or not project_title.strip():
             continue
         projects = roadmap["projects"]
-        if project_title not in projects and len(projects) < 4 and total_projects < 8:
+        if project_title not in projects and len(projects) < 4 and total_projects < 6:
             projects[project_title] = {
                 "title": project_title[:180],
                 "description": str(row.get("projectDescription") or "")[:240],
@@ -154,7 +154,7 @@ async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
         task_label = row.get("taskLabel")
         if project is not None and isinstance(task_label, str) and task_label.strip():
             tasks = project["tasks"]
-            if len(tasks) < 6 and total_tasks < 24:
+            if len(tasks) < 6 and total_tasks < 16:
                 tasks.append({
                     "label": task_label.strip()[:160],
                     "completed": bool(row.get("taskCompleted")),
