@@ -36,7 +36,8 @@ class JobPostingAnalyzeRequest(BaseModel):
 
 class AssistantMessage(BaseModel):
     role: Literal["user", "assistant"]
-    content: str = Field(min_length=1, max_length=2000)
+    # Assistant replies can exceed the user input limit; preserve complete prior replies in history.
+    content: str = Field(min_length=1, max_length=6000)
 
 
 class AssistantChatRequest(BaseModel):
