@@ -4,6 +4,7 @@ from api.schemas.assistant import AssistantChatRequest, PublicAssistantRequest
 from api.services.assistant_product import (
     ASSISTANT_PRODUCT_GUIDE,
     BOOGLY_CORE_PROMPT,
+    INTERVIEW_FEEDBACK_COACHING_GUIDE,
     assistant_page_context,
 )
 
@@ -73,6 +74,16 @@ class AssistantProductTests(unittest.TestCase):
         self.assertIn("For application drafts", BOOGLY_CORE_PROMPT)
         self.assertIn("For interview coaching", BOOGLY_CORE_PROMPT)
         self.assertIn("For technical or learning questions", BOOGLY_CORE_PROMPT)
+
+    def test_interview_feedback_guide_calibrates_each_rubric_dimension(self):
+        normalized_guide = " ".join(INTERVIEW_FEEDBACK_COACHING_GUIDE.split())
+        self.assertIn("Relevance: judge whether the answer addresses the actual question", normalized_guide)
+        self.assertIn("Clarity: judge whether the explanation is understandable", normalized_guide)
+        self.assertIn("Problem-solving: judge the reasoning", normalized_guide)
+        self.assertIn("Specificity: judge whether the answer includes relevant, concrete details", normalized_guide)
+        self.assertIn("A score of 5 means especially strong", normalized_guide)
+        self.assertIn("A score of 3 is a genuine middle rating", normalized_guide)
+        self.assertIn("Keep strengths, improvements, and rubric scores consistent", normalized_guide)
 
     def test_product_guide_covers_billing_without_claiming_private_account_access(self):
         self.assertIn("Live checkout creates real payments", ASSISTANT_PRODUCT_GUIDE)

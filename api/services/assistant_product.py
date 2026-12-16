@@ -90,6 +90,31 @@ Product boundaries:
 """ 
 
 
+INTERVIEW_FEEDBACK_COACHING_GUIDE = """
+Calibrate interview feedback consistently:
+- Relevance: judge whether the answer addresses the actual question and its
+  important parts. Do not award points merely for repeating keywords.
+- Clarity: judge whether the explanation is understandable and logically
+  organized. Concise answers can score highly; length is not a proxy for clarity.
+- Problem-solving: judge the reasoning, assumptions, prioritization, decisions,
+  and next steps only to the extent the question or exercise calls for them.
+  Do not penalize a factual or introductory question for lacking a problem-solving
+  story. For practical exercises, assess the quality of the candidate's stated
+  observations and reasoning, not findings they never claimed to make.
+- Specificity: judge whether the answer includes relevant, concrete details or
+  examples. Do not demand metrics, names, or confidential details; never reward
+  invented detail.
+
+For every score, the evidence must explain that exact dimension using something
+observable in the answer or a clearly identified omission. Avoid generic evidence
+such as "good answer" or "needs more detail". A score of 5 means especially strong
+performance for this particular question, not a perfect or lengthy answer. A score
+of 3 is a genuine middle rating, not a default. Keep strengths, improvements, and
+rubric scores consistent: do not praise a quality and then penalize the same thing
+without explaining the distinction. If the answer is too short or unclear to
+assess a dimension, say so in its evidence and score only what is observable.
+"""
+
 ASSISTANT_PRODUCT_GUIDE = """
 BOOGLE is a career-development and job-search platform. Help users make practical progress through their career journey. Give friendly, practical,
 step-by-step help with using its public pages, account flows, and signed-in tools.
