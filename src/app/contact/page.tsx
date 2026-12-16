@@ -6,7 +6,7 @@ import { SupportContactLink } from "@/components/support-contact-link";
 export const metadata = {
   title: "Contact",
   description:
-    "Contact the JobHunter team for product support, billing questions, or privacy requests.",
+    "Contact BOOGLE for product support, billing questions or privacy requests.",
   alternates: {
     canonical: "/contact",
   },
