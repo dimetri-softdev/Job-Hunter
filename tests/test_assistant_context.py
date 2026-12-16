@@ -16,8 +16,10 @@ class FakeDatabase:
     async def query_raw(self, query, *params):
         self.query = query
         self.params = params
-        if '"booglyContextConsent" AS enabled' in query:
+        if '"booglyWorkspaceContextConsent" AS enabled' in query:
             return [{"enabled": True}]
+        if '"booglyContextConsent" = TRUE' in query:
+            return self.rows
         if 'FROM "Application"' in query or 'FROM "Roadmap" roadmap' in query:
             return []
         return self.rows
@@ -87,8 +89,9 @@ if __name__ == "__main__":
 
 
 class FakeWorkspaceDatabase:
-    def __init__(self, consent=True, profile=None, applications=None, roadmaps=None):
-        self.consent = consent
+    def __init__(self, workspace_consent=True, career_consent=True, profile=None, applications=None, roadmaps=None):
+        self.workspace_consent = workspace_consent
+        self.career_consent = career_consent
         self.profile = profile or []
         self.applications = applications or []
         self.roadmaps = roadmaps or []
@@ -96,8 +99,12 @@ class FakeWorkspaceDatabase:
 
     async def query_raw(self, query, *params):
         self.queries.append((query, params))
-        if '"booglyContextConsent" AS enabled' in query:
-            return [{"enabled": self.consent}]
+        if '"booglyWorkspaceContextConsent" AS enabled' in query:
+            return [{"enabled": self.workspace_consent}]
+        if '"booglyContextConsent" = TRUE' in query:
+            return self.profile if self.career_consent else []
+        if '"booglyContextConsent" = TRUE' in query:
+            return self.profile if self.career_consent else []
         if 'FROM "User"' in query:
             return self.profile
         if 'FROM "Application"' in query:
@@ -109,17 +116,19 @@ class FakeWorkspaceDatabase:
 
 class AssistantWorkspaceContextTests(unittest.IsolatedAsyncioTestCase):
     async def test_disabled_consent_stops_before_workspace_queries(self):
-        database = FakeWorkspaceDatabase(consent=False)
+        database = FakeWorkspaceDatabase(workspace_consent=False, career_consent=False)
 
         context = await load_boogly_workspace_context(database, "user-123")
 
         self.assertIsNone(context)
-        self.assertEqual(len(database.queries), 1)
-        self.assertIn('"booglyContextConsent" AS enabled', database.queries[0][0])
+        self.assertFalse(any('FROM "Application"' in query for query, _ in database.queries))
+        self.assertFalse(any('FROM "Roadmap" roadmap' in query for query, _ in database.queries))
+        self.assertIn('"booglyWorkspaceContextConsent" AS enabled', database.queries[0][0])
 
     async def test_workspace_context_includes_application_fit_and_learning_progress(self):
         database = FakeWorkspaceDatabase(
-            consent=True,
+            workspace_consent=True,
+            career_consent=True,
             profile=[{"skills": "C#, SQL"}],
             applications=[
                 {
