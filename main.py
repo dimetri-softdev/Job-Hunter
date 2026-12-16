@@ -168,11 +168,15 @@ async def handle_unexpected_exception(request: Request, exc: Exception) -> JSONR
 
 @app.get("/health", include_in_schema=False)
 async def health_check():
-    """Report readiness only when the backend can reach its database."""
+    """Report ready only when the database and Boogly's required schema are available."""
     try:
-        await db.query_raw("SELECT 1")
+        # Validate the schema Boogly needs, not just database connectivity.
+        await db.query_raw(
+            'SELECT "booglyContextConsent", "booglyWorkspaceContextConsent" '
+            'FROM "User" LIMIT 0'
+        )
     except Exception:
-        logger.exception("Backend readiness check failed: database unavailable")
+        logger.exception("Backend readiness check failed: database or required schema unavailable")
         return JSONResponse(
             status_code=503,
             content={"status": "unavailable"},
@@ -1634,7 +1638,7 @@ def generate_assistant_reply(
         completion = groq_client.chat.completions.create(
             messages=messages,
             model=GROQ_MODEL,
-            max_tokens=500,
+            max_tokens=1200,
             temperature=0.4,
         )
         answer = completion.choices[0].message.content
@@ -1817,7 +1821,8 @@ async def generate_signed_in_assistant_reply(
         )
 
     try:
-        answer = generate_assistant_reply(
+        answer = await run_in_threadpool(
+            generate_assistant_reply,
             system_prompt=system_prompt,
             history=history,
             user_message=message,
@@ -1847,7 +1852,8 @@ async def chat_with_public_assistant(
 ):
     if not payload.message.strip():
         raise HTTPException(status_code=400, detail="Enter a message for the assistant.")
-    answer = generate_assistant_reply(
+    answer = await run_in_threadpool(
+        generate_assistant_reply,
         system_prompt=(
             BOOGLY_CORE_PROMPT
             + "\n\n"

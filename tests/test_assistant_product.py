@@ -44,7 +44,11 @@ class AssistantProductTests(unittest.TestCase):
 
     def test_product_guide_covers_billing_without_claiming_private_account_access(self):
         self.assertIn("Live checkout creates real payments", ASSISTANT_PRODUCT_GUIDE)
-        self.assertIn("unless it is explicitly present in context", ASSISTANT_PRODUCT_GUIDE)
+        self.assertIn("both permissions are off by default", ASSISTANT_PRODUCT_GUIDE.lower())
+        self.assertIn("Product-help mode never receives saved career/workspace", ASSISTANT_PRODUCT_GUIDE)
+        self.assertIn("unless it is actually present in the context attached", ASSISTANT_PRODUCT_GUIDE)
+        self.assertIn("BOOGLE is a career-development and job-search platform", ASSISTANT_PRODUCT_GUIDE)
+        self.assertNotIn("JobHunter is a job-search and career-planning website", ASSISTANT_PRODUCT_GUIDE)
         self.assertNotIn("does not currently offer checkout", ASSISTANT_PRODUCT_GUIDE)
 
 
