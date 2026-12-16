@@ -12,10 +12,11 @@ import { PublicSiteHeader } from "@/components/public-site-header";
 
 export const metadata = {
   title: "About",
-  description: "Why JobHunter exists and what it helps job seekers do.",
+  description: "Discover BOOGLE, a career development workspace that helps job seekers organise applications, understand job fit and build practical skills.",
   alternates: {
     canonical: "/about",
   },
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
