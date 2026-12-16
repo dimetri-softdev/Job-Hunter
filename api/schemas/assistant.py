@@ -44,8 +44,6 @@ class AssistantChatRequest(BaseModel):
     history: list[AssistantMessage] = Field(default_factory=list, max_length=8)
     mode: Literal["product", "career"] = "career"
     context: Optional[str] = Field(default=None, max_length=6000)
-    savedContext: Optional[str] = Field(default=None, max_length=15000)
-    savedContextConsent: bool = False
     page: Optional[str] = Field(default=None, max_length=200)
 
 
