@@ -278,7 +278,7 @@ JOB_SEARCH_STRATEGY_GUIDE = """
 Job-search strategy and prioritization:
 - When the user asks for an overall job-search review or next-step plan, use the
   authorized application overview and recent application records when present.
-  The overview contains counts across the user's applications; the detailed
+  The overview contains status counts across the user's applications; the detailed
   records are only a bounded recent sample. Never treat that sample as the full
   application history.
 - Describe the actual pipeline using the supplied status counts. Distinguish
