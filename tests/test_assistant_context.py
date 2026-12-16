@@ -12,10 +12,12 @@ class FakeDatabase:
         self.rows = rows
         self.query = None
         self.params = None
+        self.queries = []
 
     async def query_raw(self, query, *params):
         self.query = query
         self.params = params
+        self.queries.append((query, params))
         if '"booglyWorkspaceContextConsent" AS enabled' in query:
             return [{"enabled": True}]
         if '"booglyContextConsent" = TRUE' in query:
@@ -73,7 +75,7 @@ class AssistantContextTests(unittest.IsolatedAsyncioTestCase):
         context = await load_boogly_context_for_mode(database, "user-123", "career")
 
         self.assertIn("C#, SQL", context)
-        self.assertIn('"booglyContextConsent" = TRUE', database.query)
+        self.assertTrue(any('"booglyContextConsent" = TRUE' in query for query, _ in database.queries))
 
     async def test_empty_saved_profile_returns_no_context(self):
         database = FakeDatabase([{"careerSummary": None, "skills": "  "}])
@@ -103,8 +105,6 @@ class FakeWorkspaceDatabase:
             return [{"enabled": self.workspace_consent}]
         if '"booglyContextConsent" = TRUE' in query:
             return self.profile if self.career_consent else []
-        if '"booglyContextConsent" = TRUE' in query:
-            return self.profile if self.career_consent else []
         if 'FROM "User"' in query:
             return self.profile
         if 'FROM "Application"' in query:
@@ -124,6 +124,19 @@ class AssistantWorkspaceContextTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(any('FROM "Application"' in query for query, _ in database.queries))
         self.assertFalse(any('FROM "Roadmap" roadmap' in query for query, _ in database.queries))
         self.assertIn('"booglyWorkspaceContextConsent" AS enabled', database.queries[0][0])
+
+    async def test_workspace_permission_off_keeps_profile_permission_separate(self):
+        database = FakeWorkspaceDatabase(
+            workspace_consent=False,
+            career_consent=True,
+            profile=[{"skills": "C#, SQL"}],
+        )
+
+        context = await load_boogly_workspace_context(database, "user-123")
+
+        self.assertIn("C#, SQL", context)
+        self.assertFalse(any('FROM "Application"' in query for query, _ in database.queries))
+        self.assertFalse(any('FROM "Roadmap" roadmap' in query for query, _ in database.queries))
 
     async def test_workspace_context_includes_application_fit_and_learning_progress(self):
         database = FakeWorkspaceDatabase(
