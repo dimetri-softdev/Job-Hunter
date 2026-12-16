@@ -28,7 +28,13 @@ class HealthCheckTests(unittest.TestCase):
             result = asyncio.run(main.health_check())
 
         self.assertEqual(result, {"status": "ok"})
-        self.assertEqual(database.queries, ["SELECT 1"])
+        self.assertEqual(
+            database.queries,
+            [
+                'SELECT "booglyContextConsent", "booglyWorkspaceContextConsent" '
+                'FROM "User" LIMIT 0'
+            ],
+        )
 
     def test_reports_unavailable_without_exposing_database_error(self):
         with (
@@ -53,6 +59,28 @@ class HealthCheckTests(unittest.TestCase):
         self.assertEqual(len(health_routes), 1)
         self.assertEqual(health_routes[0].methods, {"GET"})
         self.assertFalse(health_routes[0].include_in_schema)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class MissingAssistantSchemaDatabase:
+    async def query_raw(self, query):
+        raise RuntimeError('column "booglyWorkspaceContextConsent" does not exist')
+
+
+class HealthSchemaReadinessTests(unittest.TestCase):
+    def test_reports_unavailable_when_required_boogly_columns_are_missing(self):
+        with (
+            patch.object(main, "db", MissingAssistantSchemaDatabase()),
+            patch.object(main.logger, "exception") as log_exception,
+        ):
+            result = asyncio.run(main.health_check())
+
+        self.assertEqual(result.status_code, 503)
+        self.assertEqual(json.loads(result.body), {"status": "unavailable"})
+        log_exception.assert_called_once()
 
 
 if __name__ == "__main__":
