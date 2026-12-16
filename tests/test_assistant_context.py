@@ -134,6 +134,64 @@ class AssistantWorkspaceContextTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(any('FROM "Application"' in query for query, _ in database.queries))
         self.assertFalse(any('FROM "Roadmap" roadmap' in query for query, _ in database.queries))
 
+    async def test_large_workspace_context_is_bounded_and_keeps_useful_records(self):
+        long_text = "X" * 2000
+        applications = [
+            {
+                "company": f"Company {index}",
+                "position": "Junior Developer",
+                "status": "APPLIED",
+                "createdAt": "2026-12-01",
+                "followUpAt": None,
+                "nextAction": long_text,
+                "fitAssessment": {
+                    "roleTitle": "Junior Developer",
+                    "assessment": long_text,
+                    "strengths": [long_text] * 8,
+                    "gaps": [long_text] * 8,
+                },
+            }
+            for index in range(12)
+        ]
+        roadmaps = [
+            {
+                "roadmapId": f"roadmap-{index // 24}",
+                "roadmapTitle": f"Roadmap {index // 24}",
+                "readinessScore": 50,
+                "projectTitle": f"Project {index // 6}",
+                "projectDescription": long_text,
+                "projectLevel": "Intermediate",
+                "taskLabel": long_text,
+                "taskCompleted": False,
+            }
+            for index in range(80)
+        ]
+        database = FakeWorkspaceDatabase(
+            workspace_consent=True,
+            career_consent=True,
+            profile=[{"careerSummary": long_text, "skills": long_text}],
+            applications=applications,
+            roadmaps=roadmaps,
+        )
+
+        context = await load_boogly_workspace_context(database, "user-123")
+
+        self.assertIsNotNone(context)
+        self.assertLessEqual(len(context), 14000)
+        self.assertIn("Company 0", context)
+        self.assertIn("Roadmap 0", context)
+        self.assertNotIn("X" * 1000, context)
+
+    async def test_workspace_context_remains_empty_when_both_permissions_have_no_data(self):
+        database = FakeWorkspaceDatabase(
+            workspace_consent=True,
+            career_consent=False,
+        )
+
+        context = await load_boogly_workspace_context(database, "user-123")
+
+        self.assertIsNone(context)
+
     async def test_workspace_context_includes_application_fit_and_learning_progress(self):
         database = FakeWorkspaceDatabase(
             workspace_consent=True,
