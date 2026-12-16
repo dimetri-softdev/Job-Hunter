@@ -168,7 +168,7 @@ async def handle_unexpected_exception(request: Request, exc: Exception) -> JSONR
 
 @app.get("/health", include_in_schema=False)
 async def health_check():
-    """Report readiness only when the backend can reach its database."""
+    """Report ready only when the database and Boogly's required schema are available."""
     try:
         # Validate the schema Boogly needs, not just database connectivity.
         await db.query_raw(
@@ -176,7 +176,7 @@ async def health_check():
             'FROM "User" LIMIT 0'
         )
     except Exception:
-        logger.exception("Backend readiness check failed: database unavailable")
+        logger.exception("Backend readiness check failed: database or required schema unavailable")
         return JSONResponse(
             status_code=503,
             content={"status": "unavailable"},
