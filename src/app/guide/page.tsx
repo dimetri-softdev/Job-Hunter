@@ -20,9 +20,9 @@ import { PublicSiteFooter } from "@/components/public-site-footer";
 import { PublicSiteHeader } from "@/components/public-site-header";
 
 export const metadata = {
-  title: "How to use JobHunter",
+  title: "How to use BOOGLE",
   description:
-    "A beginner-friendly guide to setting up JobHunter, tracking applications, using career tools, managing plans, and finding help.",
+    "A beginner-friendly guide to setting up BOOGLE, organising job applications, reviewing job fit, building learning roadmaps and preparing for interviews.",
   alternates: {
     canonical: "/guide",
   },
