@@ -76,6 +76,7 @@ from api.routes.roadmaps import create_roadmaps_router
 from api.services.assistant_context import load_boogly_context_for_mode
 from api.services.assistant_product import (
     ASSISTANT_PRODUCT_GUIDE,
+    BOOGLY_CORE_PROMPT,
     assistant_page_context,
 )
 from api.schemas.roadmaps import ProjectProofUpdate, TaskUpdate
