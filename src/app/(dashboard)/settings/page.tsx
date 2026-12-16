@@ -121,6 +121,8 @@ export default function SettingsPage() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [assistantContextConsent, setAssistantContextConsentState] = useState(false);
   const [assistantConsentError, setAssistantConsentError] = useState<string | null>(null);
+  const [assistantWorkspaceContextConsent, setAssistantWorkspaceContextConsent] = useState(false);
+  const [assistantWorkspaceConsentError, setAssistantWorkspaceConsentError] = useState<string | null>(null);
   const [careerProfile, setCareerProfile] = useState(emptyCareerProfile);
   const [applicationProfile, setApplicationProfile] =
     useState<ApplicationProfileRecord>(emptyApplicationProfile);
@@ -146,14 +148,16 @@ export default function SettingsPage() {
   useEffect(() => {
     async function loadProfile() {
       try {
-        const [userProfile, savedCareerProfile, savedApplicationProfile, consent] =
+        const [userProfile, savedCareerProfile, savedApplicationProfile, consent, workspaceConsent] =
           await Promise.all([
             fetcher<UserProfile>("/user"),
             fetcher<Partial<CareerProfile>>("/career-profile"),
             fetcher<ApplicationProfileRecord>("/application-profile"),
             fetcher<{ enabled: boolean }>("/assistant-context-consent"),
+            fetcher<{ enabled: boolean }>("/assistant-workspace-context-consent"),
           ]);
         setAssistantContextConsentState(consent.enabled);
+        setAssistantWorkspaceContextConsent(workspaceConsent.enabled);
         setProfile(userProfile);
         setCareerProfile({
           careerSummary: savedCareerProfile.careerSummary ?? "",
@@ -215,6 +219,26 @@ export default function SettingsPage() {
         consentError instanceof Error
           ? consentError.message
           : "Unable to update Boogly's saved-data permission.",
+      );
+    }
+  }
+
+  async function handleAssistantWorkspaceContextConsentChange(enabled: boolean) {
+    setAssistantWorkspaceConsentError(null);
+    try {
+      const result = await fetcher<{ enabled: boolean }>(
+        "/assistant-workspace-context-consent",
+        {
+          method: "PUT",
+          body: JSON.stringify({ enabled }),
+        },
+      );
+      setAssistantWorkspaceContextConsent(result.enabled);
+    } catch (consentError: unknown) {
+      setAssistantWorkspaceConsentError(
+        consentError instanceof Error
+          ? consentError.message
+          : "Unable to update Boogly's workspace-data permission.",
       );
     }
   }
@@ -372,7 +396,7 @@ export default function SettingsPage() {
               <div className="min-w-0 flex-1">
                 <h2 className="text-sm font-semibold text-white">Boogly saved-data access</h2>
                 <p className="mt-1 max-w-2xl text-xs leading-5 text-[var(--app-muted)]">
-                  Choose whether Boogly can use your saved career profile to personalise career conversations. Your profile is only sent when you use Career mode. You can change this setting at any time.
+                  Choose whether Boogly can use your saved career profile to personalise Career mode conversations. Application and learning data have a separate permission below.
                 </p>
               </div>
               <label className="inline-flex shrink-0 items-center gap-2 text-xs font-medium text-[var(--app-text)]">
@@ -394,6 +418,39 @@ export default function SettingsPage() {
             {assistantConsentError ? (
               <p role="alert" className="px-5 pb-3 text-xs text-rose-400 sm:px-6">
                 {assistantConsentError}
+              </p>
+            ) : null}
+          </section>
+          <section className="overflow-hidden rounded-2xl border border-[#252836] bg-[var(--app-surface-raised)]">
+            <div className="flex items-start gap-3 border-b border-[var(--app-border)] px-5 py-5 sm:px-6">
+              <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-300">
+                <ShieldCheck className="size-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h2 className="text-sm font-semibold text-white">Boogly application & learning access</h2>
+                <p className="mt-1 max-w-2xl text-xs leading-5 text-[var(--app-muted)]">
+                  Separately choose whether Boogly can use your saved application statuses, job-fit summaries, and learning roadmap progress in Career mode. Private notes, contact details, full job descriptions, offer details, and project proof notes are excluded.
+                </p>
+              </div>
+              <label className="inline-flex shrink-0 items-center gap-2 text-xs font-medium text-[var(--app-text)]">
+                <input
+                  type="checkbox"
+                  checked={assistantWorkspaceContextConsent}
+                  onChange={(event) =>
+                    void handleAssistantWorkspaceContextConsentChange(event.target.checked)
+                  }
+                  className="size-4 accent-blue-500"
+                  aria-label="Allow Boogly to use my application and learning progress"
+                />
+                {assistantWorkspaceContextConsent ? "On" : "Off"}
+              </label>
+            </div>
+            <p className="px-5 py-3 text-[11px] leading-5 text-[var(--app-muted)] sm:px-6">
+              This is a separate account permission and is off by default. Turning it off prevents Boogly from loading application and learning records on the next message.
+            </p>
+            {assistantWorkspaceConsentError ? (
+              <p role="alert" className="px-5 pb-3 text-xs text-rose-400 sm:px-6">
+                {assistantWorkspaceConsentError}
               </p>
             ) : null}
           </section>

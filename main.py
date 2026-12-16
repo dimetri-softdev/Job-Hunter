@@ -1813,7 +1813,7 @@ async def generate_signed_in_assistant_reply(
             "\nFor career questions, distinguish evidence from assumptions, ask "
             "clarifying questions when needed, and offer concrete next steps. "
             "Do not claim to have reviewed saved information unless it appears in "
-            "the user-selected context attached to this message."
+            "the authorized context attached to this message."
         )
 
     try:
