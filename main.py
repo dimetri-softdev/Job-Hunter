@@ -1801,7 +1801,7 @@ async def generate_signed_in_assistant_reply(
     system_prompt = (
         BOOGLY_CORE_PROMPT
         + "\n\n"
-        + LEARNING_COACHING_GUIDE
+        + (LEARNING_COACHING_GUIDE if mode == "career" else "")
         + "\n\n"
         + "For website questions, explain the relevant page and give clear steps "
         "using only the verified product guide below. "
@@ -1990,10 +1990,13 @@ async def generate_roadmap(
     setup and prerequisite tasks where needed; avoid vague tasks, unrelated
     technology lists, duplicate work, and unrealistic scope.
     Do not invent candidate experience or claim unknown skills are confirmed gaps.
-    Return one valid JSON object with a title, a cautious readinessScore from
-    0 to 100 based only on evidence supplied for the learner, and a non-empty
-    projects array. Each project must include title, description, level, and
-    a tasks array containing concrete learning tasks.
+    Return one valid JSON object with a provisional readinessScore from
+    0 to 100 based only on the selected target level and role. This score is
+    a roadmap-planning baseline, not an assessment of the candidate's actual
+    skills or job readiness because no candidate skill evidence is supplied
+    to this endpoint. Do not imply that you assessed skills or experience.
+    Include a non-empty projects array. Each project must include title,
+    description, level, and a tasks array containing concrete learning tasks.
     """
 
     try:
@@ -3487,7 +3490,7 @@ async def generate_roadmap_from_fit_gaps(
         completion = await run_in_threadpool(
             groq_client.chat.completions.create,
             messages=[
-                {"role": "system", "content": "You create cautious, practical career learning roadmaps. Always return valid JSON.\\n\\n" + LEARNING_COACHING_GUIDE},
+                {"role": "system", "content": "You create cautious, practical career learning roadmaps. Always return valid JSON.\n\n" + LEARNING_COACHING_GUIDE},
                 {"role": "user", "content": prompt},
             ],
             model=GROQ_MODEL,
@@ -3569,7 +3572,7 @@ async def generate_proof_sprint(
         completion = await run_in_threadpool(
             groq_client.chat.completions.create,
             messages=[
-                {"role": "system", "content": "You create small, demonstrable portfolio projects with clear learning outcomes and completion checks. Return valid JSON only.\\n\\n" + LEARNING_COACHING_GUIDE},
+                {"role": "system", "content": "You create small, demonstrable portfolio projects with clear learning outcomes and completion checks. Return valid JSON only.\n\n" + LEARNING_COACHING_GUIDE},
                 {"role": "user", "content": prompt},
             ],
             model=GROQ_MODEL,
