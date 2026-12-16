@@ -16,7 +16,6 @@ export const metadata = {
   alternates: {
     canonical: "/about",
   },
-  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
