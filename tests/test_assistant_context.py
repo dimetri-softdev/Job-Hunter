@@ -87,12 +87,13 @@ class AssistantContextTests(unittest.IsolatedAsyncioTestCase):
 
 
 class FakeWorkspaceDatabase:
-    def __init__(self, workspace_consent=True, career_consent=True, profile=None, applications=None, roadmaps=None):
+    def __init__(self, workspace_consent=True, career_consent=True, profile=None, applications=None, roadmaps=None, application_summary=None):
         self.workspace_consent = workspace_consent
         self.career_consent = career_consent
         self.profile = profile or []
         self.applications = applications or []
         self.roadmaps = roadmaps or []
+        self.application_summary = application_summary
         self.queries = []
 
     async def query_raw(self, query, *params):
@@ -103,6 +104,13 @@ class FakeWorkspaceDatabase:
             return self.profile if self.career_consent else []
         if 'FROM "User"' in query:
             return self.profile
+        if 'COUNT(*) FILTER' in query:
+            return self.application_summary or [{
+                "totalApplications": len(self.applications),
+                "saved": 0, "applied": len(self.applications),
+                "phoneScreen": 0, "interviewing": 0, "offered": 0,
+                "rejected": 0, "withdrawn": 0, "followUpsDue": 0,
+            }]
         if 'FROM "Application"' in query:
             return self.applications
         if 'FROM "Roadmap" roadmap' in query:
@@ -248,6 +256,38 @@ class AssistantWorkspaceContextTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn('"notes"', application_query)
         self.assertNotIn('"contactEmail"', application_query)
         self.assertNotIn('"proofNotes"', roadmap_query)
+
+
+    async def test_workspace_context_includes_user_scoped_aggregate_application_pipeline(self):
+        database = FakeWorkspaceDatabase(
+            workspace_consent=True,
+            career_consent=False,
+            application_summary=[{
+                "totalApplications": 15,
+                "saved": 2,
+                "applied": 8,
+                "phoneScreen": 1,
+                "interviewing": 2,
+                "offered": 1,
+                "rejected": 1,
+                "withdrawn": 0,
+                "followUpsDue": 3,
+            }],
+        )
+
+        context = await load_boogly_workspace_context(database, "user-123")
+
+        self.assertIn('"totalApplications": 15', context)
+        self.assertIn('"applied": 8', context)
+        self.assertIn('"interviewing": 2', context)
+        self.assertIn('"followUpsDue": 3', context)
+        overview_query = next(query for query, _ in database.queries if 'COUNT(*) FILTER' in query)
+        self.assertIn('WHERE "userId" = $1', overview_query)
+        self.assertIn('"followUpAt" <= CURRENT_DATE', overview_query)
+        self.assertEqual(
+            next(params for query, params in database.queries if 'COUNT(*) FILTER' in query),
+            ("user-123",),
+        )
 
 
 if __name__ == "__main__":
