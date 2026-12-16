@@ -3487,7 +3487,7 @@ async def generate_roadmap_from_fit_gaps(
         completion = await run_in_threadpool(
             groq_client.chat.completions.create,
             messages=[
-                {"role": "system", "content": "You create cautious, practical career learning roadmaps. Always return valid JSON."},
+                {"role": "system", "content": "You create cautious, practical career learning roadmaps. Always return valid JSON.\\n\\n" + LEARNING_COACHING_GUIDE},
                 {"role": "user", "content": prompt},
             ],
             model=GROQ_MODEL,
@@ -3569,7 +3569,7 @@ async def generate_proof_sprint(
         completion = await run_in_threadpool(
             groq_client.chat.completions.create,
             messages=[
-                {"role": "system", "content": "You create small, demonstrable portfolio projects. Return valid JSON only."},
+                {"role": "system", "content": "You create small, demonstrable portfolio projects with clear learning outcomes and completion checks. Return valid JSON only.\\n\\n" + LEARNING_COACHING_GUIDE},
                 {"role": "user", "content": prompt},
             ],
             model=GROQ_MODEL,
