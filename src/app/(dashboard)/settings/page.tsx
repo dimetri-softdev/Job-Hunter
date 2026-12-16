@@ -19,10 +19,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { fetcher } from "@/lib/api";
 import { DashboardPageHeader } from "@/components/dashboard/page-header";
 import { ApplicationReminderSettings } from "@/components/dashboard/application-reminders";
-import {
-  setAssistantContextConsent,
-  useAssistantContextConsent,
-} from "@/lib/assistant-consent";
 
 interface UserProfile {
   id: string;
@@ -123,7 +119,8 @@ const emptyApplicationProfile: ApplicationProfileRecord = {
 
 export default function SettingsPage() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
-  const assistantContextConsent = useAssistantContextConsent(profile?.id);
+  const [assistantContextConsent, setAssistantContextConsentState] = useState(false);
+  const [assistantConsentError, setAssistantConsentError] = useState<string | null>(null);
   const [careerProfile, setCareerProfile] = useState(emptyCareerProfile);
   const [applicationProfile, setApplicationProfile] =
     useState<ApplicationProfileRecord>(emptyApplicationProfile);
@@ -149,12 +146,14 @@ export default function SettingsPage() {
   useEffect(() => {
     async function loadProfile() {
       try {
-        const [userProfile, savedCareerProfile, savedApplicationProfile] =
+        const [userProfile, savedCareerProfile, savedApplicationProfile, consent] =
           await Promise.all([
             fetcher<UserProfile>("/user"),
             fetcher<Partial<CareerProfile>>("/career-profile"),
             fetcher<ApplicationProfileRecord>("/application-profile"),
+            fetcher<{ enabled: boolean }>("/assistant-context-consent"),
           ]);
+        setAssistantContextConsentState(consent.enabled);
         setProfile(userProfile);
         setCareerProfile({
           careerSummary: savedCareerProfile.careerSummary ?? "",
@@ -198,6 +197,26 @@ export default function SettingsPage() {
     setProfileSaved(false);
     setRecommendations([]);
     setRecommendationError(null);
+  }
+
+  async function handleAssistantContextConsentChange(enabled: boolean) {
+    setAssistantConsentError(null);
+    try {
+      const result = await fetcher<{ enabled: boolean }>(
+        "/assistant-context-consent",
+        {
+          method: "PUT",
+          body: JSON.stringify({ enabled }),
+        },
+      );
+      setAssistantContextConsentState(result.enabled);
+    } catch (consentError: unknown) {
+      setAssistantConsentError(
+        consentError instanceof Error
+          ? consentError.message
+          : "Unable to update Boogly's saved-data permission.",
+      );
+    }
   }
 
   async function handleSaveCareerProfile(
@@ -361,7 +380,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={assistantContextConsent}
                   onChange={(event) =>
-                    setAssistantContextConsent(profile.id, event.target.checked)
+                    void handleAssistantContextConsentChange(event.target.checked)
                   }
                   className="size-4 accent-blue-500"
                   aria-label="Allow Boogly to use my saved career profile"
@@ -370,8 +389,13 @@ export default function SettingsPage() {
               </label>
             </div>
             <p className="px-5 py-3 text-[11px] leading-5 text-[var(--app-muted)] sm:px-6">
-              This permission is stored on this device. Turning it off stops Boogly from including your saved career profile in new messages.
+              This permission is saved to your account. When enabled, Boogly can use your saved career profile in new Career mode messages. Turning it off takes effect on the next message.
             </p>
+            {assistantConsentError ? (
+              <p role="alert" className="px-5 pb-3 text-xs text-rose-400 sm:px-6">
+                {assistantConsentError}
+              </p>
+            ) : null}
           </section>
           <section className="overflow-hidden rounded-2xl border border-[#252836] bg-[var(--app-surface-raised)]">
             <div className="flex flex-wrap items-center gap-4 bg-gradient-to-r from-blue-500/[0.09] via-transparent to-violet-500/[0.06] p-5 sm:p-6">
