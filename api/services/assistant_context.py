@@ -15,7 +15,7 @@ async def load_boogly_career_context(db: Any, user_id: str) -> Optional[str]:
         return None
 
     profile = {
-        key: value
+        key: value.strip()[:800] if isinstance(value, str) else value
         for key, value in profiles[0].items()
         if value is not None and (not isinstance(value, str) or value.strip())
     }
@@ -48,7 +48,7 @@ def _safe_fit_assessment(value: Any) -> Optional[dict[str, Any]]:
         return None
 
     safe: dict[str, Any] = {}
-    for key, limit in (("roleTitle", 160), ("assessment", 500)):
+    for key, limit in (("roleTitle", 140), ("assessment", 300)):
         item = value.get(key)
         if isinstance(item, str) and item.strip():
             safe[key] = item.strip()[:limit]
@@ -56,8 +56,8 @@ def _safe_fit_assessment(value: Any) -> Optional[dict[str, Any]]:
         items = value.get(key)
         if isinstance(items, list):
             safe[key] = [
-                item.strip()[:180]
-                for item in items[:4]
+                item.strip()[:120]
+                for item in items[:3]
                 if isinstance(item, str) and item.strip()
             ]
     return safe or None
@@ -106,7 +106,7 @@ async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
     )
 
     safe_applications = []
-    for application in applications:
+    for application in applications[:8]:
         item = {
             "company": str(application.get("company") or "")[:160],
             "position": str(application.get("position") or "")[:160],
@@ -116,7 +116,7 @@ async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
         }
         next_action = application.get("nextAction")
         if isinstance(next_action, str) and next_action.strip():
-            item["nextAction"] = next_action.strip()[:240]
+            item["nextAction"] = next_action.strip()[:160]
         assessment = _safe_fit_assessment(application.get("fitAssessment"))
         if assessment:
             item["fitAssessment"] = assessment
@@ -127,7 +127,7 @@ async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
         roadmap_id = str(row.get("roadmapId") or "")
         if not roadmap_id:
             continue
-        if roadmap_id not in roadmaps and len(roadmaps) < 5:
+        if roadmap_id not in roadmaps and len(roadmaps) < 4:
             roadmaps[roadmap_id] = {
                 "title": str(row.get("roadmapTitle") or "")[:180],
                 "readinessScore": row.get("readinessScore"),
@@ -140,10 +140,10 @@ async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
         if not isinstance(project_title, str) or not project_title.strip():
             continue
         projects = roadmap["projects"]
-        if project_title not in projects and len(projects) < 8:
+        if project_title not in projects and len(projects) < 4:
             projects[project_title] = {
                 "title": project_title[:180],
-                "description": str(row.get("projectDescription") or "")[:500],
+                "description": str(row.get("projectDescription") or "")[:240],
                 "level": str(row.get("projectLevel") or "")[:60],
                 "tasks": [],
             }
@@ -151,9 +151,9 @@ async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
         task_label = row.get("taskLabel")
         if project is not None and isinstance(task_label, str) and task_label.strip():
             tasks = project["tasks"]
-            if len(tasks) < 12:
+            if len(tasks) < 6:
                 tasks.append({
-                    "label": task_label.strip()[:220],
+                    "label": task_label.strip()[:160],
                     "completed": bool(row.get("taskCompleted")),
                 })
 
