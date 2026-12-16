@@ -85,10 +85,6 @@ class AssistantContextTests(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(context)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 
 class FakeWorkspaceDatabase:
     def __init__(self, workspace_consent=True, career_consent=True, profile=None, applications=None, roadmaps=None):
@@ -194,3 +190,7 @@ class AssistantWorkspaceContextTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn('"notes"', application_query)
         self.assertNotIn('"contactEmail"', application_query)
         self.assertNotIn('"proofNotes"', roadmap_query)
+
+
+if __name__ == "__main__":
+    unittest.main()
