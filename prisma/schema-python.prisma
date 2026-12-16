@@ -21,6 +21,8 @@ model User {
   targetRoles       String?
   preferredLocation String?
   workArrangement   String?
+  booglyContextConsent Boolean @default(false)
+  booglyWorkspaceContextConsent Boolean @default(false)
   offerPriorities   Json?
   applicationProfile ApplicationProfile?
   roadmaps          Roadmap[]
