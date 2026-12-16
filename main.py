@@ -1803,6 +1803,8 @@ async def generate_signed_in_assistant_reply(
         + "\n\n"
         + (LEARNING_COACHING_GUIDE if mode == "career" else "")
         + "\n\n"
+        + (JOB_SEARCH_STRATEGY_GUIDE if mode == "career" else "")
+        + "\n\n"
         + "For website questions, explain the relevant page and give clear steps "
         "using only the verified product guide below. "
         "Help with navigation, feature use, and ordinary troubleshooting; ask one "
