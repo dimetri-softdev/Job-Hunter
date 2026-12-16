@@ -86,6 +86,21 @@ async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
     if not workspace_enabled:
         return career_context
 
+    application_overview_rows = await db.query_raw(
+        'SELECT COUNT(*)::int AS "totalApplications", '
+        'COUNT(*) FILTER (WHERE "status" = \'SAVED\')::int AS "saved", '
+        'COUNT(*) FILTER (WHERE "status" = \'APPLIED\')::int AS "applied", '
+        'COUNT(*) FILTER (WHERE "status" = \'PHONE_SCREEN\')::int AS "phoneScreen", '
+        'COUNT(*) FILTER (WHERE "status" = \'INTERVIEWING\')::int AS "interviewing", '
+        'COUNT(*) FILTER (WHERE "status" = \'OFFERED\')::int AS "offered", '
+        'COUNT(*) FILTER (WHERE "status" = \'REJECTED\')::int AS "rejected", '
+        'COUNT(*) FILTER (WHERE "status" = \'WITHDRAWN\')::int AS "withdrawn", '
+        'COUNT(*) FILTER (WHERE "followUpAt" IS NOT NULL '
+        'AND "followUpAt" <= CURRENT_DATE '
+        'AND "status" NOT IN (\'REJECTED\', \'WITHDRAWN\', \'OFFERED\'))::int AS "followUpsDue" '
+        'FROM "Application" WHERE "userId" = $1',
+        user_id,
+    )
     applications = await db.query_raw(
         'SELECT "company", "position", "status", "createdAt", "followUpAt", '
         '"nextAction", "fitAssessment" FROM "Application" '
@@ -166,10 +181,24 @@ async def load_boogly_workspace_context(db: Any, user_id: str) -> Optional[str]:
         roadmap["projects"] = list(roadmap["projects"].values())
         safe_roadmaps.append(roadmap)
 
+    overview_row = application_overview_rows[0] if application_overview_rows else {}
+    total_applications = int(overview_row.get("totalApplications") or 0)
     workspace = {
         "applications": safe_applications,
         "learningRoadmaps": safe_roadmaps,
     }
+    if total_applications:
+        workspace["applicationOverview"] = {
+            "totalApplications": total_applications,
+            "statusCounts": {
+                key: int(overview_row.get(key) or 0)
+                for key in (
+                    "saved", "applied", "phoneScreen", "interviewing",
+                    "offered", "rejected", "withdrawn",
+                )
+            },
+            "followUpsDue": int(overview_row.get("followUpsDue") or 0),
+        }
     if not safe_applications:
         workspace.pop("applications")
     if not safe_roadmaps:
